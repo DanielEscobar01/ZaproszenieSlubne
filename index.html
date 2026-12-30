@@ -81,7 +81,7 @@
               <p class="opening-date" data-i18n="date">20 de mayo de 2028</p>
             </div>
             <figure class="editorial-print editorial-print-main">
-              <img class="hero-photo" src="assets/fotos/foto-04-2.jpg" width="640" height="512" alt="">
+              <img class="hero-photo" src="assets/fotos/podroz.jpg" width="1600" height="900" alt="">
               <figcaption><a href="#pareja" data-i18n="collageStory">Nuestra historia</a></figcaption>
             </figure>
             <figure class="editorial-print editorial-print-top" aria-hidden="true"><img src="assets/fotos/foto-03-2.jpg" width="640" height="512" alt=""><figcaption>D &amp; A</figcaption></figure>
@@ -134,6 +134,18 @@
             <button type="button" class="photo-open" data-i18n="enlargePhoto" hidden>Ampliar foto</button>
             <span class="photo-status" aria-live="polite" aria-atomic="true"></span><!-- Anuncia la tira elegida manualmente. -->
           </div><!-- Cierra los controles de fotos. -->
+          <div class="live-strips"><!-- Cuatro tiras de fotomatón animadas, en silencio y en bucle. -->
+            <p class="section-script" data-i18n="liveEyebrow">Y en movimiento</p>
+            <h3 data-i18n="liveTitle">Tiras en vivo</h3>
+            <div class="live-track" tabindex="0" role="group" aria-label="Cuatro tiras de fotomatón animadas de la pareja" data-i18n-aria="liveLabel">
+              <video class="live-video" muted loop playsinline preload="none" poster="assets/videos/poster-1.jpg" aria-hidden="true"><source src="assets/videos/video-1.mp4" type="video/mp4"></video>
+              <video class="live-video" muted loop playsinline preload="none" poster="assets/videos/poster-2.jpg" aria-hidden="true"><source src="assets/videos/video-2.mp4" type="video/mp4"></video>
+              <video class="live-video" muted loop playsinline preload="none" poster="assets/videos/poster-3.jpg" aria-hidden="true"><source src="assets/videos/video-3.mp4" type="video/mp4"></video>
+              <video class="live-video" muted loop playsinline preload="none" poster="assets/videos/poster-4.jpg" aria-hidden="true"><source src="assets/videos/video-4.mp4" type="video/mp4"></video>
+            </div>
+            <p class="live-hint" aria-hidden="true" data-i18n="liveHint">Desliza para ver más</p>
+            <button type="button" class="live-toggle" aria-pressed="false">Pausar videos</button>
+          </div>
         </section><!-- Cierra la sección fotográfica. -->
         <div class="invitation-copy"><!-- Organiza el mensaje, otra foto y los datos en capítulos. -->
           <section class="story-card" id="historia" data-view="story" aria-labelledby="story-title"><!-- Abre el capítulo del mensaje a los invitados. -->
@@ -144,10 +156,10 @@
             <ol class="story-timeline">
               <li><time>2022</time><h3 data-i18n="storyFirstTitle">El primer encuentro</h3><p data-i18n="storyFirstText">Una conversación inesperada, un café y las ganas de volver a vernos.</p></li>
               <li><time>2024</time><h3 data-i18n="storySecondTitle">Un mundo compartido</h3><p data-i18n="storySecondText">Entre viajes, llamadas y pequeñas aventuras, fuimos construyendo nuestro hogar.</p></li>
-              <li><time>2027</time><h3 data-i18n="storyThirdTitle">Un sí para siempre</h3><p data-i18n="storyThirdText">Una pregunta, una sonrisa y la ilusión de celebrar este día con ustedes.</p></li>
+              <li><time>2026</time><h3 data-i18n="storyThirdTitle">La pedida</h3><p data-i18n="storyThirdText">En los jardines de Kumamoto, en Japón, una rodilla en el suelo y un sí para siempre.</p></li>
             </ol>
           </section><!-- Cierra el capítulo del mensaje. -->
-          <figure class="story-photo" data-view="story" aria-hidden="true"><img src="assets/fotos/foto-02-3.jpg" width="640" height="512" alt="" loading="lazy"></figure><!-- Intercala una fotografía existente como detalle visual. -->
+          <figure class="story-photo proposal" data-view="story" role="img" data-i18n-aria="proposalAlt" aria-label="La pedida de matrimonio en un jardín de Kumamoto, Japón, en noviembre de 2026"><img src="assets/fotos/podroz.jpg" width="1600" height="900" alt="" loading="lazy"><figcaption data-i18n="proposalCaption">Kumamoto, Japón · noviembre de 2026</figcaption></figure><!-- La pedida en Japón, en blanco y negro como el resto de las fotos. -->
           <section class="event-card" id="ceremonia" data-view="day" aria-labelledby="day-title"><!-- Abre el capítulo traducible de fecha y ceremonia. -->
           <h2 class="section-script" id="day-title" data-i18n="eventEyebrow">El gran día</h2>
           <div class="countdown" hidden><strong class="countdown-value"></strong><span data-i18n="daysRemaining">días para celebrar</span></div>

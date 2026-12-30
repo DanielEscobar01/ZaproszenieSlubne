@@ -28,8 +28,16 @@ const translations = { // Reúne las cadenas por idioma.
     storyFirstText: "Una conversación inesperada, un café y las ganas de volver a vernos.",
     storySecondTitle: "Un mundo compartido",
     storySecondText: "Entre viajes, llamadas y pequeñas aventuras, fuimos construyendo nuestro hogar.",
-    storyThirdTitle: "Un sí para siempre",
-    storyThirdText: "Una pregunta, una sonrisa y la ilusión de celebrar este día con ustedes.",
+    storyThirdTitle: "La pedida",
+    storyThirdText: "En los jardines de Kumamoto, en Japón, una rodilla en el suelo y un sí para siempre.",
+    proposalCaption: "Kumamoto, Japón · noviembre de 2026",
+    proposalAlt: "La pedida de matrimonio en un jardín de Kumamoto, Japón, en noviembre de 2026",
+    liveEyebrow: "Y en movimiento",
+    liveTitle: "Tiras en vivo",
+    liveLabel: "Cuatro tiras de fotomatón animadas de la pareja",
+    liveHint: "Desliza para ver más",
+    livePause: "Pausar videos",
+    liveResume: "Reproducir videos",
     eventEyebrow: "El gran día",
     dayLink: "Ver el plan del día",
     collageDetails: "Detalles de la boda",
@@ -147,8 +155,16 @@ const translations = { // Reúne las cadenas por idioma.
     storyFirstText: "Niespodziewana rozmowa, kawa i chęć kolejnego spotkania.",
     storySecondTitle: "Nasz wspólny świat",
     storySecondText: "Podróże, rozmowy i małe przygody pozwoliły nam stworzyć wspólny dom.",
-    storyThirdTitle: "Tak na zawsze",
-    storyThirdText: "Jedno pytanie, uśmiech i radość, że ten dzień będziemy świętować z Wami.",
+    storyThirdTitle: "Oświadczyny",
+    storyThirdText: "W ogrodach Kumamoto w Japonii, jedno kolano na ziemi i tak na zawsze.",
+    proposalCaption: "Kumamoto, Japonia · listopad 2026",
+    proposalAlt: "Oświadczyny w ogrodzie w Kumamoto w Japonii, w listopadzie 2026 roku",
+    liveEyebrow: "A teraz w ruchu",
+    liveTitle: "Paski na żywo",
+    liveLabel: "Cztery animowane paski z fotobudki z parą",
+    liveHint: "Przesuń, aby zobaczyć więcej",
+    livePause: "Wstrzymaj filmy",
+    liveResume: "Odtwórz filmy",
     eventEyebrow: "Nasz wielki dzień",
     dayLink: "Zobacz plan dnia",
     collageDetails: "Szczegóły ślubu",
@@ -297,6 +313,7 @@ function setLanguage(language) { // Aplica las traducciones del idioma seleccion
     button.setAttribute("aria-pressed", String(active)); // Comunica la selección a tecnologías de asistencia.
   }); // Termina de actualizar los botones.
   updatePhotoToggle(); // Traduce el control según el estado actual.
+  updateLiveToggle(); // Traduce el control de los vídeos.
   photoDialog.querySelector("img").alt = copy.photoPreview;
   if (rsvpPreviewed) rsvpFeedback.textContent = copy.rsvpPreview;
   photoNext.hidden = false; // Muestra el avance manual después de activar el código.
@@ -348,6 +365,31 @@ function updatePhotoToggle() { // Sincroniza visibilidad y nombre del control de
   photoToggle.hidden = reducedMotion.matches; // Oculta el control si el sistema ya detiene el ciclo.
   photoToggle.textContent = translations[currentLanguage][photosPaused ? "resumePhotos" : "pausePhotos"]; // Nombra la acción disponible en el idioma activo.
 } // Cierra la actualización del control.
+
+const liveVideos = [...document.querySelectorAll(".live-video")]; // Reúne las tiras animadas.
+const liveToggle = document.querySelector(".live-toggle");
+let livePaused = reducedMotion.matches; // Con movimiento reducido, los vídeos empiezan detenidos.
+function updateLiveToggle() {
+  liveToggle.textContent = translations[currentLanguage][livePaused ? "liveResume" : "livePause"];
+  liveToggle.setAttribute("aria-pressed", String(livePaused));
+}
+function syncLiveVideos() { // Reproduce solo los vídeos visibles, con la pestaña activa y sin pausa.
+  liveVideos.forEach((video) => {
+    const visible = video.dataset.visible !== "false";
+    if (!livePaused && visible && !document.hidden) video.play().catch(() => {});
+    else video.pause();
+  });
+}
+if ("IntersectionObserver" in window) {
+  const liveObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { entry.target.dataset.visible = String(entry.isIntersecting); });
+    syncLiveVideos();
+  }, { threshold: 0.3 });
+  liveVideos.forEach((video) => { video.dataset.visible = "false"; liveObserver.observe(video); });
+}
+liveToggle.addEventListener("click", () => { livePaused = !livePaused; updateLiveToggle(); syncLiveVideos(); });
+document.addEventListener("visibilitychange", syncLiveVideos);
+reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) { livePaused = true; updateLiveToggle(); syncLiveVideos(); } });
 
 photoToggle.addEventListener("click", () => { // Responde al control de reproducción.
   photosPaused = !photosPaused; // Alterna la pausa solicitada por la persona.

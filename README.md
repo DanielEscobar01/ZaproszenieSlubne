@@ -49,7 +49,7 @@ La fecha de la ceremonia es el 20 de mayo de 2028. Los textos se pueden actualiz
 
 Los recortes de las cuatro tiras están en `assets/fotos/`. Se muestran en una máquina de metal cepillado: una placa de plata con ranura remachada, textos grabados a los lados («Reserva la fecha» y 20 · 05 · 28) y una bandeja inferior. La tira sale de la ranura a tirones, foto a foto, durante 3,6 segundos, con un destello plateado en la ranura; las fotos se muestran en blanco y negro. Cada tira tiene cuatro fotografías. Al llegar a las fotos, la página cambia de tira automáticamente cada ocho segundos. El cambio automático se detiene mientras la portada está visible, cuando las fotos no están visibles, la pestaña está en segundo plano o el dispositivo solicita movimiento reducido. Al publicar el proyecto, las fotos también serán públicas.
 
-Las fotos actuales se usan como ejemplos provisionales. Para sustituirlas, conserva los nombres `foto-01-1.jpg` a `foto-04-4.jpg`: el primer número identifica uno de los cuatro grupos y el segundo la posición dentro del grupo. La portada usa `foto-04-1.jpg` a `foto-04-3.jpg`; el collage usa `foto-04-2.jpg`, `foto-03-2.jpg` y `foto-04-3.jpg`. El panel de escritorio usa `foto-01-1.jpg`; los capítulos usan `foto-02-3.jpg` y `foto-04-3.jpg`.
+Las fotos actuales se usan como ejemplos provisionales. Para sustituirlas, conserva los nombres `foto-01-1.jpg` a `foto-04-4.jpg`: el primer número identifica uno de los cuatro grupos y el segundo la posición dentro del grupo. La portada usa `foto-04-1.jpg` a `foto-04-4.jpg`; el collage usa `podroz.jpg`, `foto-03-2.jpg` y `foto-04-3.jpg`. El panel de escritorio usa `foto-01-1.jpg`; los capítulos usan `foto-02-3.jpg` y `foto-04-3.jpg`.
 
 El botón bajo las fotos permite pausar y reanudar los cambios automáticos. Se oculta si el dispositivo solicita movimiento reducido, ya que el cambio automático está detenido. El botón «Siguientes fotos» permite recorrer manualmente los cuatro grupos y sigue disponible con movimiento reducido, sin animación. Al seleccionar un idioma, se intenta actualizar `lang` en la URL sin eliminar `invitado` ni otros parámetros. Si el navegador impide actualizar la URL, el idioma se cambia igualmente y el error queda en la consola.
 
@@ -59,3 +59,9 @@ La sección de la ceremonia incluye un mapa de Google y un resumen histórico ba
 
 
 Todas las fotos de `assets/fotos/` se muestran en blanco y negro mediante un filtro CSS (`img[src*="assets/fotos/"]` en `styles.css`); los archivos originales, de tono sepia cálido, no se modifican.
+
+## La pedida y las tiras en vivo
+
+`assets/fotos/podroz.jpg` es la foto de la pedida en Kumamoto (Japón, noviembre de 2026), reducida a 1600 px. Aparece en blanco y negro en dos sitios: como foto principal del collage de inicio (enlaza a «Nuestra historia») y en una tarjeta grande al final de la historia, con su pie de foto, y la historia incluye ya la pedida real con el año 2026. Alt y pie están en español y polaco.
+
+`assets/videos/video-1.mp4` a `video-4.mp4` son cuatro tiras de fotomatón animadas (H.264, 364×1080, unos 10 s, sin audio) con su imagen de portada `poster-1.jpg` a `poster-4.jpg`. Están en la pantalla de fotos, bajo la máquina, en un carrusel horizontal con desplazamiento por imanes y se muestran en blanco y negro. Se reproducen en bucle y sin sonido solo mientras son visibles y la pestaña está activa. El botón «Pausar videos» / «Reproducir videos» las detiene (es obligatorio por accesibilidad). Con movimiento reducido empiezan detenidas, mostrando su portada, y se reproducen solo si la persona lo pide. No se descargan hasta que aparecen en pantalla (`preload="none"`).
