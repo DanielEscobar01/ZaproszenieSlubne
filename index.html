@@ -1,98 +1,291 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#e2eff7">
-    <meta name="description" content="Una invitación muy especial para celebrar nuestro matrimonio.">
-    <title>Nos casamos · 20 de mayo de 2028</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <div class="page">
-      <header class="site-header">
-        <a class="brand" href="#inicio" aria-label="Inicio" data-i18n-aria="home"><span class="brand-name" data-i18n="brand">NUESTRA HISTORIA</span> <span> / </span> 2028</a>
-        <div class="language-switch" role="group" aria-label="Idioma / Język">
-          <button type="button" class="language-button is-active" data-language="es" aria-pressed="true" lang="es">ES</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" class="language-button" data-language="pl" aria-pressed="false" lang="pl">PL</button>
-        </div>
-      </header>
-
-      <main id="inicio">
-        <div class="invitation">
-        <section class="invitation-copy" aria-labelledby="headline">
-          <p class="eyebrow"><span aria-hidden="true">✦</span> <span data-i18n="eyebrow">UN MOMENTO PARA RECORDAR</span></p>
-          <div class="guest" aria-live="polite">
-            <span class="guest-label" data-i18n="guestLabel">UNA INVITACIÓN MUY ESPECIAL</span>
-            <span class="guest-name" id="guest-name" hidden></span>
-          </div>
-          <h1 id="headline" data-i18n="headline">¡Nos<br>casamos!</h1>
-          <div class="rule" aria-hidden="true"></div>
-          <p class="intro" data-i18n="intro">Hay momentos que se vuelven aún más bonitos cuando los compartimos con las personas que queremos.</p>
-          <p class="message" data-i18n="message">Y tú eres parte de esta historia.</p>
-          <div class="date-block">
-            <span class="date-label" data-i18n="dateLabel">RESERVA LA FECHA</span>
-            <p class="date" data-i18n="date">20 de mayo de 2028</p>
-          </div>
-          <div class="location-block">
-            <span class="date-label" data-i18n="locationLabel">LA CEREMONIA</span>
-            <p class="location" data-i18n="location">Iglesia de San Adalberto · Poznań</p>
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ko%C5%9Bci%C3%B3%C5%82%20%C5%9Bw.%20Wojciecha%2C%20Pozna%C5%84" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Ver en Google Maps ↗</a>
-          </div>
-          <p class="details" data-i18n="details">Muy pronto compartiremos todos los detalles contigo.</p>
-        </section>
-
-        <section class="photo-area" aria-label="Nuestra historia en fotos" data-i18n-aria="photoSection">
-          <div class="photo-machine">
-            <div class="machine-topline" aria-hidden="true"><span>PHOTO MOMENTS</span><span>2028</span></div>
-            <div class="slot" aria-hidden="true"><span class="slot-opening"></span></div>
+<!doctype html><!-- Declara el documento como HTML moderno. -->
+<html lang="es"><!-- Indica el español inicial del documento. -->
+  <head><!-- Abre los metadatos de la invitación. -->
+    <meta charset="utf-8"><!-- Permite caracteres españoles y polacos. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Adapta el ancho a cada dispositivo. -->
+    <meta name="theme-color" content="#f1ece3">
+    <meta name="description" content="Una invitación muy especial para celebrar nuestro matrimonio."><!-- Describe la página antes de traducirla. -->
+    <title>Nos casamos · 20 de mayo de 2028</title><!-- Define el título inicial de la pestaña. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&amp;family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Mea+Culpa&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="styles.css"><!-- Carga la presentación de la página. -->
+    <script src="script.js" defer></script><!-- Carga la interacción después de analizar el HTML. -->
+  </head><!-- Cierra los metadatos. -->
+  <body><!-- Abre el contenido visible. -->
+    <section class="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-kicker" tabindex="-1" hidden>
+      <div class="intro-languages language-switch" role="group" aria-label="Idioma / Język">
+        <button type="button" class="language-button is-active" data-language="es" aria-pressed="true" lang="es">ES</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="language-button" data-language="pl" aria-pressed="false" lang="pl">PL</button>
+      </div>
+      <div class="intro-copy">
+        <p class="intro-kicker" id="intro-kicker" data-i18n="introTitle">NOS CASAMOS</p>
+      </div>
+      <div class="intro-actions">
+        <button class="intro-continue" type="button" data-i18n="introContinue">Continuar</button>
+      </div>
+    </section>
+    <aside class="desktop-photo" aria-hidden="true">
+      <img src="assets/fotos/foto-01-1.jpg" alt="">
+      <div class="desktop-photo-copy">
+        <p class="eyebrow" data-i18n="coverLabel">UNA INVITACIÓN MUY ESPECIAL</p>
+        <p class="desktop-names">Daniel <span>&amp;</span> Aleksandra</p>
+        <p data-i18n="date">20 de mayo de 2028</p>
+      </div>
+    </aside>
+    <div class="page"><!-- Limita y centra la superficie de la invitación. -->
+      <header class="site-header"><!-- Agrupa la marca y el selector de idioma. -->
+        <a class="brand" href="#inicio" aria-label="Inicio" data-i18n-aria="home">D <span>&amp;</span> A</a>
+        <div class="language-switch" role="group" aria-label="Idioma / Język"><!-- Agrupa los idiomas con una etiqueta bilingüe. -->
+          <button type="button" class="language-button is-active" data-language="es" aria-pressed="true" lang="es">ES</button><!-- Selecciona español y señala su estado inicial. -->
+          <span aria-hidden="true">/</span><!-- Separa visualmente los idiomas sin anunciarse. -->
+          <button type="button" class="language-button" data-language="pl" aria-pressed="false" lang="pl">PL</button><!-- Selecciona polaco e informa de su estado inicial. -->
+        </div><!-- Cierra el grupo de idiomas. -->
+      </header><!-- Cierra la cabecera. -->
+      <section class="cover" aria-labelledby="cover-names" hidden><!-- Abre la portada interactiva disponible con JavaScript. -->
+        <div class="cover-paper">
+          <h1 id="cover-names" class="cover-names" tabindex="-1" data-i18n="heroLabel">Nos casamos</h1><!-- Anuncia la boda sin revelar nombres ni fecha hasta la siguiente pantalla. -->
+          <div class="photo-machine cover-machine" aria-hidden="true"><!-- Máquina de fotos de la portada. -->
+            <div class="slot-plate"><span class="slot-hole"></span></div>
+            <p class="booth-words" data-i18n="dateLabel">RESERVA LA FECHA</p>
+            <p class="booth-date"><span>20</span><i></i><span>05</span><i></i><span>28</span></p>
             <div class="reveal-window">
-              <figure class="photo-strip" role="img" aria-label="Tira de cuatro fotografías en blanco y negro de la pareja." data-i18n-aria="photoAlt">
-                <img src="assets/fotos/foto-01-1.jpg" width="640" height="512" alt="">
-                <img src="assets/fotos/foto-01-2.jpg" width="640" height="512" alt="">
-                <img src="assets/fotos/foto-01-3.jpg" width="640" height="512" alt="">
-                <img src="assets/fotos/foto-01-4.jpg" width="640" height="512" alt="">
+              <figure class="photo-strip">
+                <img src="assets/fotos/foto-04-1.jpg" width="640" height="512" alt="" fetchpriority="high">
+                <img src="assets/fotos/foto-04-2.jpg" width="640" height="512" alt="">
+                <img src="assets/fotos/foto-04-3.jpg" width="640" height="512" alt="">
+                <img src="assets/fotos/foto-04-4.jpg" width="640" height="512" alt="">
               </figure>
             </div>
-            <div class="machine-side side-left" aria-hidden="true"><span data-i18n="machineSave">RESERVA</span><br><span data-i18n="machineThe">LA</span><br><span data-i18n="machineDate">FECHA</span></div>
-            <div class="machine-side side-right" aria-hidden="true">20<br><span data-i18n="machineMonth">MAYO</span><br>2028</div>
-            <div class="machine-bottom" aria-hidden="true"><span>✦</span><span>MADE WITH LOVE</span><span>✦</span></div>
+            <div class="booth-tray"></div>
+            <div class="booth-lip"></div>
           </div>
+          <div class="cover-address">
+            <p data-i18n="guestLabel">UNA INVITACIÓN MUY ESPECIAL</p>
+            <p class="cover-guest-name" hidden></p>
+          </div>
+          <button class="open-invitation" type="button" data-i18n="openInvitation">Abrir invitación</button>
+          <p class="open-hint" data-i18n="openHint">Una invitación, muchos recuerdos</p>
+        </div><!-- Cierra la tarjeta de portada. -->
+      </section><!-- Cierra la portada interactiva. -->
+      <main>
+        <p class="demo-notice" data-i18n="demoNotice">Vista de ejemplo: conservamos los nombres, la fecha y la iglesia reales. La historia, los horarios y los demás detalles son provisionales.</p>
+        <div class="invitation"><!-- Agrupa el texto principal con las fotografías. -->
+        <button type="button" class="view-back" data-i18n="backLabel" hidden>← Volver</button>
+        <section class="invitation-heading" id="inicio" data-view="home" aria-labelledby="headline"><!-- Agrupa el saludo y el título de la invitación. -->
+          <p class="hero-label" data-i18n="heroLabel">Nos casamos</p>
+          <div class="editorial-collage">
+            <img class="editorial-botanical" src="assets/botanical.svg" alt="">
+            <div class="editorial-invitation">
+              <p class="eyebrow" data-i18n="coverLabel">UNA INVITACIÓN MUY ESPECIAL</p>
+              <h1 id="headline" class="couple-names" tabindex="-1">Daniel <span>&amp;</span> Aleksandra</h1>
+              <p class="opening-date" data-i18n="date">20 de mayo de 2028</p>
+            </div>
+            <figure class="editorial-print editorial-print-main">
+              <img class="hero-photo" src="assets/fotos/foto-04-2.jpg" width="640" height="512" alt="">
+              <figcaption><a href="#pareja" data-i18n="collageStory">Nuestra historia</a></figcaption>
+            </figure>
+            <figure class="editorial-print editorial-print-top" aria-hidden="true"><img src="assets/fotos/foto-03-2.jpg" width="640" height="512" alt=""><figcaption>D &amp; A</figcaption></figure>
+            <figure class="editorial-print editorial-print-bottom" aria-hidden="true"><img src="assets/fotos/foto-04-3.jpg" width="640" height="512" alt=""><figcaption>Poznań</figcaption></figure>
+            <div class="editorial-stamp" aria-hidden="true"><strong>20</strong><span>05 · 2028</span></div>
+            <a class="editorial-link editorial-link-details" href="#ceremonia" data-i18n="collageDetails">Detalles de la boda</a>
+            <a class="editorial-link editorial-link-rsvp" href="#confirmacion" data-i18n="collageRsvp">Confirma aquí</a>
+          </div>
+          <div class="guest" aria-live="polite"><!-- Anuncia discretamente los cambios de invitado. -->
+            <span class="guest-label" data-i18n="guestLabel">UNA INVITACIÓN MUY ESPECIAL</span><!-- Muestra la etiqueta genérica o personalizada. -->
+            <span class="guest-name" id="guest-name" hidden></span><!-- Reserva el nombre proporcionado por la URL. -->
+          </div><!-- Cierra el bloque del invitado. -->
+          <a class="map-link" href="#ceremonia" data-i18n="dayLink">Ver el plan del día</a>
+          <div class="rule" aria-hidden="true"></div><!-- Dibuja una línea ornamental. -->
+        </section><!-- Cierra el saludo antes de las fotos. -->
+
+        <section class="couple-section content-section" id="pareja" data-view="story" aria-labelledby="couple-title">
+          <p class="section-script" data-i18n="coupleEyebrow">Dos historias, un camino</p>
+          <h2 id="couple-title" data-i18n="coupleTitle">Los protagonistas</h2>
+          <div class="couple-profiles">
+            <figure><img src="assets/fotos/foto-02-1.jpg" alt="" width="640" height="512" loading="lazy"><figcaption>Daniel</figcaption></figure>
+            <span class="profile-ampersand" aria-hidden="true">&amp;</span>
+            <figure><img src="assets/fotos/foto-02-2.jpg" alt="" width="640" height="512" loading="lazy"><figcaption>Aleksandra</figcaption></figure>
+          </div>
+          <p data-i18n="coupleMessage">Con nuestras familias y las personas que queremos, empezamos este nuevo capítulo juntos.</p>
         </section>
-        </div>
 
-      <section class="venue-section" aria-labelledby="venue-title">
-        <div class="venue-copy">
-          <p class="eyebrow" data-i18n="venueEyebrow">IGLESIA DE SAN ADALBERTO</p>
-          <h2 id="venue-title" data-i18n="venueTitle">Un lugar histórico y especial</h2>
-          <p class="venue-description"><strong data-i18n="venueName">La iglesia de San Adalberto</strong><span data-i18n="venueDescription">, llamada Kościół św. Wojciecha en polaco, aparece por primera vez en documentos de 1244: ya existía mucho antes del descubrimiento de América en 1492. El edificio actual comenzó a tomar forma en los años 1400 y fue ampliado en siglos posteriores. </span><strong data-i18n="venueEmphasis">San Adalberto</strong><span data-i18n="venueConclusion"> es patrono de Polonia. Durante la Segunda Guerra Mundial, la iglesia fue una de las dos de Poznań que permanecieron abiertas a los polacos. En 1945 sufrió graves daños durante los combates y después fue reconstruida.</span></p>
-        </div>
-        <div class="map-frame">
-          <iframe
-            src="https://maps.google.com/maps?q=52.413612881049%2C16.932474600984&amp;z=16&amp;output=embed"
-            title="Mapa de la iglesia de San Adalberto en Poznań"
-            data-i18n-title="mapTitle"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            allowfullscreen></iframe>
-        </div>
+        <section class="photo-area" id="fotos" data-view="story" aria-label="Nuestra historia en fotos" data-i18n-aria="photoSection"><!-- Identifica la sección fotográfica en el idioma activo. -->
+          <p class="section-script" data-i18n="galleryEyebrow">Pequeños grandes momentos</p>
+          <h2 data-i18n="photoSection">Nuestra historia en fotos</h2>
+          <div class="photo-machine"><!-- Agrupa la placa metálica, la tira y la bandeja. -->
+            <div class="slot-plate" aria-hidden="true"><span class="slot-hole"></span></div>
+            <p class="booth-words" aria-hidden="true" data-i18n="dateLabel">RESERVA LA FECHA</p>
+            <p class="booth-date" aria-hidden="true"><span>20</span><i></i><span>05</span><i></i><span>28</span></p>
+            <div class="reveal-window"><!-- Enmarca la tarjeta de fotografías. -->
+              <figure class="photo-strip" role="img" aria-label="Cuatro fotografías en blanco y negro de la pareja." data-i18n-aria="photoAlt"><!-- Describe la tarjeta completa como una imagen. -->
+                <img src="assets/fotos/foto-01-1.jpg" width="640" height="512" alt=""><!-- Carga la primera fotografía de la tira inicial. -->
+                <img src="assets/fotos/foto-01-2.jpg" width="640" height="512" alt=""><!-- Carga la segunda fotografía de la tira inicial. -->
+                <img src="assets/fotos/foto-01-3.jpg" width="640" height="512" alt=""><!-- Carga la tercera fotografía de la tira inicial. -->
+                <img src="assets/fotos/foto-01-4.jpg" width="640" height="512" alt=""><!-- Carga la cuarta fotografía de la tira inicial. -->
+                <span class="strip-name" aria-hidden="true">Daniel &amp; Aleksandra</span>
+              </figure><!-- Cierra la tira de fotografías. -->
+            </div><!-- Cierra el marco de fotografías. -->
+            <div class="booth-tray" aria-hidden="true"></div>
+            <div class="booth-lip" aria-hidden="true"></div>
+          </div><!-- Cierra la tarjeta de fotografías. -->
+          <div class="photo-controls"><!-- Agrupa los controles de la tira de fotos. -->
+            <button type="button" class="photo-toggle" hidden>Pausar fotos</button><!-- Permite detener o reanudar el cambio automático. -->
+            <button type="button" class="photo-next" data-i18n="nextPhotos" hidden>Siguientes fotos</button><!-- Permite avanzar manualmente al siguiente grupo. -->
+            <button type="button" class="photo-open" data-i18n="enlargePhoto" hidden>Ampliar foto</button>
+            <span class="photo-status" aria-live="polite" aria-atomic="true"></span><!-- Anuncia la tira elegida manualmente. -->
+          </div><!-- Cierra los controles de fotos. -->
+        </section><!-- Cierra la sección fotográfica. -->
+        <div class="invitation-copy"><!-- Organiza el mensaje, otra foto y los datos en capítulos. -->
+          <section class="story-card" id="historia" data-view="story" aria-labelledby="story-title"><!-- Abre el capítulo del mensaje a los invitados. -->
+            <h2 id="story-title" data-i18n="brand">NUESTRA HISTORIA</h2><!-- Reutiliza el título traducible de la historia. -->
+            <p class="intro" data-i18n="intro">Hay momentos que se vuelven aún más bonitos cuando los compartimos con las personas que queremos.</p><!-- Presenta el texto inicial traducible. -->
+            <p class="message" data-i18n="message">Y tú eres parte de esta historia.</p><!-- Muestra el mensaje personal traducible. -->
+            <p class="example-label" data-i18n="storyExample">Historia inventada para mostrar el diseño</p>
+            <ol class="story-timeline">
+              <li><time>2022</time><h3 data-i18n="storyFirstTitle">El primer encuentro</h3><p data-i18n="storyFirstText">Una conversación inesperada, un café y las ganas de volver a vernos.</p></li>
+              <li><time>2024</time><h3 data-i18n="storySecondTitle">Un mundo compartido</h3><p data-i18n="storySecondText">Entre viajes, llamadas y pequeñas aventuras, fuimos construyendo nuestro hogar.</p></li>
+              <li><time>2027</time><h3 data-i18n="storyThirdTitle">Un sí para siempre</h3><p data-i18n="storyThirdText">Una pregunta, una sonrisa y la ilusión de celebrar este día con ustedes.</p></li>
+            </ol>
+          </section><!-- Cierra el capítulo del mensaje. -->
+          <figure class="story-photo" data-view="story" aria-hidden="true"><img src="assets/fotos/foto-02-3.jpg" width="640" height="512" alt="" loading="lazy"></figure><!-- Intercala una fotografía existente como detalle visual. -->
+          <section class="event-card" id="ceremonia" data-view="day" aria-labelledby="day-title"><!-- Abre el capítulo traducible de fecha y ceremonia. -->
+          <h2 class="section-script" id="day-title" data-i18n="eventEyebrow">El gran día</h2>
+          <div class="countdown" hidden><strong class="countdown-value"></strong><span data-i18n="daysRemaining">días para celebrar</span></div>
+          <div class="date-block"><!-- Agrupa la etiqueta y la fecha. -->
+            <span class="date-label" data-i18n="dateLabel">RESERVA LA FECHA</span><!-- Identifica la fecha en ambos idiomas. -->
+            <p class="date" data-i18n="date">20 de mayo de 2028</p><!-- Muestra la fecha traducible. -->
+          </div><!-- Cierra el bloque de fecha. -->
+          <div class="day-block">
+            <h3 data-i18n="daySchedule">El programa</h3>
+            <p class="example-label" data-i18n="dayScheduleNote">Horarios de ejemplo, aún por confirmar. Todas las horas corresponden a Polonia (Europe/Warsaw).</p>
+            <ol class="day-timeline">
+              <li><time>14:00</time><div><p data-i18n="dayCeremony">La ceremonia</p><span data-i18n="location">Iglesia de San Adalberto · Poznań</span></div></li>
+              <li><time>17:00</time><div><p data-i18n="dayReception">La celebración</p><span data-i18n="receptionPlace">Un jardín en Poznań</span></div></li>
+            </ol>
+          </div>
+          <div class="location-block"><!-- Agrupa los datos de la ceremonia. -->
+            <span class="date-label" data-i18n="locationLabel">LA CEREMONIA</span><!-- Identifica la ubicación de la ceremonia. -->
+            <p class="location" data-i18n="location">Iglesia de San Adalberto · Poznań</p><!-- Muestra el lugar traducible. -->
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ko%C5%9Bci%C3%B3%C5%82%20%C5%9Bw.%20Wojciecha%2C%20Pozna%C5%84" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Ver en Google Maps ↗</a><!-- Abre el mapa externo sin enviar la referencia. -->
+          </div><!-- Cierra los datos de la ceremonia. -->
+          <div class="location-block">
+            <span class="date-label" data-i18n="receptionLabel">LA CELEBRACIÓN</span>
+            <p class="location" data-i18n="receptionPlace">Un jardín en Poznań</p>
+            <p class="details" data-i18n="receptionDetails">Cena, brindis y baile hasta que el cuerpo aguante. Lugar de ejemplo, aún por confirmar.</p>
+          </div>
+          <a class="calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Daniel%20%26%20Aleksandra&amp;dates=20280520%2F20280521&amp;location=Pozna%C5%84" target="_blank" rel="noopener noreferrer" data-i18n="calendarLink">Guardar la fecha en Google Calendar</a>
+          <div class="day-block day-weather">
+            <p class="date-label" data-i18n="dayWeatherLabel">CLIMA HABITUAL · NO ES UN PRONÓSTICO</p>
+            <h3 data-i18n="dayWeatherTitle">Mayo en Poznań</h3>
+            <div class="weather-temperatures">
+              <div><strong>20 °C</strong><span data-i18n="dayWeatherHigh">Máxima media</span></div>
+              <div><strong>9 °C</strong><span data-i18n="dayWeatherLow">Mínima media</span></div>
+            </div>
+            <p class="day-copy" data-i18n="dayWeatherText">En mayo suele hacer tiempo suave durante el día, con noches frescas y posibilidad de lluvia.</p>
+            <p class="example-label" data-i18n="dayWeatherNote">Son promedios históricos aproximados de mayo, no el pronóstico del 20 de mayo de 2028. Consulta la previsión pocos días antes de viajar.</p>
+            <a class="calendar-link" href="https://weather-and-climate.com/poznan-May-averages" target="_blank" rel="noopener noreferrer" data-i18n="dayClimateSource">Ver los promedios de mayo</a>
+          </div>
+          <div class="dress-code">
+            <p class="date-label" data-i18n="dressCodeLabel">VESTIMENTA · EJEMPLO</p>
+            <p data-i18n="dressCodeText">Elegante y cómodo, con tonos bronce, plata y claros.</p>
+            <div class="dress-colors" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="day-copy" data-i18n="dayPacking">Lleva una chaqueta o una capa extra para la noche, un paraguas compacto y zapatos cómodos para caminar por la ciudad.</p>
+          </div>
+          <div class="day-block">
+            <h3 data-i18n="dayArrivalTitle">Llegar a Poznań</h3>
+            <p class="day-airport">POZ · Poznań–Ławica</p>
+            <p class="day-copy" data-i18n="dayArrivalText">Al buscar vuelos, usa POZ como aeropuerto de destino y revisa las conexiones. Reserva tiempo para llegar a tu alojamiento y descansar antes de la boda.</p>
+            <div class="day-links">
+              <a href="https://poznanairport.pl/en/" target="_blank" rel="noopener noreferrer" data-i18n="dayAirportLink">Web oficial del aeropuerto</a>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pozna%C5%84%E2%80%93%C5%81awica%20Airport&amp;destination=Ko%C5%9Bci%C3%B3%C5%82%20%C5%9Bw.%20Wojciecha%2C%20Pozna%C5%84&amp;travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="dayTransferLink">Cómo llegar a la iglesia desde POZ</a>
+            </div>
+            <p class="example-label" data-i18n="dayTravelPending">Alojamiento y traslado a la celebración: detalles por confirmar.</p>
+          </div>
+          <div class="day-block">
+            <h3 data-i18n="dayColombiaTitle">Para quienes viajan desde Colombia</h3>
+            <p class="day-copy" data-i18n="dayTimezoneText">En mayo, Poznań está 7 horas por delante de Colombia. Por ejemplo: las 12:00 en Polonia son las 05:00 en Colombia.</p>
+            <p class="example-label" data-i18n="dayTimezoneNote">Conversión para mayo, con el horario de verano de Polonia. El programa de la boda siempre se muestra en hora local de Poznań.</p>
+          </div>
+          <p class="details" data-i18n="details">Muy pronto compartiremos todos los detalles contigo.</p><!-- Conserva el aviso traducible de próximos detalles. -->
+          </section><!-- Cierra el capítulo de fecha y ceremonia. -->
+        </div><!-- Cierra los capítulos posteriores a las fotos. -->
+        </div><!-- Cierra la composición principal. -->
+
+      <section class="venue-section" data-view="day" aria-labelledby="venue-title"><!-- Asocia la sección de la iglesia con su título. -->
+        <div class="venue-copy"><!-- Agrupa la información textual de la iglesia. -->
+          <p class="eyebrow" data-i18n="venueEyebrow">IGLESIA DE SAN ADALBERTO</p><!-- Identifica la iglesia en el idioma activo. -->
+          <h2 id="venue-title" data-i18n="venueTitle">Un lugar histórico y especial</h2><!-- Encabeza la información de la iglesia. -->
+          <p class="venue-description"><strong data-i18n="venueName">La iglesia de San Adalberto</strong><span data-i18n="venueDescription">, llamada Kościół św. Wojciecha en polaco, aparece por primera vez en documentos de 1244: ya existía mucho antes del descubrimiento de América en 1492. El edificio actual comenzó a tomar forma en los años 1400 y fue ampliado en siglos posteriores. </span><strong data-i18n="venueEmphasis">San Adalberto</strong><span data-i18n="venueConclusion"> es patrono de Polonia. Durante la Segunda Guerra Mundial, la iglesia fue una de las dos de Poznań que permanecieron abiertas a los polacos. En 1945 sufrió graves daños durante los combates y después fue reconstruida.</span></p><!-- Conserva los fragmentos traducibles de la historia o el relato familiar y su énfasis. -->
+        </div><!-- Cierra el texto de la iglesia. -->
+        <div class="map-frame"><!-- Enmarca el mapa de la ceremonia. -->
+          <iframe src="https://maps.google.com/maps?q=52.413612881049%2C16.932474600984&amp;z=16&amp;output=embed" title="Mapa de la iglesia de San Adalberto en Poznań" data-i18n-title="mapTitle" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe><!-- Carga el mapa bajo demanda sin enviar la referencia. -->
+        </div><!-- Cierra el marco del mapa. -->
+      </section><!-- Cierra la sección de la iglesia. -->
+
+      <figure class="interlude-photo" data-view="day" aria-hidden="true"><img src="assets/fotos/foto-04-3.jpg" width="640" height="512" alt="" loading="lazy"></figure><!-- Intercala otra fotografía existente antes del mensaje final. -->
+      <section class="colombia-section" id="colombia-message" data-view="day" lang="es" aria-labelledby="colombia-title"><!-- Reserva el mensaje español para Colombia. -->
+        <div class="colombia-copy"><!-- Agrupa el texto dirigido a Colombia. -->
+          <h2 id="colombia-title">Para quienes nos acompañan desde Colombia</h2><!-- Identifica a las personas destinatarias. -->
+          <p>Aunque haya un océano de por medio, el cariño siempre encuentra la manera de estar cerca. A quienes viajen y a quienes nos acompañen desde Colombia: gracias por hacer parte de este día. Celebraremos con un pedacito de casa en el corazón.</p>
+        </div><!-- Cierra el texto de Colombia. -->
+      </section><!-- Cierra la sección de Colombia. -->
+      <section class="rsvp-section content-section" id="confirmacion" data-view="rsvp" aria-labelledby="rsvp-title">
+        <p class="section-script" data-i18n="rsvpEyebrow">Nos encantaría verte</p>
+        <h2 id="rsvp-title" data-i18n="rsvpTitle">Confirma tu asistencia</h2>
+        <p class="example-label" data-i18n="rsvpDemo">Formulario de demostración: no envía ni guarda datos.</p>
+        <form class="rsvp-form" hidden>
+          <label for="rsvp-name" data-i18n="rsvpName">Tu nombre</label>
+          <input id="rsvp-name" name="name" autocomplete="name" required maxlength="120">
+          <label for="rsvp-attendance" data-i18n="rsvpAttendance">¿Nos acompañas?</label>
+          <select id="rsvp-attendance" name="attendance" required>
+            <option value="" data-i18n="rsvpChoose">Elige una opción</option>
+            <option value="yes" data-i18n="rsvpYes">Sí, allí estaré</option>
+            <option value="no" data-i18n="rsvpNo">No podré asistir</option>
+            <option value="maybe" data-i18n="rsvpMaybe">Todavía no lo sé</option>
+          </select>
+          <label for="rsvp-count" data-i18n="rsvpCount">Número de personas</label>
+          <input id="rsvp-count" name="count" type="number" min="1" max="6" value="1" required>
+          <label for="rsvp-message" data-i18n="rsvpMessage">Un mensaje para nosotros</label>
+          <textarea id="rsvp-message" name="message" rows="3" maxlength="500"></textarea>
+          <button class="primary-button" type="submit" data-i18n="rsvpSubmit">Probar confirmación</button>
+          <p class="rsvp-feedback" role="status"></p>
+        </form>
+        <noscript><p data-i18n="rsvpNeedsJs">Activa JavaScript para probar este formulario de ejemplo. No es un canal de confirmación real.</p></noscript>
       </section>
-
-      <section class="colombia-section" id="colombia-message" lang="es" aria-labelledby="colombia-title">
-        <div class="colombia-copy">
-          <h2 id="colombia-title">Para quienes nos acompañan desde Colombia</h2>
-          <p>Pronto compartiremos un mensaje para ustedes.</p>
-        </div>
+      <section class="gift-section content-section" id="regalos" data-view="gifts" aria-labelledby="gift-title">
+        <p class="section-script" data-i18n="giftEyebrow">El mejor regalo eres tú</p>
+        <h2 id="gift-title" data-i18n="giftTitle">Un detalle con cariño</h2>
+        <p data-i18n="giftMessage">Compartir este día contigo es lo más importante. Tu compañía y tus buenos deseos ya son un regalo.</p>
+        <details class="gift-details">
+          <summary data-i18n="giftReveal">Ver propuesta de ejemplo</summary>
+          <p class="example-label" data-i18n="giftExample">Ejemplo: lluvia de sobres durante la celebración. No hay cuentas bancarias ni pagos habilitados.</p>
+        </details>
       </section>
-      </main>
+      <section class="closing-section content-section" data-view="home">
+        <p class="section-script" data-i18n="closingTitle">Gracias por ser parte</p>
+        <p data-i18n="closingMessage">Nos hace felices imaginar este día rodeados de las personas que queremos. ¡Te esperamos con los brazos abiertos!</p>
+        <p class="closing-names">Daniel &amp; Aleksandra</p>
+      </section>
+      <dialog class="photo-dialog" aria-label="Foto ampliada" data-i18n-aria="photoPreview">
+        <button class="dialog-close" type="button" data-i18n="closePhoto">Cerrar foto</button>
+        <img src="assets/fotos/foto-01-1.jpg" alt="Foto provisional de la pareja">
+        <p data-i18n="photoPreview">Foto provisional de la pareja</p>
+      </dialog>
+      <nav class="section-nav" aria-label="Secciones de la invitación" data-i18n-aria="sectionNavigation">
+        <a href="#inicio" aria-current="location" data-i18n-aria="navHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H14v-6h-4v6H3Z"/></svg><span data-i18n="navHome">Inicio</span></a>
+        <a href="#pareja" data-i18n-aria="navCouple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3 15 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7-9 13-9 13Z"/></svg><span data-i18n="navCouple">Pareja</span></a>
+        <a href="#fotos" data-i18n-aria="navPhotos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg><span data-i18n="navPhotos">Fotos</span></a>
+        <a href="#ceremonia" data-i18n-aria="navCeremony"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2"/></svg><span data-i18n="navCeremony">El día</span></a>
+        <a href="#confirmacion" data-i18n-aria="navRsvp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 3h6v4H9Zm-1 11 3 3 5-6"/></svg><span data-i18n="navRsvp">RSVP</span></a>
+        <a href="#regalos" data-i18n-aria="navGift"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="5" rx="2"/><path d="M5 14v7h14v-7M12 9v12m0-12S5 9 5 5c0-4 7-1 7 4Zm0 0s7 0 7-4c0-4-7-1-7 4Z"/></svg><span data-i18n="navGift">Regalos</span></a>
+      </nav>
+      </main><!-- Cierra el contenido principal. -->
 
-      <footer class="site-footer">
-        <span data-i18n="footerLeft">CON MUCHO CARIÑO</span>
-        <span aria-hidden="true">✦</span>
-        <span data-i18n="footerRight">NOS VEMOS EN 2028</span>
-      </footer>
-    </div>
-  </body>
-</html>
+      <footer class="site-footer"><!-- Agrupa la despedida de la invitación. -->
+        <span data-i18n="footerLeft">CON MUCHO CARIÑO</span><!-- Muestra la despedida traducible. -->
+        <span aria-hidden="true">✦</span><!-- Separa visualmente los mensajes. -->
+        <span data-i18n="footerRight">NOS VEMOS EN 2028</span><!-- Muestra el recordatorio traducible del año. -->
+      </footer><!-- Cierra el pie. -->
+    </div><!-- Cierra la superficie de la página. -->
+  </body><!-- Cierra el contenido visible. -->
+</html><!-- Cierra el documento. -->
