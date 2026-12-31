@@ -178,7 +178,9 @@ img[src*="assets/fotos/"]:not([src*="podroz"]) { filter: grayscale(1) contrast(1
 .story-photo.kyoto img { aspect-ratio: 4 / 5; object-position: center 62%; }
 .story-photo.tokyo { padding: 10px 10px 16px; rotate: -1deg; }
 .story-photo.tokyo img { aspect-ratio: 4 / 3; object-position: 30% 40%; }
-.story-photo.tokyo figcaption, .story-photo.kyoto figcaption { padding-top: 14px; color: var(--accent); font-family: var(--heading); font-size: 15px; font-style: italic; letter-spacing: .04em; text-align: center; }
+.story-photo.zadar { padding: 10px 10px 16px; rotate: 1deg; }
+.story-photo.zadar img { aspect-ratio: 4 / 5; object-position: center 48%; }
+.story-photo.zadar figcaption, .story-photo.tokyo figcaption, .story-photo.kyoto figcaption { padding-top: 14px; color: var(--accent); font-family: var(--heading); font-size: 15px; font-style: italic; letter-spacing: .04em; text-align: center; }
 .editorial-print-main .hero-photo { object-position: 68% 58%; }
 .event-card { padding: 32px 24px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); text-align: center; box-shadow: 0 10px 30px #25231f14; }
 .date-label { color: var(--accent); }
@@ -257,7 +259,10 @@ img[src*="assets/fotos/"]:not([src*="podroz"]) { filter: grayscale(1) contrast(1
 .gift-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .gift-details p { margin-top: 16px; }
 .closing-section { background: var(--deep); }
-.closing-section > p:nth-child(2) { margin-top: 24px; }
+.closing-section > [data-i18n="closingMessage"] { margin-top: 24px; }
+.story-photo.closing-photo { margin: 0 0 30px; padding: 10px 10px 16px; rotate: 1.5deg; }
+.story-photo.closing-photo img { aspect-ratio: 3 / 2; }
+.story-photo.closing-photo figcaption { padding-top: 14px; color: var(--accent); font-family: var(--heading); font-size: 15px; font-style: italic; letter-spacing: .04em; text-align: center; }
 .closing-section > .closing-names { margin-top: 24px; color: var(--accent); font-family: var(--script); font-size: 36px; }
 
 @keyframes dismiss-cover {
