@@ -9,41 +9,31 @@ const translations = { // Reúne las cadenas por idioma.
     navHome: "Inicio",
     navPhotos: "Fotos",
     navCeremony: "El día",
-    demoNotice: "Vista de ejemplo: conservamos los nombres, la fecha y la iglesia reales. Los horarios y los demás detalles son provisionales.",
     galleryEyebrow: "Pequeños grandes momentos",
     proposalEyebrow: "Un día inolvidable",
-    proposalTitle: "La pedida",
+    proposalTitle: "La propuesta",
     proposalDate: "30 de noviembre de 2026",
     proposalText: "En los jardines de Kumamoto, en Japón, una rodilla en el suelo y un sí para siempre.",
     proposalCaption: "Kumamoto, Japón · 30 de noviembre de 2026",
-    proposalAlt: "La pedida de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026",
+    proposalAlt: "La propuesta de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026",
     tokyoAlt: "Aleksandra y Daniel abrazados en un cruce de una gran ciudad",
     kyotoAlt: "Aleksandra y Daniel caminando de la mano entre puertas torii de madera naranja",
     eventEyebrow: "El gran día",
     dayLink: "Ver el plan del día",
-    collageDetails: "Detalles de la boda",
-    collageStory: "La pedida",
-    backLabel: "← Volver",
-    daySchedule: "El programa",
-    dayScheduleNote: "Horarios de ejemplo, aún por confirmar. Todas las horas corresponden a Polonia (Europe/Warsaw).",
+    collageDetails: "Detalles del matrimonio",
+    collageStory: "La propuesta",
+    backLabel: "Volver",
+    daySchedule: "El itinerario",
+    dayScheduleNote: "Horarios de ejemplo, todavía por confirmar. Todas las horas están en hora de Polonia.",
     dayCeremony: "La ceremonia",
-    dayWeatherLabel: "CLIMA HABITUAL · NO ES UN PRONÓSTICO",
+    dayWeatherLabel: "CLIMA HABITUAL",
     dayWeatherTitle: "Mayo en Poznań",
-    dayWeatherHigh: "Máxima media",
-    dayWeatherLow: "Mínima media",
-    dayWeatherText: "En Mayo suele hacer tiempo suave durante el día, con noches frescas y posibilidad de lluvia.",
-    dayWeatherNote: "Son promedios históricos aproximados de Mayo, no el pronóstico del 20 de Mayo de 2028. Consulta la previsión pocos días antes de viajar.",
+    dayWeatherHigh: "Máxima promedio",
+    dayWeatherLow: "Mínima promedio",
+    dayWeatherText: "En Mayo los días suelen ser agradables, las noches frescas y puede llover.",
     dayClimateSource: "Ver los promedios de Mayo",
-    dayArrivalTitle: "Llegar a Poznań",
-    dayArrivalText: "Al buscar vuelos, usa POZ como aeropuerto de destino y revisa las conexiones. Reserva tiempo para llegar a tu alojamiento y descansar antes de la boda.",
-    dayAirportLink: "Web oficial del aeropuerto",
-    dayTransferLink: "Cómo llegar a la iglesia desde POZ",
-    dayTravelPending: "Alojamiento y traslado: detalles por confirmar.",
     dayColombiaTitle: "Para quienes viajan desde Colombia",
-    dayTimezoneText: "En Mayo, Poznań está 7 horas por delante de Colombia. Por ejemplo: las 12:00 en Polonia son las 05:00 en Colombia.",
-    dayTimezoneNote: "Conversión para Mayo, con el horario de verano de Polonia. El programa de la boda siempre se muestra en hora local de Poznań.",
-    stripCity: "Poznań",
-    stripCountry: "Polonia",
+    dayTimezoneText: "En Mayo, Poznań está 7 horas adelante de Colombia. Por ejemplo: las 12 del mediodía en Polonia son las 5 de la mañana en Colombia.",
     countdownTitle: "Cuenta regresiva",
     countdownNote: "hasta la ceremonia · hora de Poznań",
     countdownDone: "¡Hoy es el gran día!",
@@ -52,9 +42,9 @@ const translations = { // Reúne las cadenas por idioma.
     unitHours: "horas",
     unitMinutes: "minutos",
     unitSeconds: "segundos",
-    calendarLink: "Guardar la fecha en Google Calendar",
+    calendarLink: "Agendar la fecha en Google Calendar",
     closingPhotoAlt: "Aleksandra y Daniel riendo muy cerca durante una celebración",
-    closingTitle: "Gracias por ser parte",
+    closingTitle: "Gracias por hacer parte",
     closingMessage: "Nos hace felices imaginar este día rodeados de las personas que queremos. ¡Te esperamos con los brazos abiertos!",
     title: "Nos casamos · 20 de Mayo de 2028", // Define el título español de la pestaña.
     description: "Una invitación muy especial para celebrar nuestro matrimonio.", // Describe la invitación en español.
@@ -65,17 +55,16 @@ const translations = { // Reúne las cadenas por idioma.
     guestLabel: "UNA INVITACIÓN MUY ESPECIAL", // Etiqueta una invitación genérica.
     guestLabelPersonal: "UNA INVITACIÓN PARA", // Introduce el nombre de una persona invitada.
     headline: "¡Nos<br>casamos!", // Conserva el salto de línea del título.
-    dateLabel: "RESERVA LA FECHA", // Etiqueta la fecha.
+    dateLabel: "SEPARA LA FECHA", // Etiqueta la fecha.
     date: "20 de Mayo de 2028", // Muestra la fecha en español.
     locationLabel: "LA CEREMONIA", // Etiqueta el lugar de la ceremonia.
     location: "Iglesia de San Adalberto · Poznań", // Identifica el lugar en español.
-    mapLink: "Ver en Google Maps ↗", // Nombra el enlace externo al mapa.
-    details: "Los horarios y los demás detalles son ejemplos. Compartiremos los detalles definitivos más adelante.",
+    mapLink: "Ver en Google Maps", // Nombra el enlace externo al mapa.
     photoSection: "Nuestra historia en fotos", // Nombra la sección fotográfica.
     venueEyebrow: "IGLESIA DE SAN ADALBERTO", // Identifica la iglesia en el antetítulo.
     venueTitle: "Un lugar histórico y especial", // Titula la sección histórica.
     venueName: "La iglesia de San Adalberto", // Introduce el nombre destacado de la iglesia.
-    venueDescription: ", llamada Kościół św. Wojciecha en polaco, aparece por primera vez en documentos de 1244: ya existía mucho antes del descubrimiento de América en 1492. El edificio actual comenzó a tomar forma en los años 1400 y fue ampliado en siglos posteriores. ", // Conserva el contexto histórico español.
+    venueDescription: ", llamada Kościół św. Wojciecha en polaco, aparece por primera vez en documentos de 1244: ya existía mucho antes del descubrimiento de América en 1492. El edificio actual comenzó a tomar forma en el siglo XV y fue ampliado en siglos posteriores. ", // Conserva el contexto histórico español.
     venueEmphasis: "San Adalberto", // Destaca al santo en el texto histórico.
     venueConclusion: " es patrono de Polonia. Durante la Segunda Guerra Mundial, la iglesia fue una de las dos de Poznań que permanecieron abiertas a los polacos. En 1945 sufrió graves daños durante los combates y después fue reconstruida.", // Conserva la conclusión histórica española.
     mapTitle: "Mapa de la iglesia de San Adalberto en Poznań", // Describe el mapa incrustado.
@@ -92,7 +81,6 @@ const translations = { // Reúne las cadenas por idioma.
     navHome: "Początek",
     navPhotos: "Zdjęcia",
     navCeremony: "Plan dnia",
-    demoNotice: "Wersja przykładowa: imiona, data i kościół są prawdziwe. Godziny i pozostałe szczegóły są tymczasowe.",
     galleryEyebrow: "Małe wielkie chwile",
     proposalEyebrow: "Niezapomniany dzień",
     proposalTitle: "Oświadczyny",
@@ -106,27 +94,18 @@ const translations = { // Reúne las cadenas por idioma.
     dayLink: "Zobacz plan dnia",
     collageDetails: "Szczegóły ślubu",
     collageStory: "Oświadczyny",
-    backLabel: "← Wróć",
+    backLabel: "Wróć",
     daySchedule: "Program",
     dayScheduleNote: "Przykładowe godziny, jeszcze do potwierdzenia. Wszystkie godziny podano w czasie lokalnym Polski (Europe/Warsaw).",
     dayCeremony: "Ceremonia",
-    dayWeatherLabel: "TYPOWA POGODA · TO NIE JEST PROGNOZA",
+    dayWeatherLabel: "TYPOWA POGODA",
     dayWeatherTitle: "Maj w Poznaniu",
     dayWeatherHigh: "Średnia maksymalna",
     dayWeatherLow: "Średnia minimalna",
     dayWeatherText: "Majowe dni są zwykle łagodne, noce chłodne, a deszcz jest możliwy.",
-    dayWeatherNote: "To przybliżone średnie historyczne dla maja, nie prognoza na 20 maja 2028 roku. Sprawdź prognozę kilka dni przed podróżą.",
     dayClimateSource: "Zobacz średnie dla maja",
-    dayArrivalTitle: "Jak dotrzeć do Poznania",
-    dayArrivalText: "Szukając lotów, wybierz POZ jako lotnisko docelowe i sprawdź połączenia. Zaplanuj czas na dojazd do noclegu i odpoczynek przed ślubem.",
-    dayAirportLink: "Oficjalna strona lotniska",
-    dayTransferLink: "Dojazd z POZ do kościoła",
-    dayTravelPending: "Noclegi i dojazd: szczegóły do potwierdzenia.",
     dayColombiaTitle: "Dla gości przyjeżdżających z Kolumbii",
     dayTimezoneText: "W maju Poznań jest 7 godzin przed Kolumbią. Na przykład: godzina 12:00 w Polsce to 05:00 w Kolumbii.",
-    dayTimezoneNote: "Przeliczenie dla maja, gdy w Polsce obowiązuje czas letni. Program ślubu zawsze podajemy w czasie lokalnym Poznania.",
-    stripCity: "Poznań",
-    stripCountry: "Polska",
     countdownTitle: "Odliczanie",
     countdownNote: "do ceremonii · czas poznański",
     countdownDone: "Dziś jest nasz wielki dzień!",
@@ -152,8 +131,7 @@ const translations = { // Reúne las cadenas por idioma.
     date: "20 maja 2028", // Muestra la fecha en polaco.
     locationLabel: "CEREMONIA", // Etiqueta la ceremonia en polaco.
     location: "Kościół św. Wojciecha · Poznań", // Identifica el lugar en polaco.
-    mapLink: "Zobacz w Google Maps ↗", // Nombra el enlace al mapa en polaco.
-    details: "Godziny i pozostałe szczegóły są przykładowe. Ostateczne szczegóły podamy później.",
+    mapLink: "Zobacz w Google Maps", // Nombra el enlace al mapa en polaco.
     photoSection: "Nasza historia na zdjęciach", // Nombra la sección fotográfica en polaco.
     venueEyebrow: "KOŚCIÓŁ ŚW. WOJCIECHA", // Identifica la iglesia en polaco.
     venueTitle: "Dlaczego to miejsce?", // Titula la explicación familiar en polaco.
@@ -209,8 +187,22 @@ function setLanguage(language) { // Aplica las traducciones del idioma seleccion
     button.classList.toggle("is-active", active); // Refleja visualmente la selección.
     button.setAttribute("aria-pressed", String(active)); // Comunica la selección a tecnologías de asistencia.
   }); // Termina de actualizar los botones.
+  document.querySelectorAll(".day-timeline time").forEach(formatScheduleTime); // En Colombia se lee «2:00 p. m.»; en Polonia, «14:00».
   decorateIntroText(document.querySelector(".intro-kicker"), copy.introTitle);
 } // Cierra la función de cambio de idioma.
+
+function formatScheduleTime(time) {
+  const clock = time.dataset.time || time.textContent.trim();
+  const match = /^(\d{1,2}):(\d{2})$/.exec(clock);
+  if (!match) return;
+  time.dataset.time = clock;
+  time.dateTime = clock.padStart(5, "0");
+  if (currentLanguage !== "es") { time.textContent = clock; return; }
+  const hour = Number(match[1]);
+  const period = document.createElement("small");
+  period.textContent = hour < 12 ? "a. m." : "p. m.";
+  time.replaceChildren(`${hour % 12 || 12}:${match[2]} `, period);
+}
 
 function decorateIntroText(element, text) {
   const accessible = document.createElement("span");
@@ -259,6 +251,33 @@ const countdownGrid = countdown.querySelector(".countdown-grid");
 const countdownNote = countdown.querySelector(".countdown-note");
 const countdownDone = countdown.querySelector(".countdown-done");
 const flipCards = Object.fromEntries([...countdown.querySelectorAll("[data-flip]")].map((card) => [card.dataset.flip, card]));
+const worldClocks = [...document.querySelectorAll(".world-clock")].map((clock) => ({
+  clock,
+  time: new Intl.DateTimeFormat("es", { timeZone: clock.dataset.timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+  label: new Intl.DateTimeFormat("es-CO", { timeZone: clock.dataset.timeZone, hour: "numeric", minute: "2-digit", hour12: true }),
+  date: new Intl.DateTimeFormat("es", { timeZone: clock.dataset.timeZone, day: "numeric", month: "short" }),
+}));
+let secondTurns = 0;
+let lastSecond = -1;
+function updateWorldClocks() {
+  const now = new Date();
+  const second = now.getUTCSeconds();
+  if (second < lastSecond) secondTurns++; // El segundero siempre avanza: de :59 a :00 sigue girando en vez de volver atrás.
+  lastSecond = second;
+  worldClocks.forEach(({ clock, time, label, date }) => {
+    const parts = Object.fromEntries(time.formatToParts(now).map(({ type, value }) => [type, value]));
+    const hour = Number(parts.hour);
+    const minute = Number(parts.minute);
+    clock.querySelector(".clock-hour").style.transform = `rotate(${(hour % 12) * 30 + minute / 2}deg)`;
+    clock.querySelector(".clock-minute").style.transform = `rotate(${minute * 6}deg)`;
+    clock.querySelector(".clock-second").style.transform = `rotate(${(secondTurns * 60 + second) * 6}deg)`;
+    const timeElement = clock.querySelector(".clock-time");
+    timeElement.dateTime = now.toISOString();
+    timeElement.textContent = label.format(now);
+    clock.querySelector(".clock-date").textContent = date.format(now);
+  });
+  document.querySelector(".world-clocks").hidden = false;
+}
 function renderFlip(card, value) {
   card.querySelectorAll("span").forEach((span) => { span.textContent = value; });
   card.dataset.value = value;
@@ -297,12 +316,13 @@ function updateCountdown() {
   countdown.hidden = false;
 }
 updateCountdown();
+updateWorldClocks();
 (function tickCountdown() { // Se alinea con cada cambio de segundo para que ninguna cifra se salte ni se repita.
-  if (!document.hidden) updateCountdown();
+  if (!document.hidden) { updateCountdown(); updateWorldClocks(); }
   setTimeout(tickCountdown, 1010 - (Date.now() % 1000));
 })();
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) updateCountdown();
+  if (!document.hidden) { updateCountdown(); updateWorldClocks(); }
 });
 
 reducedMotion.addEventListener("change", () => { // Detecta cambios de preferencia de movimiento.
@@ -320,7 +340,8 @@ if ("IntersectionObserver" in window) { // Comprueba si se pueden observar los c
   document.querySelectorAll(".story-card, .story-photo, .event-card, .venue-section, .interlude-photo, .colombia-section, .content-section").forEach((card) => cardObserver.observe(card));
 } // Mantiene los capítulos visibles si no existe el observador.
 
-const sectionLinks = document.querySelectorAll(".section-nav a");
+const sectionNav = document.querySelector(".section-nav");
+const sectionLinks = sectionNav.querySelectorAll("a");
 function markSection(id) {
   sectionLinks.forEach((link) => {
     if (link.hash === `#${id}`) link.setAttribute("aria-current", "location");
@@ -339,7 +360,7 @@ if ("IntersectionObserver" in window) {
 
 setLanguage(initialLanguage); // Aplica el idioma solicitado al cargar.
 
-// Contenido solo para quienes están invitados a la fiesta. Viene cifrado en assets/fiesta.enc.js
+// Contenido solo para quienes están invitados a la fiesta. Viene cifrado en assets/przyjecie-szyfrowane.js
 // y solo se abre con la clave que lleva su enlace personal (?k=...). Sin clave, nunca llega a la página.
 async function revealParty() {
   const keyText = params.get("k");
@@ -372,15 +393,26 @@ alignHeaderPaper();
 const cover = document.querySelector(".cover"); // Localiza la portada interactiva.
 const coverStrip = cover.querySelector(".photo-strip");
 const coverStripImages = coverStrip.querySelectorAll("img");
-let coverStripNumber = 1;
-const preloadStrip = (number) => coverStripImages.forEach((_, index) => { new Image().src = `assets/fotos/foto-0${number}-${index + 1}.jpg`; });
+const coverPhotos = [
+  "assets/fotos/pasek-zdjec-01.jpg",
+  "assets/fotos/pasek-zdjec-02.jpg",
+  "assets/fotos/pasek-zdjec-03.jpg",
+  "assets/fotos/pasek-zdjec-04.jpg",
+  "assets/fotos/pasek-zdjec-05.jpg",
+  "assets/fotos/pasek-zdjec-06.jpg",
+  "assets/fotos/pasek-zdjec-07.jpg",
+  "assets/fotos/pasek-zdjec-08.jpg",
+];
+let coverPhotoOffset = 0;
+const photoAt = (offset, index) => coverPhotos[(offset + index) % coverPhotos.length];
+const preloadStrip = (offset) => coverStripImages.forEach((_, index) => { new Image().src = photoAt(offset, index); });
 coverStrip.addEventListener("animationend", (event) => { // Bucle: imprime una tira, la deja unos segundos, la retira y imprime la siguiente.
   if (event.animationName === "booth-eject") {
     coverStrip.classList.add("is-leaving");
-    preloadStrip(coverStripNumber % 4 + 1);
+    preloadStrip((coverPhotoOffset + coverStripImages.length) % coverPhotos.length);
   } else if (event.animationName === "booth-leave") {
-    coverStripNumber = coverStripNumber % 4 + 1;
-    coverStripImages.forEach((image, index) => { image.src = `assets/fotos/foto-0${coverStripNumber}-${index + 1}.jpg`; });
+    coverPhotoOffset = (coverPhotoOffset + coverStripImages.length) % coverPhotos.length;
+    coverStripImages.forEach((image, index) => { image.src = photoAt(coverPhotoOffset, index); });
     coverStrip.classList.remove("is-leaving");
   }
 });
@@ -448,6 +480,7 @@ function applyView(view) {
   viewBack.hidden = view === "home";
 }
 function showView(view, targetId, moveFocus = true) {
+  const changed = main.dataset.view !== view;
   applyView(view);
   if (view !== "home") main.classList.remove("is-open"); // El escalonado del collage no debe esperar si el inicio estaba oculto al abrir.
   markSection(targetId === "historia" ? "fotos" : targetId);
@@ -455,6 +488,11 @@ function showView(view, targetId, moveFocus = true) {
   const firstItem = [...viewItems].find((item) => !item.hidden);
   if (target === firstItem || target.hidden) window.scrollTo({ top: 0, behavior: "instant" });
   else target.scrollIntoView({ block: "start", behavior: "instant" });
+  if (changed && !main.classList.contains("is-open")) { // Al cambiar de pantalla, el contenido entra con un fundido corto; la primera apertura ya tiene el suyo.
+    main.classList.remove("view-enter");
+    void main.offsetWidth;
+    main.classList.add("view-enter");
+  }
   if (moveFocus) {
     const heading = target.querySelector("h1, h2") || target;
     heading.setAttribute("tabindex", "-1");
@@ -477,7 +515,7 @@ viewBack.addEventListener("click", () => {
   else location.hash = "#inicio";
 });
 ["animationend", "animationcancel"].forEach((type) => document.querySelector(".editorial-collage").addEventListener(type, (event) => {
-  if (event.target.classList.contains("editorial-link-details")) main.classList.remove("is-open"); // El escalonado solo ocurre en la primera apertura.
+  if (event.target.matches(".editorial-print-bottom img")) main.classList.remove("is-open"); // El escalonado solo ocurre en la primera apertura; esta foto es la última en revelarse.
 }));
 
 function finishIntro(moveFocus = true) {
@@ -502,7 +540,7 @@ cinematicIntro.addEventListener("keydown", (event) => {
     first.focus();
   }
 });
-const music = new Audio("assets/audio/musica.mp3?v=" + (document.documentElement.dataset.build || "")); // Para cambiar la pieza basta sustituir este archivo (y su crédito en el pie).
+const music = new Audio("assets/audio/muzyka.mp3?v=" + (document.documentElement.dataset.build || "")); // Para cambiar la pieza basta sustituir este archivo (y su crédito en README.md).
 music.loop = true;
 music.preload = "auto";
 const soundToggle = document.querySelector(".sound-toggle");

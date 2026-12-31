@@ -5,7 +5,7 @@ No usa ninguna imagen externa: cada pieza se calcula con un mapa de relieve (cep
 biseles, remaches) y se ilumina con luz difusa y especular, más sombras de contacto reales.
 Es una herramienta de autoría: el sitio solo carga los .webp resultantes.
 
-Uso:  python3 tools/generar-texturas.py [peltre|plata]
+Uso:  python3 tools/generuj-tekstury.py [peltre|plata]
 Requiere numpy y Pillow.  Resultado: assets/metal/*.webp
 """
 import sys
@@ -166,7 +166,7 @@ def make_plate(w=900, h=1600):
     vignette = 1 - 0.34 * np.clip(radial, 0, 1.4) ** 2.1
     rgb = rgb * (grad * vignette)[..., None]
     rgb += np.random.default_rng(17).normal(0, 0.012, rgb.shape).astype(np.float32)
-    to_image(rgb).save(OUT / "placa.webp", quality=82, method=6)
+    to_image(rgb).save(OUT / "plyta.webp", quality=82, method=6)
 
 
 # ---------------------------------------------------------------- ranura
@@ -194,7 +194,7 @@ def make_slot(w=1000, h=250):
     depth_shade = 0.015 + 0.03 * np.clip((y - 90) / 55, 0, 1)
     rgb = np.where(hole[..., None], depth_shade[..., None], rgb)
     img = finish_object(rgb, mask, 3, 9, 9, 0.7)
-    img.save(OUT / "ranura.webp", quality=88, method=6)
+    img.save(OUT / "szczelina.webp", quality=88, method=6)
 
 
 # ---------------------------------------------------------------- bandeja (fondo)
@@ -232,7 +232,7 @@ def make_tray(w=1000, h=330):
     top_line = np.exp(-(((inside - 3) / 1.6) ** 2)) * 0.1
     rgb = rgb + top_line[..., None]
     img = finish_object(rgb, mask, 2, 10, 10, 0.75)
-    img.save(OUT / "bandeja.webp", quality=86, method=6)
+    img.save(OUT / "tacka.webp", quality=86, method=6)
 
 
 # ---------------------------------------------------------------- borde frontal de la bandeja
@@ -249,11 +249,11 @@ def make_lip(w=1000, h=150):
     albedo = np.array(tone["piece"], np.float32)[None, None, :] * 1.02
     rgb = shade(height, albedo, spec=0.55, shin=18, bump=1.0, micro=np.clip(0.5 + 0.4 * br, 0, 1))
     img = finish_object(rgb, mask, 0, 12, 10, 0.85)
-    img.save(OUT / "borde.webp", quality=88, method=6)
+    img.save(OUT / "krawedz.webp", quality=88, method=6)
 
 
 # ---------------------------------------------------------------- pulsador
-def make_button(name="pulsador", albedo_rgb=None, spec=0.55, shin=30, s=360):
+def make_button(name="przycisk-wypukly", albedo_rgb=None, spec=0.55, shin=30, s=360):
     y, x = np.mgrid[0:s, 0:s].astype(np.float32)
     c = s / 2
     r = np.hypot(x - c, y - c)
@@ -298,7 +298,7 @@ def make_tile(s=900):
     albedo += sc[..., None] * 0.15
     rgb = shade(height, albedo, spec=0.16, shin=14, bump=0.7, micro=np.clip(0.5 + 0.22 * br, 0, 1), periodic=True)
     rgb += np.random.default_rng(66).normal(0, 0.01, rgb.shape).astype(np.float32)
-    to_image(rgb).save(OUT / "fondo.webp", quality=80, method=6)
+    to_image(rgb).save(OUT / "tlo.webp", quality=80, method=6)
 
 
 # ---------------------------------------------------------------- papel
@@ -322,7 +322,7 @@ def make_paper(s=512):
     base = np.array(tone["paper"], np.float32)[None, None, :] * (1 + 0.02 * low[..., None] + 0.01 * mid[..., None] + 0.012 * fine[..., None])
     rgb = shade(height, base, spec=0.0, bump=0.25, ao_strength=0.0, periodic=True)
     rgb = rgb * 1.1 - fib[..., None] * 0.045
-    to_image(rgb).save(OUT / "papel.webp", quality=84, method=6)
+    to_image(rgb).save(OUT / "papier.webp", quality=84, method=6)
 
 
 # ---------------------------------------------------------------- placa rectangular (botones y barra)
@@ -358,7 +358,7 @@ def make_dial(s=360):
     albedo = base[None, None, :] * (1 - 0.62 * face[..., None])
     rgb = shade(height, albedo, spec=0.55, shin=24, bump=0.9, ao_strength=0.6)
     rgb *= (1 - 0.25 * face[..., None] * np.clip((y - c) / R, -1, 1)[..., None] * -1)
-    finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / "esfera.webp", quality=88, method=6)
+    finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / "tarcza.webp", quality=88, method=6)
 
 
 def _env(e, az):
@@ -476,7 +476,7 @@ def make_clock(W=1200, H=700, S=2):
     final = rgb * alpha[..., None] / safe
     img = to_image(final, out_alpha)
     img = img.resize((W, H), Image.LANCZOS)
-    img.save(OUT / "reloj.webp", quality=90, method=6)
+    img.save(OUT / "zegar.webp", quality=90, method=6)
 
 
 SUPPLEMENTAL = "/System/Library/Fonts/Supplemental/"
@@ -531,7 +531,7 @@ def _stamp_text(s, face, text, size, stroke, track, cx, cy, arc_radius=None, S=4
     return np.asarray(canvas.resize((s, s), Image.LANCZOS), np.float32) / 255
 
 
-def make_seal(s=360, day=("bodoni", 104, 1.0), date=("bodoni", 35, 0.6), lift=14, base_r=91.0, out="sello-fecha.webp"):
+def make_seal(s=360, day=("bodoni", 104, 1.0), date=("bodoni", 35, 0.6), lift=14, base_r=91.0, out="pieczec-data.webp"):
     """Sello de cera con la fecha estampada en lámina plateada (como los sellos de botella de whisky).
     El «20» va algo por encima del centro del disco (lift, en px de 360) para compensar el peso de la fecha, que sigue el aro por abajo."""
     y, x = np.mgrid[0:s, 0:s].astype(np.float32)
@@ -591,11 +591,11 @@ if __name__ == "__main__":
     make_tray()
     make_lip()
     make_button()
-    make_button("pulsador-negro", albedo_rgb=(0.2, 0.2, 0.21), spec=0.75, shin=38)
+    make_button("przycisk-czarny", albedo_rgb=(0.2, 0.2, 0.21), spec=0.75, shin=38)
     make_tile()
     make_paper()
-    make_plaque("boton", 600, 190, 285, 70, 26, face=0.72, shadow=(0, 9, 7, 0.65))
-    make_plaque("barra", 1000, 190, 480, 70, 32, face=0.6, shadow=(0, 11, 9, 0.75))
+    make_plaque("przycisk", 600, 190, 285, 70, 26, face=0.72, shadow=(0, 9, 7, 0.65))
+    make_plaque("listwa", 1000, 190, 480, 70, 32, face=0.6, shadow=(0, 11, 9, 0.75))
     make_dial()
     make_clock()
     make_seal()
