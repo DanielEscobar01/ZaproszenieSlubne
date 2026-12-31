@@ -54,6 +54,8 @@ const translations = { // Reúne las cadenas por idioma.
     coverLabel: "UNA INVITACIÓN MUY ESPECIAL", // Conserva una etiqueta genérica en la portada.
     guestLabel: "UNA INVITACIÓN MUY ESPECIAL", // Etiqueta una invitación genérica.
     guestLabelPersonal: "UNA INVITACIÓN PARA", // Introduce el nombre de una persona invitada.
+    guestCompanion: "y acompañante", // Sigue al nombre cuando el enlace lleva acompanante=1.
+    guestCompanions: "y acompañantes", // Sigue al nombre con acompanante=2 o más.
     headline: "¡Nos<br>casamos!", // Conserva el salto de línea del título.
     dateLabel: "SEPARA LA FECHA", // Etiqueta la fecha.
     date: "20 de Mayo de 2028", // Muestra la fecha en español.
@@ -126,6 +128,8 @@ const translations = { // Reúne las cadenas por idioma.
     coverLabel: "WYJĄTKOWE ZAPROSZENIE", // Conserva una etiqueta genérica en la portada polaca.
     guestLabel: "WYJĄTKOWE ZAPROSZENIE", // Etiqueta una invitación genérica en polaco.
     guestLabelPersonal: "ZAPRASZAMY", // Introduce el nombre invitado en polaco.
+    guestCompanion: "z osobą towarzyszącą", // Sigue al nombre cuando el enlace lleva acompanante=1.
+    guestCompanions: "z osobami towarzyszącymi", // Sigue al nombre con acompanante=2 o más.
     headline: "Bierzemy<br>ślub!", // Conserva el salto de línea del título polaco.
     dateLabel: "ZAPISZ DATĘ", // Etiqueta la fecha en polaco.
     date: "20 maja 2028", // Muestra la fecha en polaco.
@@ -160,6 +164,11 @@ document.querySelector(".guest").hidden = !guestName; // Sin invitado concreto, 
 const coverGuest = document.querySelector(".cover-guest-name");
 coverGuest.textContent = guestName;
 coverGuest.hidden = !guestName;
+const guestCompanions = guestName ? Number.parseInt(params.get("acompanante"), 10) || 0 : 0; // Las filas «+1» de la lista: cuántas personas acompañan al invitado.
+document.querySelectorAll(".guest-companion").forEach((element) => {
+  element.hidden = guestCompanions < 1;
+  if (guestCompanions > 1) element.dataset.i18n = "guestCompanions";
+});
 
 function setLanguage(language) { // Aplica las traducciones del idioma seleccionado.
   currentLanguage = language; // Recuerda el idioma seleccionado.
@@ -179,6 +188,7 @@ function setLanguage(language) { // Aplica las traducciones del idioma seleccion
   document.querySelectorAll("[data-i18n-aria]").forEach((element) => { // Recorre los nombres accesibles traducibles.
     element.setAttribute("aria-label", copy[element.dataset.i18nAria]); // Traduce el nombre accesible correspondiente.
   }); // Termina de traducir los nombres accesibles.
+  document.querySelectorAll("[data-i18n-alt]").forEach((image) => { image.alt = copy[image.dataset.i18nAlt]; }); // Traduce la descripción de las fotos que llevan pie visible.
   document.querySelectorAll("[data-i18n-title]").forEach((element) => { // Recorre los títulos de elementos traducibles.
     element.title = copy[element.dataset.i18nTitle]; // Traduce el título del elemento.
   }); // Termina de traducir los títulos.
@@ -337,7 +347,7 @@ if ("IntersectionObserver" in window) { // Comprueba si se pueden observar los c
       observer.unobserve(entry.target); // Deja de observar el capítulo ya mostrado.
     }); // Termina de revisar los capítulos notificados.
   }, { threshold: 0.1 }); // Activa el capítulo cuando aparece una parte.
-  document.querySelectorAll(".story-card, .story-photo, .event-card, .venue-section, .interlude-photo, .colombia-section, .content-section").forEach((card) => cardObserver.observe(card));
+  document.querySelectorAll(".story-card, .polaroid:not(.editorial-print), .event-card, .venue-section, .colombia-section, .content-section").forEach((card) => cardObserver.observe(card));
 } // Mantiene los capítulos visibles si no existe el observador.
 
 const sectionNav = document.querySelector(".section-nav");

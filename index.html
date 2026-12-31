@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&amp;family=Mea+Culpa&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" referrerpolicy="no-referrer">
     <script>
       (function () { // GitHub Pages cachea 10 min: si el navegador conserva una versión vieja, se recarga una sola vez.
-        var BUILD = "20261231-15";
+        var BUILD = "20261231-17";
         document.documentElement.dataset.build = BUILD; // skrypt.js lo usa para que los archivos de audio también se actualicen
         try {
           fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
@@ -21,9 +21,9 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="style.css?v=20261231-15"><!-- Carga la presentación de la página. -->
-    <script src="assets/przyjecie-szyfrowane.js?v=20261231-15"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
-    <script src="skrypt.js?v=20261231-15" defer></script><!-- Carga la interacción después de analizar el HTML. -->
+    <link rel="stylesheet" href="style.css?v=20261231-17"><!-- Carga la presentación de la página. -->
+    <script src="assets/przyjecie-szyfrowane.js?v=20261231-17"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
+    <script src="skrypt.js?v=20261231-17" defer></script><!-- Carga la interacción después de analizar el HTML. -->
   </head><!-- Cierra los metadatos. -->
   <body><!-- Abre el contenido visible. -->
     <section class="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-kicker" tabindex="-1" hidden>
@@ -78,6 +78,7 @@
           <div class="cover-address">
             <p data-i18n="guestLabel">UNA INVITACIÓN MUY ESPECIAL</p>
             <p class="cover-guest-name" hidden></p>
+            <p class="guest-companion cover-guest-companion" data-i18n="guestCompanion" hidden>y acompañante</p>
           </div>
           <button class="open-invitation" type="button" data-i18n="openInvitation">Abrir invitación</button>
           <p class="open-hint" data-i18n="openHint">Una invitación, muchos recuerdos</p>
@@ -94,17 +95,18 @@
               <h1 id="headline" class="couple-names" tabindex="-1">Aleksandra <span>&amp;</span> Daniel</h1>
               <p class="opening-date" data-i18n="date">20 de Mayo de 2028</p>
             </div>
-            <figure class="editorial-print editorial-print-main">
+            <figure class="polaroid editorial-print editorial-print-main">
               <img class="hero-photo" src="assets/fotos/podroz.jpg" width="1600" height="900" alt="">
               <figcaption><a href="#fotos" data-i18n="collageStory">La propuesta</a></figcaption>
             </figure>
-            <figure class="editorial-print editorial-print-top"><img src="assets/fotos/podroz-para.jpg" width="1200" height="1600" alt=""><figcaption><a href="#ceremonia" data-i18n="collageDetails">Detalles del matrimonio</a></figcaption></figure>
-            <figure class="editorial-print editorial-print-bottom"><img src="assets/fotos/podroz-kioto.jpg" width="1200" height="1600" alt=""><figcaption><a href="#ceremonia" data-i18n="dayLink">Ver el plan del día</a></figcaption></figure>
+            <figure class="polaroid editorial-print editorial-print-top"><img src="assets/fotos/podroz-para.jpg" width="1200" height="1600" alt=""><figcaption><a href="#ceremonia" data-i18n="collageDetails">Detalles del matrimonio</a></figcaption></figure>
+            <figure class="polaroid editorial-print editorial-print-bottom"><img src="assets/fotos/podroz-kioto.jpg" width="1200" height="1600" alt=""><figcaption><a href="#ceremonia" data-i18n="dayLink">Ver el plan del día</a></figcaption></figure>
             <div class="editorial-stamp" aria-hidden="true"></div>
           </div>
           <div class="guest" aria-live="polite"><!-- Anuncia discretamente los cambios de invitado. -->
             <span class="guest-label" data-i18n="guestLabel">UNA INVITACIÓN MUY ESPECIAL</span><!-- Muestra la etiqueta genérica o personalizada. -->
             <span class="guest-name" id="guest-name" hidden></span><!-- Reserva el nombre proporcionado por la URL. -->
+            <span class="guest-companion" data-i18n="guestCompanion" hidden>y acompañante</span><!-- Solo con acompanante=1 en el enlace. -->
           </div><!-- Cierra el bloque del invitado. -->
           <div class="rule" aria-hidden="true"></div><!-- Dibuja una línea ornamental. -->
         </section><!-- Cierra el saludo antes de las fotos. -->
@@ -120,9 +122,9 @@
             <p class="proposal-date"><time datetime="2026-11-30" data-i18n="proposalDate">30 de noviembre de 2026</time></p>
             <p class="intro" data-i18n="proposalText">En los jardines de Kumamoto, en Japón, una rodilla en el suelo y un sí para siempre.</p>
           </section>
-          <figure class="story-photo proposal" data-view="story" role="img" data-i18n-aria="proposalAlt" aria-label="La propuesta de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026"><img src="assets/fotos/podroz.jpg" width="1600" height="900" alt="" loading="lazy"><figcaption data-i18n="proposalCaption">Kumamoto, Japón · 30 de noviembre de 2026</figcaption></figure><!-- La propuesta en Japón. -->
-          <figure class="story-photo kyoto" data-view="story" role="img" data-i18n-aria="kyotoAlt" aria-label="Aleksandra y Daniel caminando de la mano entre puertas torii de madera naranja"><img src="assets/fotos/podroz-kioto.jpg" width="1200" height="1600" alt="" loading="lazy"></figure>
-          <figure class="story-photo tokyo" data-view="story" role="img" data-i18n-aria="tokyoAlt" aria-label="Aleksandra y Daniel abrazados en un cruce de una gran ciudad"><img src="assets/fotos/podroz-tokio.jpg" width="1600" height="1200" alt="" loading="lazy"></figure>
+          <figure class="polaroid proposal-photo" data-view="story"><img src="assets/fotos/podroz.jpg" width="1600" height="900" alt="La propuesta de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026" data-i18n-alt="proposalAlt" loading="lazy"><figcaption data-i18n="proposalCaption">Kumamoto, Japón · 30 de noviembre de 2026</figcaption></figure><!-- La propuesta en Japón. -->
+          <figure class="polaroid kyoto-photo" data-view="story"><img src="assets/fotos/podroz-kioto.jpg" width="1200" height="1600" alt="Aleksandra y Daniel caminando de la mano entre puertas torii de madera naranja" data-i18n-alt="kyotoAlt" loading="lazy"></figure>
+          <figure class="polaroid tokyo-photo" data-view="story"><img src="assets/fotos/podroz-tokio.jpg" width="1600" height="1200" alt="Aleksandra y Daniel abrazados en un cruce de una gran ciudad" data-i18n-alt="tokyoAlt" loading="lazy"></figure>
           <section class="event-card" id="ceremonia" data-view="day" aria-labelledby="day-title"><!-- Abre el capítulo traducible de fecha y ceremonia. -->
           <h2 class="section-script" id="day-title" data-i18n="eventEyebrow">El gran día</h2>
           <div class="countdown" role="timer" hidden>
@@ -205,7 +207,7 @@
         </div><!-- Cierra el marco del mapa. -->
       </section><!-- Cierra la sección de la iglesia. -->
 
-      <figure class="interlude-photo" data-view="day" aria-hidden="true"><img src="assets/fotos/pasek-zdjec-08.jpg" width="640" height="512" alt="" loading="lazy"></figure><!-- Intercala otra fotografía existente antes del mensaje final. -->
+      <figure class="polaroid interlude-photo" data-view="day" aria-hidden="true"><img src="assets/fotos/pasek-zdjec-08.jpg" width="640" height="512" alt="" loading="lazy"></figure><!-- Intercala otra fotografía existente antes del mensaje final. -->
       <section class="colombia-section" id="colombia-message" data-view="day" data-language-only="es" lang="es" aria-labelledby="colombia-title"><!-- Reserva el mensaje español para Colombia. -->
         <div class="colombia-copy"><!-- Agrupa el texto dirigido a Colombia. -->
           <h2 id="colombia-title">Para quienes nos acompañan desde Colombia</h2><!-- Identifica a las personas destinatarias. -->
@@ -213,8 +215,7 @@
         </div><!-- Cierra el texto de Colombia. -->
       </section><!-- Cierra la sección de Colombia. -->
       <section class="closing-section content-section" data-view="home">
-        <figure class="story-photo closing-photo" role="img" data-i18n-aria="closingPhotoAlt" aria-label="Aleksandra y Daniel riendo muy cerca durante una celebración"><img src="assets/fotos/uroczystosc-2026-08-28.jpg" width="1024" height="683" alt="" loading="lazy"></figure>
-        <p class="section-script" data-i18n="closingTitle">Gracias por hacer parte</p>
+        <figure class="polaroid closing-photo"><img src="assets/fotos/uroczystosc-2026-08-28.jpg" width="1024" height="683" alt="Aleksandra y Daniel riendo muy cerca durante una celebración" data-i18n-alt="closingPhotoAlt" loading="lazy"><figcaption data-i18n="closingTitle">Gracias por hacer parte</figcaption></figure>
         <p data-i18n="closingMessage">Nos hace felices imaginar este día rodeados de las personas que queremos. ¡Te esperamos con los brazos abiertos!</p>
       </section>
       <nav class="section-nav" aria-label="Secciones de la invitación" data-i18n-aria="sectionNavigation">
