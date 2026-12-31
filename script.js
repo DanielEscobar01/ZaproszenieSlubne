@@ -2,47 +2,35 @@ const translations = { // Reúne las cadenas por idioma.
   es: { // Abre las traducciones españolas.
     introTitle: "NOS CASAMOS",
     introContinue: "Continuar",
-    photoBooth: "NUESTROS RECUERDOS",
-    photoBoothLabel: "Una historia en cuatro fotos",
     openInvitation: "Abrir invitación", // Traduce la apertura animada de la invitación.
     openHint: "Una invitación, muchos recuerdos",
     heroLabel: "Nos casamos",
     sectionNavigation: "Secciones de la invitación",
     navHome: "Inicio",
     navPhotos: "Fotos",
-    navStory: "Historia",
     navCeremony: "El día",
-    navCouple: "Pareja",
     navRsvp: "RSVP",
     navGift: "Regalos",
-    demoNotice: "Vista de ejemplo: conservamos los nombres, la fecha y la iglesia reales. La historia, los horarios y los demás detalles son provisionales.",
-    coupleEyebrow: "Dos historias, un camino",
-    coupleTitle: "Los protagonistas",
-    coupleMessage: "Con nuestras familias y las personas que queremos, empezamos este nuevo capítulo juntos.",
+    demoNotice: "Vista de ejemplo: conservamos los nombres, la fecha y la iglesia reales. Los horarios y los demás detalles son provisionales.",
     galleryEyebrow: "Pequeños grandes momentos",
     enlargePhoto: "Ampliar foto",
     photoPreview: "Foto provisional de la pareja",
     closePhoto: "Cerrar foto",
-    storyExample: "Historia inventada para mostrar el diseño",
-    storyFirstTitle: "El primer encuentro",
-    storyFirstText: "Una conversación inesperada, un café y las ganas de volver a vernos.",
-    storySecondTitle: "Un mundo compartido",
-    storySecondText: "Entre viajes, llamadas y pequeñas aventuras, fuimos construyendo nuestro hogar.",
-    storyThirdTitle: "La pedida",
-    storyThirdText: "En los jardines de Kumamoto, en Japón, una rodilla en el suelo y un sí para siempre.",
-    proposalCaption: "Kumamoto, Japón · noviembre de 2026",
-    proposalAlt: "La pedida de matrimonio en un jardín de Kumamoto, Japón, en noviembre de 2026",
+    proposalEyebrow: "Un día inolvidable",
+    proposalTitle: "La pedida",
+    proposalDate: "30 de noviembre de 2026",
+    proposalText: "En los jardines de Kumamoto, en Japón, una rodilla en el suelo y un sí para siempre.",
+    proposalCaption: "Kumamoto, Japón · 30 de noviembre de 2026",
+    proposalAlt: "La pedida de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026",
     liveEyebrow: "Y en movimiento",
     liveTitle: "Tiras en vivo",
     liveLabel: "Cuatro tiras de fotomatón animadas de la pareja",
     liveHint: "Desliza para ver más",
-    livePause: "Pausar videos",
-    liveResume: "Reproducir videos",
     eventEyebrow: "El gran día",
     dayLink: "Ver el plan del día",
     collageDetails: "Detalles de la boda",
     collageRsvp: "Confirma aquí",
-    collageStory: "Nuestra historia",
+    collageStory: "La pedida",
     backLabel: "← Volver",
     daySchedule: "El programa",
     dayScheduleNote: "Horarios de ejemplo, aún por confirmar. Todas las horas corresponden a Polonia (Europe/Warsaw).",
@@ -65,7 +53,6 @@ const translations = { // Reúne las cadenas por idioma.
     dayTimezoneText: "En mayo, Poznań está 7 horas por delante de Colombia. Por ejemplo: las 12:00 en Polonia son las 05:00 en Colombia.",
     dayTimezoneNote: "Conversión para mayo, con el horario de verano de Polonia. El programa de la boda siempre se muestra en hora local de Poznań.",
     daysRemaining: "días para celebrar",
-    exampleTime: "· horario de ejemplo",
     receptionLabel: "LA CELEBRACIÓN",
     receptionPlace: "Un jardín en Poznań",
     receptionDetails: "Cena, brindis y baile hasta que el cuerpo aguante. Lugar de ejemplo, aún por confirmar.",
@@ -96,14 +83,10 @@ const translations = { // Reúne las cadenas por idioma.
     title: "Nos casamos · 20 de mayo de 2028", // Define el título español de la pestaña.
     description: "Una invitación muy especial para celebrar nuestro matrimonio.", // Describe la invitación en español.
     home: "Inicio", // Nombra el enlace de inicio.
-    brand: "NUESTRA HISTORIA", // Identifica la marca de la invitación.
-    eyebrow: "UN MOMENTO PARA RECORDAR", // Presenta el antetítulo principal.
     coverLabel: "UNA INVITACIÓN MUY ESPECIAL", // Conserva una etiqueta genérica en la portada.
     guestLabel: "UNA INVITACIÓN MUY ESPECIAL", // Etiqueta una invitación genérica.
     guestLabelPersonal: "UNA INVITACIÓN PARA", // Introduce el nombre de una persona invitada.
     headline: "¡Nos<br>casamos!", // Conserva el salto de línea del título.
-    intro: "Hay momentos que se vuelven aún más bonitos cuando los compartimos con las personas que queremos.", // Expresa la introducción.
-    message: "Y tú eres parte de esta historia.", // Expresa el mensaje personal.
     dateLabel: "RESERVA LA FECHA", // Etiqueta la fecha.
     date: "20 de mayo de 2028", // Muestra la fecha en español.
     locationLabel: "LA CEREMONIA", // Etiqueta el lugar de la ceremonia.
@@ -129,47 +112,35 @@ const translations = { // Reúne las cadenas por idioma.
   pl: { // Abre las traducciones polacas.
     introTitle: "BIERZEMY ŚLUB",
     introContinue: "Dalej",
-    photoBooth: "NASZE WSPOMNIENIA",
-    photoBoothLabel: "Historia w czterech zdjęciach",
     openInvitation: "Otwórz zaproszenie", // Traduce la apertura animada de la invitación.
     openHint: "Jedno zaproszenie, wiele wspomnień",
     heroLabel: "Bierzemy ślub",
     sectionNavigation: "Sekcje zaproszenia",
     navHome: "Początek",
     navPhotos: "Zdjęcia",
-    navStory: "Historia",
     navCeremony: "Plan dnia",
-    navCouple: "Para",
     navRsvp: "RSVP",
     navGift: "Prezenty",
-    demoNotice: "Wersja przykładowa: imiona, data i kościół są prawdziwe. Historia, godziny i pozostałe szczegóły są tymczasowe.",
-    coupleEyebrow: "Dwie historie, jedna droga",
-    coupleTitle: "Para młoda",
-    coupleMessage: "Z naszymi rodzinami i bliskimi rozpoczynamy wspólnie nowy rozdział.",
+    demoNotice: "Wersja przykładowa: imiona, data i kościół są prawdziwe. Godziny i pozostałe szczegóły są tymczasowe.",
     galleryEyebrow: "Małe wielkie chwile",
     enlargePhoto: "Powiększ zdjęcie",
     photoPreview: "Tymczasowe zdjęcie pary",
     closePhoto: "Zamknij zdjęcie",
-    storyExample: "Wymyślona historia pokazująca wygląd strony",
-    storyFirstTitle: "Pierwsze spotkanie",
-    storyFirstText: "Niespodziewana rozmowa, kawa i chęć kolejnego spotkania.",
-    storySecondTitle: "Nasz wspólny świat",
-    storySecondText: "Podróże, rozmowy i małe przygody pozwoliły nam stworzyć wspólny dom.",
-    storyThirdTitle: "Oświadczyny",
-    storyThirdText: "W ogrodach Kumamoto w Japonii, jedno kolano na ziemi i tak na zawsze.",
-    proposalCaption: "Kumamoto, Japonia · listopad 2026",
-    proposalAlt: "Oświadczyny w ogrodzie w Kumamoto w Japonii, w listopadzie 2026 roku",
+    proposalEyebrow: "Niezapomniany dzień",
+    proposalTitle: "Oświadczyny",
+    proposalDate: "30 listopada 2026",
+    proposalText: "W ogrodach Kumamoto w Japonii, jedno kolano na ziemi i tak na zawsze.",
+    proposalCaption: "Kumamoto, Japonia · 30 listopada 2026",
+    proposalAlt: "Oświadczyny w ogrodzie w Kumamoto w Japonii, 30 listopada 2026 roku",
     liveEyebrow: "A teraz w ruchu",
     liveTitle: "Paski na żywo",
     liveLabel: "Cztery animowane paski z fotobudki z parą",
     liveHint: "Przesuń, aby zobaczyć więcej",
-    livePause: "Wstrzymaj filmy",
-    liveResume: "Odtwórz filmy",
     eventEyebrow: "Nasz wielki dzień",
     dayLink: "Zobacz plan dnia",
     collageDetails: "Szczegóły ślubu",
     collageRsvp: "Potwierdź tutaj",
-    collageStory: "Nasza historia",
+    collageStory: "Oświadczyny",
     backLabel: "← Wróć",
     daySchedule: "Program",
     dayScheduleNote: "Przykładowe godziny, jeszcze do potwierdzenia. Wszystkie godziny podano w czasie lokalnym Polski (Europe/Warsaw).",
@@ -192,7 +163,6 @@ const translations = { // Reúne las cadenas por idioma.
     dayTimezoneText: "W maju Poznań jest 7 godzin przed Kolumbią. Na przykład: godzina 12:00 w Polsce to 05:00 w Kolumbii.",
     dayTimezoneNote: "Przeliczenie dla maja, gdy w Polsce obowiązuje czas letni. Program ślubu zawsze podajemy w czasie lokalnym Poznania.",
     daysRemaining: "dni do świętowania",
-    exampleTime: "· przykładowa godzina",
     receptionLabel: "PRZYJĘCIE",
     receptionPlace: "Ogród w Poznaniu",
     receptionDetails: "Kolacja, toasty i tańce do późna. Przykładowe miejsce, jeszcze do potwierdzenia.",
@@ -223,14 +193,10 @@ const translations = { // Reúne las cadenas por idioma.
     title: "Bierzemy ślub · 20 maja 2028", // Define el título polaco de la pestaña.
     description: "Wyjątkowe zaproszenie na świętowanie naszego ślubu.", // Describe la invitación en polaco.
     home: "Strona główna", // Nombra el enlace de inicio en polaco.
-    brand: "NASZA HISTORIA", // Identifica la marca en polaco.
-    eyebrow: "CHWILA, KTÓRĄ ZAPAMIĘTAMY", // Presenta el antetítulo en polaco.
     coverLabel: "WYJĄTKOWE ZAPROSZENIE", // Conserva una etiqueta genérica en la portada polaca.
     guestLabel: "WYJĄTKOWE ZAPROSZENIE", // Etiqueta una invitación genérica en polaco.
     guestLabelPersonal: "ZAPRASZAMY", // Introduce el nombre invitado en polaco.
     headline: "Bierzemy<br>ślub!", // Conserva el salto de línea del título polaco.
-    intro: "Są chwile, które stają się jeszcze piękniejsze, gdy dzielimy je z bliskimi.", // Expresa la introducción en polaco.
-    message: "A Ty jesteś częścią naszej historii.", // Expresa el mensaje personal en polaco.
     dateLabel: "ZAPISZ DATĘ", // Etiqueta la fecha en polaco.
     date: "20 maja 2028", // Muestra la fecha en polaco.
     locationLabel: "CEREMONIA", // Etiqueta la ceremonia en polaco.
@@ -313,7 +279,6 @@ function setLanguage(language) { // Aplica las traducciones del idioma seleccion
     button.setAttribute("aria-pressed", String(active)); // Comunica la selección a tecnologías de asistencia.
   }); // Termina de actualizar los botones.
   updatePhotoToggle(); // Traduce el control según el estado actual.
-  updateLiveToggle(); // Traduce el control de los vídeos.
   photoDialog.querySelector("img").alt = copy.photoPreview;
   if (rsvpPreviewed) rsvpFeedback.textContent = copy.rsvpPreview;
   photoNext.hidden = false; // Muestra el avance manual después de activar el código.
@@ -367,13 +332,8 @@ function updatePhotoToggle() { // Sincroniza visibilidad y nombre del control de
 } // Cierra la actualización del control.
 
 const liveVideos = [...document.querySelectorAll(".live-video")]; // Reúne las tiras animadas.
-const liveToggle = document.querySelector(".live-toggle");
-let livePaused = reducedMotion.matches; // Con movimiento reducido, los vídeos empiezan detenidos.
-function updateLiveToggle() {
-  liveToggle.textContent = translations[currentLanguage][livePaused ? "liveResume" : "livePause"];
-  liveToggle.setAttribute("aria-pressed", String(livePaused));
-}
-function syncLiveVideos() { // Reproduce solo los vídeos visibles, con la pestaña activa y sin pausa.
+let livePaused = reducedMotion.matches; // Solo se detienen si el sistema pide menos movimiento.
+function syncLiveVideos() { // Reproduce en bucle solo los vídeos visibles y con la pestaña activa.
   liveVideos.forEach((video) => {
     const visible = video.dataset.visible !== "false";
     if (!livePaused && visible && !document.hidden) video.play().catch(() => {});
@@ -387,9 +347,8 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.3 });
   liveVideos.forEach((video) => { video.dataset.visible = "false"; liveObserver.observe(video); });
 }
-liveToggle.addEventListener("click", () => { livePaused = !livePaused; updateLiveToggle(); syncLiveVideos(); });
 document.addEventListener("visibilitychange", syncLiveVideos);
-reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) { livePaused = true; updateLiveToggle(); syncLiveVideos(); } });
+reducedMotion.addEventListener("change", () => { livePaused = reducedMotion.matches; syncLiveVideos(); });
 
 photoToggle.addEventListener("click", () => { // Responde al control de reproducción.
   photosPaused = !photosPaused; // Alterna la pausa solicitada por la persona.
@@ -515,7 +474,7 @@ if ("IntersectionObserver" in window) {
       if (entry.isIntersecting) markSection(entry.target.id);
     });
   }, { rootMargin: "-10% 0px -60% 0px" });
-  document.querySelectorAll("#inicio, #pareja, #fotos, #ceremonia, #confirmacion, #regalos").forEach((section) => navigationObserver.observe(section));
+  document.querySelectorAll("#inicio, #fotos, #ceremonia, #confirmacion, #regalos").forEach((section) => navigationObserver.observe(section));
 }
 
 setLanguage(initialLanguage); // Aplica el idioma solicitado al cargar.
@@ -568,7 +527,7 @@ document.querySelector(".brand").addEventListener("click", (event) => {
   if (!cover.hidden) event.preventDefault(); // Mientras se ve la portada, el logo no salta la secuencia.
 });
 
-const viewByHash = { inicio: "home", pareja: "story", fotos: "story", historia: "story", ceremonia: "day", "colombia-message": "day", confirmacion: "rsvp", regalos: "gifts" };
+const viewByHash = { inicio: "home", fotos: "story", historia: "story", ceremonia: "day", "colombia-message": "day", confirmacion: "rsvp", regalos: "gifts" };
 const viewItems = main.querySelectorAll("[data-view]");
 const viewBack = document.querySelector(".view-back");
 const invitationCopy = document.querySelector(".invitation-copy");
@@ -583,7 +542,7 @@ function applyView(view) {
 function showView(view, targetId, moveFocus = true) {
   applyView(view);
   if (view !== "home") main.classList.remove("is-open"); // El escalonado del collage no debe esperar si el inicio estaba oculto al abrir.
-  markSection(targetId);
+  markSection(targetId === "historia" ? "fotos" : targetId);
   scheduleCycle();
   const target = document.getElementById(targetId);
   const firstItem = [...viewItems].find((item) => !item.hidden);
