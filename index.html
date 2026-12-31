@@ -101,31 +101,7 @@
         <section class="photo-area" id="fotos" data-view="story" aria-label="Nuestra historia en fotos" data-i18n-aria="photoSection"><!-- Identifica la sección fotográfica en el idioma activo. -->
           <p class="section-script" data-i18n="galleryEyebrow">Pequeños grandes momentos</p>
           <h2 data-i18n="photoSection">Nuestra historia en fotos</h2>
-          <div class="photo-machine"><!-- Agrupa la placa metálica, la tira y la bandeja. -->
-            <div class="slot-plate" aria-hidden="true"><span class="slot-hole"></span></div>
-            <p class="booth-words" aria-hidden="true" data-i18n="dateLabel">RESERVA LA FECHA</p>
-            <p class="booth-date" aria-hidden="true"><span>20</span><i></i><span>05</span><i></i><span>28</span></p>
-            <div class="reveal-window"><!-- Enmarca la tarjeta de fotografías. -->
-              <figure class="photo-strip" role="img" aria-label="Cuatro fotografías en blanco y negro de la pareja." data-i18n-aria="photoAlt"><!-- Describe la tarjeta completa como una imagen. -->
-                <img src="assets/fotos/foto-01-1.jpg" width="640" height="512" alt=""><!-- Carga la primera fotografía de la tira inicial. -->
-                <img src="assets/fotos/foto-01-2.jpg" width="640" height="512" alt=""><!-- Carga la segunda fotografía de la tira inicial. -->
-                <img src="assets/fotos/foto-01-3.jpg" width="640" height="512" alt=""><!-- Carga la tercera fotografía de la tira inicial. -->
-                <img src="assets/fotos/foto-01-4.jpg" width="640" height="512" alt=""><!-- Carga la cuarta fotografía de la tira inicial. -->
-                <span class="strip-name" aria-hidden="true">Daniel &amp; Aleksandra</span>
-              </figure><!-- Cierra la tira de fotografías. -->
-            </div><!-- Cierra el marco de fotografías. -->
-            <div class="booth-tray" aria-hidden="true"></div>
-            <div class="booth-lip" aria-hidden="true"></div>
-          </div><!-- Cierra la tarjeta de fotografías. -->
-          <div class="photo-controls"><!-- Agrupa los controles de la tira de fotos. -->
-            <button type="button" class="photo-toggle" hidden>Pausar fotos</button><!-- Permite detener o reanudar el cambio automático. -->
-            <button type="button" class="photo-next" data-i18n="nextPhotos" hidden>Siguientes fotos</button><!-- Permite avanzar manualmente al siguiente grupo. -->
-            <button type="button" class="photo-open" data-i18n="enlargePhoto" hidden>Ampliar foto</button>
-            <span class="photo-status" aria-live="polite" aria-atomic="true"></span><!-- Anuncia la tira elegida manualmente. -->
-          </div><!-- Cierra los controles de fotos. -->
           <div class="live-strips"><!-- Cuatro tiras de fotomatón animadas, en silencio y en bucle. -->
-            <p class="section-script" data-i18n="liveEyebrow">Y en movimiento</p>
-            <h3 data-i18n="liveTitle">Tiras en vivo</h3>
             <div class="live-track" tabindex="0" role="group" aria-label="Cuatro tiras de fotomatón animadas de la pareja" data-i18n-aria="liveLabel">
               <video class="live-video" muted loop playsinline autoplay preload="none" poster="assets/videos/poster-1.jpg" aria-hidden="true"><source src="assets/videos/video-1.mp4" type="video/mp4"></video>
               <video class="live-video" muted loop playsinline autoplay preload="none" poster="assets/videos/poster-2.jpg" aria-hidden="true"><source src="assets/videos/video-2.mp4" type="video/mp4"></video>
@@ -261,11 +237,6 @@
         <p data-i18n="closingMessage">Nos hace felices imaginar este día rodeados de las personas que queremos. ¡Te esperamos con los brazos abiertos!</p>
         <p class="closing-names">Daniel &amp; Aleksandra</p>
       </section>
-      <dialog class="photo-dialog" aria-label="Foto ampliada" data-i18n-aria="photoPreview">
-        <button class="dialog-close" type="button" data-i18n="closePhoto">Cerrar foto</button>
-        <img src="assets/fotos/foto-01-1.jpg" alt="Foto provisional de la pareja">
-        <p data-i18n="photoPreview">Foto provisional de la pareja</p>
-      </dialog>
       <nav class="section-nav" aria-label="Secciones de la invitación" data-i18n-aria="sectionNavigation">
         <a href="#inicio" aria-current="location" data-i18n-aria="navHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H14v-6h-4v6H3Z"/></svg><span data-i18n="navHome">Inicio</span></a>
         <a href="#fotos" data-i18n-aria="navPhotos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg><span data-i18n="navPhotos">Fotos</span></a>

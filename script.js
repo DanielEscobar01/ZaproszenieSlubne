@@ -13,17 +13,12 @@ const translations = { // Reúne las cadenas por idioma.
     navGift: "Regalos",
     demoNotice: "Vista de ejemplo: conservamos los nombres, la fecha y la iglesia reales. Los horarios y los demás detalles son provisionales.",
     galleryEyebrow: "Pequeños grandes momentos",
-    enlargePhoto: "Ampliar foto",
-    photoPreview: "Foto provisional de la pareja",
-    closePhoto: "Cerrar foto",
     proposalEyebrow: "Un día inolvidable",
     proposalTitle: "La pedida",
     proposalDate: "30 de noviembre de 2026",
     proposalText: "En los jardines de Kumamoto, en Japón, una rodilla en el suelo y un sí para siempre.",
     proposalCaption: "Kumamoto, Japón · 30 de noviembre de 2026",
     proposalAlt: "La pedida de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026",
-    liveEyebrow: "Y en movimiento",
-    liveTitle: "Tiras en vivo",
     liveLabel: "Cuatro tiras de fotomatón animadas de la pareja",
     liveHint: "Desliza para ver más",
     eventEyebrow: "El gran día",
@@ -94,11 +89,6 @@ const translations = { // Reúne las cadenas por idioma.
     mapLink: "Ver en Google Maps ↗", // Nombra el enlace externo al mapa.
     details: "Los horarios, el lugar de celebración y la vestimenta son ejemplos. Compartiremos los detalles definitivos más adelante.",
     photoSection: "Nuestra historia en fotos", // Nombra la sección fotográfica.
-    photoAlt: "Cuatro fotografías en blanco y negro de la pareja.", // Describe las cuatro fotos de la tarjeta.
-    pausePhotos: "Pausar fotos", // Nombra la acción de detener el cambio automático.
-    resumePhotos: "Reanudar fotos", // Nombra la acción de reanudar el cambio automático.
-    nextPhotos: "Siguientes fotos", // Nombra la acción de avanzar manualmente.
-    photoPosition: "Grupo {number} de 4", // Anuncia en español el grupo seleccionado.
     venueEyebrow: "IGLESIA DE SAN ADALBERTO", // Identifica la iglesia en el antetítulo.
     venueTitle: "Un lugar histórico y especial", // Titula la sección histórica.
     venueName: "La iglesia de San Adalberto", // Introduce el nombre destacado de la iglesia.
@@ -123,17 +113,12 @@ const translations = { // Reúne las cadenas por idioma.
     navGift: "Prezenty",
     demoNotice: "Wersja przykładowa: imiona, data i kościół są prawdziwe. Godziny i pozostałe szczegóły są tymczasowe.",
     galleryEyebrow: "Małe wielkie chwile",
-    enlargePhoto: "Powiększ zdjęcie",
-    photoPreview: "Tymczasowe zdjęcie pary",
-    closePhoto: "Zamknij zdjęcie",
     proposalEyebrow: "Niezapomniany dzień",
     proposalTitle: "Oświadczyny",
     proposalDate: "30 listopada 2026",
     proposalText: "W ogrodach Kumamoto w Japonii, jedno kolano na ziemi i tak na zawsze.",
     proposalCaption: "Kumamoto, Japonia · 30 listopada 2026",
     proposalAlt: "Oświadczyny w ogrodzie w Kumamoto w Japonii, 30 listopada 2026 roku",
-    liveEyebrow: "A teraz w ruchu",
-    liveTitle: "Paski na żywo",
     liveLabel: "Cztery animowane paski z fotobudki z parą",
     liveHint: "Przesuń, aby zobaczyć więcej",
     eventEyebrow: "Nasz wielki dzień",
@@ -204,11 +189,6 @@ const translations = { // Reúne las cadenas por idioma.
     mapLink: "Zobacz w Google Maps ↗", // Nombra el enlace al mapa en polaco.
     details: "Godziny, miejsce przyjęcia i strój są przykładowe. Ostateczne szczegóły podamy później.",
     photoSection: "Nasza historia na zdjęciach", // Nombra la sección fotográfica en polaco.
-    photoAlt: "Cztery czarno-białe zdjęcia pary.", // Describe las cuatro fotos en polaco.
-    pausePhotos: "Wstrzymaj zdjęcia", // Nombra la acción de pausar en polaco.
-    resumePhotos: "Wznów zdjęcia", // Nombra la acción de reanudar en polaco.
-    nextPhotos: "Następne zdjęcia", // Nombra el avance manual en polaco.
-    photoPosition: "Zestaw {number} z 4", // Anuncia en polaco el grupo seleccionado.
     venueEyebrow: "KOŚCIÓŁ ŚW. WOJCIECHA", // Identifica la iglesia en polaco.
     venueTitle: "Dlaczego to miejsce?", // Titula la explicación familiar en polaco.
     venueName: "Kościół św. Wojciecha", // Introduce el nombre destacado de la iglesia.
@@ -226,24 +206,11 @@ const guestName = params.get("invitado")?.trim() || ""; // Obtiene el nombre sin
 const guestElement = document.querySelector("#guest-name"); // Localiza el espacio reservado al invitado.
 const languageButtons = document.querySelectorAll("[data-language]"); // Localiza los botones de idioma.
 const cinematicIntro = document.querySelector(".cinematic-intro");
-const photoStrip = document.querySelector(".photo-area .photo-strip"); // Localiza la tira de la galería, no la de la portada.
-const photoMachine = document.querySelector(".photo-area .photo-machine"); // Localiza la máquina de la galería.
-const photoToggle = document.querySelector(".photo-toggle"); // Localiza el control del cambio automático.
-const photoNext = document.querySelector(".photo-next"); // Localiza el botón para avanzar manualmente.
-const photoStatus = document.querySelector(".photo-status"); // Localiza el anuncio accesible de la tira.
-const photoOpen = document.querySelector(".photo-open");
-const photoDialog = document.querySelector(".photo-dialog");
 const rsvpForm = document.querySelector(".rsvp-form");
 const rsvpFeedback = document.querySelector(".rsvp-feedback");
-const photos = photoStrip.querySelectorAll("img"); // Reúne las cuatro imágenes de la tira.
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)"); // Consulta la preferencia de movimiento.
 const initialLanguage = params.get("lang") === "pl" ? "pl" : "es"; // Selecciona polaco solo cuando la URL lo solicita.
-let currentPhoto = 1; // Comienza por la primera tira.
-let machineVisible = false; // Espera a que se observe el mosaico de fotos.
-let hasPrinted = false; // Registra si se mostró la primera impresión.
-let cycleTimer; // Guarda el temporizador del cambio de tira.
 let currentLanguage = initialLanguage; // Guarda el idioma activo para el control fotográfico.
-let photosPaused = false; // Inicia el cambio automático sin pausa manual.
 let rsvpPreviewed = false;
 
 guestElement.textContent = guestName; // Inserta el nombre como texto, no como HTML.
@@ -278,11 +245,7 @@ function setLanguage(language) { // Aplica las traducciones del idioma seleccion
     button.classList.toggle("is-active", active); // Refleja visualmente la selección.
     button.setAttribute("aria-pressed", String(active)); // Comunica la selección a tecnologías de asistencia.
   }); // Termina de actualizar los botones.
-  updatePhotoToggle(); // Traduce el control según el estado actual.
-  photoDialog.querySelector("img").alt = copy.photoPreview;
   if (rsvpPreviewed) rsvpFeedback.textContent = copy.rsvpPreview;
-  photoNext.hidden = false; // Muestra el avance manual después de activar el código.
-  if (photoStatus.textContent) photoStatus.textContent = copy.photoPosition.replace("{number}", currentPhoto); // Mantiene el anuncio manual en el idioma seleccionado.
   decorateIntroText(document.querySelector(".intro-kicker"), copy.introTitle);
 } // Cierra la función de cambio de idioma.
 
@@ -326,11 +289,6 @@ languageButtons.forEach((button) => { // Configura cada botón de idioma.
   }); // Termina el manejador de selección de idioma.
 }); // Termina la configuración de los botones de idioma.
 
-function updatePhotoToggle() { // Sincroniza visibilidad y nombre del control de fotos.
-  photoToggle.hidden = reducedMotion.matches; // Oculta el control si el sistema ya detiene el ciclo.
-  photoToggle.textContent = translations[currentLanguage][photosPaused ? "resumePhotos" : "pausePhotos"]; // Nombra la acción disponible en el idioma activo.
-} // Cierra la actualización del control.
-
 const liveVideos = [...document.querySelectorAll(".live-video")]; // Reúne las tiras animadas.
 let livePaused = reducedMotion.matches; // Solo se detienen si el sistema pide menos movimiento.
 function syncLiveVideos() { // Reproduce en bucle solo los vídeos visibles y con la pestaña activa.
@@ -350,33 +308,6 @@ if ("IntersectionObserver" in window) {
 document.addEventListener("visibilitychange", syncLiveVideos);
 reducedMotion.addEventListener("change", () => { livePaused = reducedMotion.matches; syncLiveVideos(); });
 
-photoToggle.addEventListener("click", () => { // Responde al control de reproducción.
-  photosPaused = !photosPaused; // Alterna la pausa solicitada por la persona.
-  updatePhotoToggle(); // Cambia el texto para ofrecer la acción inversa.
-  scheduleCycle(); // Cancela o programa el siguiente cambio.
-}); // Termina el manejador del control.
-
-photoNext.addEventListener("click", () => { // Responde al avance manual de fotografías.
-  selectPhoto(currentPhoto % 4 + 1); // Avanza una tira y vuelve a la primera tras la cuarta.
-  photoStatus.textContent = translations[currentLanguage].photoPosition.replace("{number}", currentPhoto); // Anuncia la tira elegida en el idioma activo.
-  scheduleCycle(); // Reinicia la espera automática sin eliminar una pausa existente.
-}); // Termina el manejador de avance manual.
-
-photoOpen.hidden = false;
-photoOpen.addEventListener("click", () => {
-  photoDialog.querySelector("img").src = photos[0].src;
-  photoDialog.showModal();
-});
-function closePhotoDialog() {
-  photoDialog.close();
-  photoOpen.focus({ preventScroll: true });
-}
-document.querySelector(".dialog-close").addEventListener("click", closePhotoDialog);
-photoDialog.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
-  event.preventDefault();
-  closePhotoDialog();
-});
 rsvpForm.hidden = false;
 document.querySelector("#rsvp-name").value = guestName.slice(0, 120);
 rsvpForm.addEventListener("submit", (event) => {
@@ -402,52 +333,9 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateCountdown();
 });
 
-function printPhoto() { // Reinicia la animación de impresión.
-  photoStrip.classList.remove("is-printing"); // Retira la clase de animación anterior.
-  void photoStrip.offsetWidth; // Fuerza el cálculo necesario para reiniciar la animación.
-  photoStrip.classList.add("is-printing"); // Activa la entrada de la tarjeta fotográfica.
-} // Cierra la función de impresión.
-
-function selectPhoto(number) { // Selecciona una de las cuatro tiras.
-  currentPhoto = number; // Recuerda la tira activa.
-  photos.forEach((photo, index) => { // Recorre las cuatro posiciones de la tira.
-    photo.src = `assets/fotos/foto-0${number}-${index + 1}.jpg`; // Asigna la fotografía correspondiente.
-  }); // Termina de actualizar las fotografías.
-  printPhoto(); // Anima la aparición de la nueva tira.
-} // Cierra la selección de tira.
-
-function scheduleCycle() { // Programa el cambio automático cuando está permitido.
-  clearTimeout(cycleTimer); // Cancela cualquier temporizador anterior.
-  if (!document.querySelector(".cover").hidden || !machineVisible || document.hidden || reducedMotion.matches || photosPaused) return; // No programa cambios con la portada, sin visibilidad o con pausa.
-  cycleTimer = setTimeout(() => { // Inicia la espera hasta el siguiente cambio.
-    selectPhoto(currentPhoto % 4 + 1); // Avanza y vuelve a la primera tira después de la cuarta.
-    photoStatus.textContent = ""; // Retira el anuncio manual anterior sin anunciar cambios automáticos.
-    scheduleCycle(); // Programa el siguiente cambio si sigue permitido.
-  }, 8000); // Espera ocho segundos entre cambios.
-} // Cierra la programación del ciclo.
-
-document.addEventListener("visibilitychange", scheduleCycle); // Reevalúa el ciclo cuando cambia la visibilidad de la pestaña.
 reducedMotion.addEventListener("change", () => { // Detecta cambios de preferencia de movimiento.
   if (reducedMotion.matches) finishIntro();
-  updatePhotoToggle(); // Ajusta la visibilidad del control.
-  scheduleCycle(); // Detiene o reinicia el temporizador según la preferencia.
 }); // Termina el manejador de movimiento reducido.
-
-if ("IntersectionObserver" in window) { // Comprueba si se puede observar la visibilidad del mosaico.
-  const observer = new IntersectionObserver((entries) => { // Observa las entradas de visibilidad.
-    machineVisible = entries.some((entry) => entry.isIntersecting); // Registra si el mosaico está visible.
-    if (machineVisible && !hasPrinted) { // Detecta la primera aparición del mosaico.
-      printPhoto(); // Imprime la primera tira una sola vez.
-      hasPrinted = true; // Recuerda que ya se imprimió.
-    } // Cierra la comprobación de primera aparición.
-    scheduleCycle(); // Ajusta el temporizador a la visibilidad actual.
-  }); // Termina el observador de intersección.
-  observer.observe(photoMachine); // Comienza a observar el mosaico.
-} else { // Mantiene el comportamiento cuando no existe el observador.
-  machineVisible = true; // Considera visible el mosaico como alternativa.
-  printPhoto(); // Imprime la primera tira sin observador.
-  scheduleCycle(); // Inicia el ciclo si no está restringido.
-} // Cierra la selección del modo de observación.
 
 if ("IntersectionObserver" in window) { // Comprueba si se pueden observar los capítulos de la historia.
   const cardObserver = new IntersectionObserver((entries, observer) => { // Observa cuándo entra cada tarjeta.
@@ -485,12 +373,10 @@ cover.hidden = false; // Muestra la portada solamente cuando JavaScript está di
 main.hidden = true; // Mantiene el contenido principal fuera del foco hasta abrirlo.
 if (reducedMotion.matches) cover.classList.add("is-ready");
 footer.hidden = true; // Mantiene el pie fuera del foco durante la portada.
-scheduleCycle(); // Cancela cualquier ciclo mientras la portada siga cerrada.
 let opening = false;
 function finishOpening() {
   cover.hidden = true;
   cover.classList.remove("is-opening-cover");
-  scheduleCycle();
 }
 function openInvitation(animate) {
   finishIntro(false);
@@ -543,7 +429,6 @@ function showView(view, targetId, moveFocus = true) {
   applyView(view);
   if (view !== "home") main.classList.remove("is-open"); // El escalonado del collage no debe esperar si el inicio estaba oculto al abrir.
   markSection(targetId === "historia" ? "fotos" : targetId);
-  scheduleCycle();
   const target = document.getElementById(targetId);
   const firstItem = [...viewItems].find((item) => !item.hidden);
   if (target === firstItem || target.hidden) window.scrollTo({ top: 0, behavior: "instant" });
