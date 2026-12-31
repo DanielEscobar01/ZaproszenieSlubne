@@ -154,7 +154,7 @@ main.is-open { animation: main-in .45s .45s both; }
 .photo-strip { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px 8px 14px; border-radius: 6px; background: linear-gradient(90deg, #fbf9f4, #efeae0); box-shadow: 0 10px 18px #000a; }
 .photo-strip::before { content: ""; position: absolute; z-index: 1; top: 0; right: 0; left: 0; height: 18px; border-radius: 6px 6px 0 0; background: linear-gradient(#000000a6, transparent); pointer-events: none; }
 .photo-strip img { display: block; width: 100%; height: auto; aspect-ratio: 1.1; border-radius: 4px; object-fit: cover; }
-img[src*="assets/fotos/"]:not([src*="podroz"]) { filter: grayscale(1) contrast(1.06); }
+img[src*="assets/fotos/"]:not([src*="podroz"]):not([src*="color-"]) { filter: grayscale(1) contrast(1.06); }
 .photo-strip img:first-child { object-position: center 38%; }
 .strip-name { padding-top: 4px; color: var(--ink); font-family: var(--heading); font-size: clamp(8px, 2.7cqw, 11px); letter-spacing: .02em; line-height: 1.25; text-transform: uppercase; text-wrap: balance; text-align: center; }
 .photo-strip.is-printing { animation: booth-eject 3.6s cubic-bezier(.4, 0, .2, 1) both; }
@@ -180,7 +180,9 @@ img[src*="assets/fotos/"]:not([src*="podroz"]) { filter: grayscale(1) contrast(1
 .story-photo.tokyo img { aspect-ratio: 4 / 3; object-position: 30% 40%; }
 .story-photo.zadar { padding: 10px 10px 16px; rotate: 1deg; }
 .story-photo.zadar img { aspect-ratio: 4 / 5; object-position: center 48%; }
-.story-photo.zadar figcaption, .story-photo.tokyo figcaption, .story-photo.kyoto figcaption { padding-top: 14px; color: var(--accent); font-family: var(--heading); font-size: 15px; font-style: italic; letter-spacing: .04em; text-align: center; }
+.story-photo.random { padding: 10px 10px 16px; rotate: -1.5deg; }
+.story-photo.random img { aspect-ratio: 1; object-position: center 28%; }
+.story-photo.random figcaption, .story-photo.zadar figcaption, .story-photo.tokyo figcaption, .story-photo.kyoto figcaption { padding-top: 14px; color: var(--accent); font-family: var(--heading); font-size: 15px; font-style: italic; letter-spacing: .04em; text-align: center; }
 .editorial-print-main .hero-photo { object-position: 68% 58%; }
 .event-card { padding: 32px 24px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); text-align: center; box-shadow: 0 10px 30px #25231f14; }
 .date-label { color: var(--accent); }
