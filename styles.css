@@ -108,6 +108,7 @@ body:has(.cover:not([hidden])) .desktop-photo-copy { visibility: hidden; }
 .editorial-print-main { --tilt: 5deg; z-index: 2; top: 32%; left: 4%; width: 57%; }
 .editorial-print-top { --tilt: 9deg; z-index: 2; top: 0; right: 1%; width: 34%; }
 .editorial-print-top img { aspect-ratio: 1; object-position: center 42%; }
+.editorial-print-bottom img { object-position: center 70%; }
 .editorial-print-bottom { --tilt: -8deg; z-index: 4; right: 0; bottom: 66px; width: 34%; }
 .editorial-link { position: absolute; z-index: 6; bottom: 0; display: flex; width: 47%; min-height: 56px; justify-content: center; align-items: center; padding: 10px; border: 1px solid var(--accent); border-radius: 14px; background: var(--surface); box-shadow: 0 7px 14px #302c2422; color: var(--accent); font-family: var(--heading); font-size: 18px; font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; transform: rotate(var(--tilt)); }
 .editorial-link::after { content: "\2192"; content: "\2192" / ""; margin-left: 6px; }
@@ -173,6 +174,9 @@ img[src*="assets/fotos/"]:not([src*="podroz"]) { filter: grayscale(1) contrast(1
 .story-photo.proposal { padding: 10px 10px 16px; rotate: -1.5deg; }
 .story-photo.proposal img { aspect-ratio: 16 / 10; object-position: 62% 60%; }
 .story-photo.proposal figcaption { padding-top: 14px; color: var(--accent); font-family: var(--heading); font-size: 15px; font-style: italic; letter-spacing: .04em; text-align: center; }
+.story-photo.kyoto { padding: 10px 10px 16px; rotate: 1.5deg; }
+.story-photo.kyoto img { aspect-ratio: 4 / 5; object-position: center 62%; }
+.story-photo.kyoto figcaption { padding-top: 14px; color: var(--accent); font-family: var(--heading); font-size: 15px; font-style: italic; letter-spacing: .04em; text-align: center; }
 .editorial-print-main .hero-photo { object-position: 68% 58%; }
 .live-strips { margin-top: 40px; }
 .live-strips h3 { margin: 4px 0 18px; color: var(--accent); font-family: var(--heading); font-size: 28px; font-weight: 500; line-height: 1.15; }
