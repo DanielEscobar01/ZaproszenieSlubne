@@ -47,7 +47,7 @@ La fecha de la ceremonia es el 20 de mayo de 2028. Los textos se pueden actualiz
 
 Los recortes de las cuatro tiras están en `assets/fotos/`. Solo se usan en la máquina de la portada: una placa de plata con ranura remachada, textos grabados a los lados («Reserva la fecha» y 20 · 05 · 28) y una bandeja inferior. La tira sale de la ranura a tirones, foto a foto, durante 3,6 segundos, con un destello plateado en la ranura; las fotos se muestran en blanco y negro. La pantalla de fotos ya no repite la máquina. Al publicar el proyecto, las fotos también serán públicas.
 
-Las fotos actuales se usan como ejemplos provisionales. Para sustituirlas, conserva los nombres `foto-01-1.jpg` a `foto-04-4.jpg`: el primer número identifica uno de los cuatro grupos y el segundo la posición dentro del grupo. La portada usa `foto-04-1.jpg` a `foto-04-4.jpg` (y el resto de grupos se conservan como archivo); el collage usa `podroz.jpg`, `podroz-pareja.jpg` (el cuadro «A & D») y `podroz-kioto.jpg` (el cuadro «Kioto»). El panel de escritorio usa `foto-01-1.jpg`; los capítulos usan `foto-02-3.jpg` y `foto-04-3.jpg`.
+Las fotos actuales se usan como ejemplos provisionales. Para sustituirlas, conserva los nombres `foto-01-1.jpg` a `foto-04-4.jpg`: el primer número identifica uno de los cuatro grupos y el segundo la posición dentro del grupo. La portada usa `foto-04-1.jpg` a `foto-04-4.jpg` (y el resto de grupos se conservan como archivo); el collage usa `podroz.jpg`, `podroz-pareja.jpg` (el cuadro «A & D») y `podroz-kioto.jpg` (cuadro sin pie). El panel de escritorio usa `foto-01-1.jpg`; los capítulos usan `foto-02-3.jpg` y `foto-04-3.jpg`.
 
 Al seleccionar un idioma, se intenta actualizar `lang` en la URL sin eliminar `invitado` ni otros parámetros. Si el navegador impide actualizar la URL, el idioma se cambia igualmente y el error queda en la consola.
 
@@ -64,4 +64,4 @@ Las fotos de `assets/fotos/` se muestran en blanco y negro mediante un filtro CS
 
 `assets/fotos/celebracion-2026-08-28.jpg` (1024×683) es la única foto de este grupo en blanco y negro de origen, aunque el filtro global también la afectaría; aparece sobre el mensaje de agradecimiento al final del inicio.
 
-Solo la tarjeta de la pedida (Kumamoto, 30 de noviembre de 2026) lleva fecha y lugar visibles. Las demás fotos de la pantalla de fotos y la del agradecimiento son decorativas y no llevan pie. El foco de teclado de los pulsadores es un aro redondo alrededor del botón, no un rectángulo.
+Solo la tarjeta de la pedida (Kumamoto, 30 de noviembre de 2026) lleva fecha y lugar, y es el único sitio que menciona un lugar; las descripciones (alt) del resto de fotos tampoco los nombran. Las demás fotos de la pantalla de fotos y la del agradecimiento son decorativas y no llevan pie. El foco de teclado de los pulsadores es un aro redondo alrededor del botón, no un rectángulo.
