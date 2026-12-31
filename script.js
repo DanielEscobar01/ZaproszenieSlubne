@@ -351,6 +351,20 @@ async function revealParty() {
 }
 revealParty();
 const cover = document.querySelector(".cover"); // Localiza la portada interactiva.
+const coverStrip = cover.querySelector(".photo-strip");
+const coverStripImages = coverStrip.querySelectorAll("img");
+let coverStripNumber = 1;
+const preloadStrip = (number) => coverStripImages.forEach((_, index) => { new Image().src = `assets/fotos/foto-0${number}-${index + 1}.jpg`; });
+coverStrip.addEventListener("animationend", (event) => { // Bucle: imprime una tira, la deja unos segundos, la retira y imprime la siguiente.
+  if (event.animationName === "booth-eject") {
+    coverStrip.classList.add("is-leaving");
+    preloadStrip(coverStripNumber % 4 + 1);
+  } else if (event.animationName === "booth-leave") {
+    coverStripNumber = coverStripNumber % 4 + 1;
+    coverStripImages.forEach((image, index) => { image.src = `assets/fotos/foto-0${coverStripNumber}-${index + 1}.jpg`; });
+    coverStrip.classList.remove("is-leaving");
+  }
+});
 const main = document.querySelector("main"); // Localiza el contenido principal de la invitación.
 const footer = document.querySelector(".site-footer"); // Localiza el pie de la invitación.
 cover.hidden = false; // Muestra la portada solamente cuando JavaScript está disponible.
@@ -451,9 +465,6 @@ function finishIntro(moveFocus = true) {
     document.querySelector(cover.hidden ? "#headline" : "#cover-names").focus({ preventScroll: true });
   }
 }
-cinematicIntro.addEventListener("animationend", (event) => {
-  if (event.animationName === "intro-continue-in") event.target.focus({ preventScroll: true }); // «Continuar» aparece solo al terminar la secuencia.
-});
 cinematicIntro.addEventListener("keydown", (event) => {
   if (event.key !== "Tab") return;
   const controls = [...cinematicIntro.querySelectorAll("button")].filter((button) => getComputedStyle(button).visibility !== "hidden");

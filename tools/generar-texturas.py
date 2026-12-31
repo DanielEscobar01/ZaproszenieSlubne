@@ -18,7 +18,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "metal"
 OUT.mkdir(parents=True, exist_ok=True)
 
 TONES = {
-    "peltre": {"plate": (0.43, 0.375, 0.325), "piece": (0.66, 0.595, 0.515), "paper": (0.9, 0.88, 0.84)},
+    "peltre": {"plate": (0.43, 0.375, 0.325), "piece": (0.66, 0.595, 0.515), "paper": (0.93, 0.885, 0.79)},
     "plata": {"plate": (0.46, 0.47, 0.485), "piece": (0.74, 0.75, 0.765), "paper": (0.92, 0.92, 0.92)},
 }
 tone = TONES[sys.argv[1] if len(sys.argv) > 1 else "peltre"]
@@ -59,16 +59,19 @@ def brushed(h, w, seed, long=46, short=0.65):
     return out.astype(np.float32)
 
 
-def scratches(h, w, count, seed, tilt=22):
+def scratches(h, w, count, seed, tilt=22, wrap=False):
     rng = np.random.default_rng(seed)
     layer = Image.new("L", (w, h), 0)
     draw = ImageDraw.Draw(layer)
+    offsets = [(ox * w, oy * h) for ox in (-1, 0, 1) for oy in (-1, 0, 1)] if wrap else [(0, 0)]
     for _ in range(count):
         x, y = rng.uniform(0, w), rng.uniform(0, h)
         angle = np.radians(rng.normal(0, tilt) if rng.random() < 0.8 else rng.uniform(0, 180))
         length = rng.uniform(30, w * 0.45)
         dx, dy = np.cos(angle) * length, np.sin(angle) * length
-        draw.line([(x, y), (x + dx, y + dy)], fill=int(rng.uniform(25, 140)), width=1)
+        shade_value = int(rng.uniform(25, 140))
+        for ox, oy in offsets:
+            draw.line([(x + ox, y + oy), (x + dx + ox, y + dy + oy)], fill=shade_value, width=1)
     return blur(np.asarray(layer, np.float32) / 255, 0.55)
 
 
@@ -80,8 +83,12 @@ def spots(h, w, count, seed):
     return blur(layer, 1.6) * 14
 
 
-def shade(height, albedo, spec=0.25, shin=22.0, bump=1.0, ao_strength=0.35, micro=None):
-    gy, gx = np.gradient(height)
+def shade(height, albedo, spec=0.25, shin=22.0, bump=1.0, ao_strength=0.35, micro=None, periodic=False):
+    if periodic:
+        gy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) / 2
+        gx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) / 2
+    else:
+        gy, gx = np.gradient(height)
     n = np.dstack([-gx * bump, -gy * bump, np.ones_like(height)])
     n /= np.linalg.norm(n, axis=2, keepdims=True)
     diffuse = np.clip(n @ LIGHT, 0, 1)
@@ -246,7 +253,7 @@ def make_lip(w=1000, h=150):
 
 
 # ---------------------------------------------------------------- pulsador
-def make_button(s=360):
+def make_button(name="pulsador", albedo_rgb=None, spec=0.55, shin=30, s=360):
     y, x = np.mgrid[0:s, 0:s].astype(np.float32)
     c = s / 2
     r = np.hypot(x - c, y - c)
@@ -261,12 +268,135 @@ def make_button(s=360):
     rings = blur(rng.standard_normal((s, s)).astype(np.float32), 0.7, 0.7)
     radial_noise = np.sin(r * 2.1 + rng.uniform(0, 6) + 3 * fbm(s, s, 22, 3, 52)) * 0.35
     height += (rings * 0.25 + radial_noise) * (inside > 28)
-    albedo = np.array(tone["piece"], np.float32)[None, None, :]
-    rgb = shade(height, albedo, spec=0.55, shin=30, bump=0.8)
+    base = np.array(albedo_rgb or tone["piece"], np.float32)
+    rgb = shade(height, base[None, None, :], spec=spec, shin=shin, bump=0.8)
     cone = 0.5 + 0.5 * np.cos(2 * (theta - 0.9))
-    rgb += (cone[..., None] * 0.1 * (inside > 28)[..., None]) * np.array(tone["piece"], np.float32)
+    rgb += (cone[..., None] * 0.1 * (inside > 28)[..., None]) * base
     img = finish_object(rgb, mask, 3, 14, 11, 0.85)
-    img.save(OUT / "pulsador.webp", quality=88, method=6)
+    img.save(OUT / f"{name}.webp", quality=88, method=6)
+
+
+def periodic_noise(h, w, sigma, seed):
+    rng = np.random.default_rng(seed)
+    a = blur(rng.standard_normal((h, w)).astype(np.float32), sigma)
+    return a / (a.std() + 1e-9)
+
+
+# ---------------------------------------------------------------- fondo repetible
+def make_tile(s=900):
+    low = periodic_noise(s, s, 120, 61)
+    mid = periodic_noise(s, s, 28, 62)
+    fine = periodic_noise(s, s, 6, 63)
+    rng = np.random.default_rng(64)
+    br = blur(rng.standard_normal((s, s)).astype(np.float32), 46, 0.65)
+    br = br / br.std()
+    sc = scratches(s, s, 150, 65, wrap=True)
+    height = br * 0.2 + sc * -1.4 + mid * 0.5 + fine * 0.15
+    albedo = np.array([c * 0.8 for c in tone["plate"]], np.float32)[None, None, :] * (
+        1 + 0.2 * low[..., None] + 0.08 * mid[..., None] + 0.03 * br[..., None]
+    )
+    albedo += sc[..., None] * 0.15
+    rgb = shade(height, albedo, spec=0.16, shin=14, bump=0.7, micro=np.clip(0.5 + 0.22 * br, 0, 1), periodic=True)
+    rgb += np.random.default_rng(66).normal(0, 0.01, rgb.shape).astype(np.float32)
+    to_image(rgb).save(OUT / "fondo.webp", quality=80, method=6)
+
+
+# ---------------------------------------------------------------- papel
+def make_paper(s=512):
+    rng = np.random.default_rng(71)
+    low = periodic_noise(s, s, 60, 72)
+    mid = periodic_noise(s, s, 9, 73)
+    fine = periodic_noise(s, s, 1.1, 74)
+    fibers = Image.new("L", (s, s), 0)
+    draw = ImageDraw.Draw(fibers)
+    for _ in range(900):
+        x, y = rng.uniform(0, s), rng.uniform(0, s)
+        angle = rng.uniform(0, np.pi)
+        length = rng.uniform(4, 16)
+        value = int(rng.uniform(20, 70))
+        for ox in (-s, 0, s):
+            for oy in (-s, 0, s):
+                draw.line([(x + ox, y + oy), (x + ox + np.cos(angle) * length, y + oy + np.sin(angle) * length)], fill=value, width=1)
+    fib = blur(np.asarray(fibers, np.float32) / 255, 0.5)
+    height = mid * 0.1 + fine * 0.16 + fib * 0.8
+    base = np.array(tone["paper"], np.float32)[None, None, :] * (1 + 0.02 * low[..., None] + 0.01 * mid[..., None] + 0.012 * fine[..., None])
+    rgb = shade(height, base, spec=0.0, bump=0.25, ao_strength=0.0, periodic=True)
+    rgb = rgb * 1.1 - fib[..., None] * 0.045
+    to_image(rgb).save(OUT / "papel.webp", quality=84, method=6)
+
+
+# ---------------------------------------------------------------- placa rectangular (botones y barra)
+def make_plaque(name, w, h, hw, hh, r, face=0.72, shadow=(0, 10, 9, 0.7)):
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = sd_round_box(x, y, w / 2, h / 2 - 4, hw, hh, r)
+    mask = np.clip(0.5 - d, 0, 1)
+    inside = -d
+    height = smoothstep(0, 10, inside) * 5 + 0.8 * np.exp(-(((inside - 16) / 2.2) ** 2))
+    br = brushed(h, w, 81, long=70, short=0.6)
+    height += br * 0.2 + scratches(h, w, 14, 82) * -0.8
+    albedo = np.array(tone["piece"], np.float32)[None, None, :] * face
+    rgb = shade(height, albedo, spec=0.42, shin=22, bump=0.95, micro=np.clip(0.5 + 0.3 * br, 0, 1))
+    finish_object(rgb, mask, shadow[0], shadow[1], shadow[2], shadow[3]).save(OUT / f"{name}.webp", quality=88, method=6)
+
+
+# ---------------------------------------------------------------- esfera del contador
+def make_dial(s=360):
+    y, x = np.mgrid[0:s, 0:s].astype(np.float32)
+    c = s / 2
+    r = np.hypot(x - c, y - c)
+    R = s * 0.43
+    mask = np.clip(R + 0.5 - r, 0, 1)
+    inside = R - r
+    bezel = 30
+    face = smoothstep(bezel - 4, bezel + 8, inside)
+    height = smoothstep(0, 10, inside) * 9
+    height -= face * 7.5
+    height += 0.9 * np.exp(-(((inside - 13) / 2.2) ** 2))
+    rng = np.random.default_rng(91)
+    height += blur(rng.standard_normal((s, s)).astype(np.float32), 1.0, 1.0) * 0.16 * face
+    base = np.array(tone["piece"], np.float32)
+    albedo = base[None, None, :] * (1 - 0.62 * face[..., None])
+    rgb = shade(height, albedo, spec=0.55, shin=24, bump=0.9, ao_strength=0.6)
+    rgb *= (1 - 0.25 * face[..., None] * np.clip((y - c) / R, -1, 1)[..., None] * -1)
+    finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / "esfera.webp", quality=88, method=6)
+
+
+def make_bezel(s=360):
+    y, x = np.mgrid[0:s, 0:s].astype(np.float32)
+    c = s / 2
+    r = np.hypot(x - c, y - c)
+    outer, inner = s * 0.47, s * 0.355
+    d = np.maximum(r - outer, inner - r)
+    mask = np.clip(0.5 - d, 0, 1)
+    t = np.clip((r - inner) / (outer - inner), 0, 1)
+    height = np.clip(np.sin(t * np.pi), 0, None) ** 0.8 * 13 + smoothstep(0.0, 0.08, t) * smoothstep(0.0, 0.08, 1 - t) * 1.5
+    height -= 1.1 * np.exp(-(((t - 0.22) / 0.03) ** 2)) + 1.1 * np.exp(-(((t - 0.78) / 0.03) ** 2))
+    rng = np.random.default_rng(101)
+    theta = np.arctan2(y - c, x - c)
+    height += blur(rng.standard_normal((s, s)).astype(np.float32), 0.8, 0.8) * 0.12
+    base = np.array((0.74, 0.62, 0.43), np.float32)
+    rgb = shade(height, base[None, None, :], spec=0.7, shin=26, bump=0.9, ao_strength=0.3)
+    rgb *= 0.92 + 0.18 * np.cos(theta - 0.8)[..., None]
+    finish_object(rgb, mask, 2, 11, 9, 0.8).save(OUT / "bisel.webp", quality=90, method=6)
+
+
+def make_seal(s=360):
+    y, x = np.mgrid[0:s, 0:s].astype(np.float32)
+    c = s / 2
+    r = np.hypot(x - c, y - c)
+    theta = np.arctan2(y - c, x - c)
+    rng = np.random.default_rng(111)
+    wobble = sum(rng.uniform(0.01, 0.035) * np.cos(k * theta + rng.uniform(0, 6.28)) for k in range(2, 9))
+    R = s * 0.40 * (1 + wobble)
+    mask = np.clip(R + 0.5 - r, 0, 1)
+    inside = R - r
+    height = smoothstep(0, 30, inside) * 10 + 1.0 * blur(rng.standard_normal((s, s)).astype(np.float32), 5, 5)
+    ring = np.exp(-(((r - s * 0.285) / 6) ** 2)) * 5
+    inner = smoothstep(s * 0.27, s * 0.24, r) * -3.5
+    height += ring + inner
+    base = np.array((0.46, 0.09, 0.14), np.float32)
+    rgb = shade(height, base[None, None, :], spec=0.55, shin=18, bump=1.0, ao_strength=0.5)
+    finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / "sello.webp", quality=90, method=6)
 
 
 if __name__ == "__main__":
@@ -275,5 +405,13 @@ if __name__ == "__main__":
     make_tray()
     make_lip()
     make_button()
+    make_button("pulsador-negro", albedo_rgb=(0.2, 0.2, 0.21), spec=0.75, shin=38)
+    make_tile()
+    make_paper()
+    make_plaque("boton", 600, 190, 285, 70, 26, face=0.72, shadow=(0, 9, 7, 0.65))
+    make_plaque("barra", 1000, 190, 480, 70, 32, face=0.6, shadow=(0, 11, 9, 0.75))
+    make_dial()
+    make_bezel()
+    make_seal()
     for f in sorted(OUT.glob("*.webp")):
         print(f.name, f.stat().st_size // 1024, "KB")
