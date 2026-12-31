@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&amp;family=Mea+Culpa&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" referrerpolicy="no-referrer">
     <script>
       (function () { // GitHub Pages cachea 10 min: si el navegador conserva una versión vieja, se recarga una sola vez.
-        var BUILD = "20261231-17";
+        var BUILD = "20261231-18";
         document.documentElement.dataset.build = BUILD; // skrypt.js lo usa para que los archivos de audio también se actualicen
         try {
           fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
@@ -21,9 +21,9 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="style.css?v=20261231-17"><!-- Carga la presentación de la página. -->
-    <script src="assets/przyjecie-szyfrowane.js?v=20261231-17"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
-    <script src="skrypt.js?v=20261231-17" defer></script><!-- Carga la interacción después de analizar el HTML. -->
+    <link rel="stylesheet" href="style.css?v=20261231-18"><!-- Carga la presentación de la página. -->
+    <script src="assets/przyjecie-szyfrowane.js?v=20261231-18"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
+    <script src="skrypt.js?v=20261231-18" defer></script><!-- Carga la interacción después de analizar el HTML. -->
   </head><!-- Cierra los metadatos. -->
   <body><!-- Abre el contenido visible. -->
     <section class="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-kicker" tabindex="-1" hidden>
@@ -137,7 +137,7 @@
                 <div class="flip-unit"><div class="flip-card" data-flip="seconds"><i class="shadow"></i><i class="stack t"></i><i class="stack b"></i><div class="half top"><span>00</span></div><div class="half bottom"><span>00</span></div><div class="leaf front"><span>00</span></div><div class="leaf back"><span>00</span></div><i class="seam"></i><i class="axle l"></i><i class="axle r"></i><i class="clip l"></i><i class="clip r"></i></div><span class="flip-label" data-i18n="unitSeconds">segundos</span></div>
               </div>
             </div>
-            <p class="countdown-note" data-i18n="countdownNote">hasta la ceremonia · hora de Poznań</p>
+            <p class="countdown-note" data-i18n="countdownNote">hasta la ceremonia</p>
             <p class="countdown-done" data-i18n="countdownDone" hidden>¡Hoy es el gran día!</p>
           </div>
           <div class="date-block"><!-- Agrupa la etiqueta y la fecha. -->
@@ -146,7 +146,6 @@
           </div><!-- Cierra el bloque de fecha. -->
           <div class="day-block">
             <h3 data-i18n="daySchedule">El itinerario</h3>
-            <p class="example-label" data-i18n="dayScheduleNote">Horarios de ejemplo, todavía por confirmar. Todas las horas están en hora de Polonia.</p>
             <ol class="day-timeline">
               <li><time>14:00</time><div><p data-i18n="dayCeremony">La ceremonia</p><span data-i18n="location">Iglesia de San Adalberto · Poznań</span></div></li>
               <li class="slot" data-slot="1" hidden></li>
