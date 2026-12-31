@@ -20,9 +20,9 @@ const translations = { // Reúne las cadenas por idioma.
     proposalCaption: "Kumamoto, Japón · 30 de noviembre de 2026",
     proposalAlt: "La pedida de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026",
     kyotoCaption: "Kioto, Japón · noviembre de 2026",
-    kyotoAlt: "Daniel y Aleksandra caminando de la mano entre las puertas torii de Kioto, Japón, en noviembre de 2026",
-    liveLabel: "Cuatro tiras de fotomatón animadas de la pareja",
-    liveHint: "Desliza para ver más",
+    tokyoCaption: "Tokio, Japón · noviembre de 2026",
+    tokyoAlt: "Aleksandra y Daniel abrazados en el cruce de Shibuya, en Tokio, Japón, en noviembre de 2026",
+    kyotoAlt: "Aleksandra y Daniel caminando de la mano entre las puertas torii de Kioto, Japón, en noviembre de 2026",
     eventEyebrow: "El gran día",
     dayLink: "Ver el plan del día",
     collageDetails: "Detalles de la boda",
@@ -122,9 +122,9 @@ const translations = { // Reúne las cadenas por idioma.
     proposalCaption: "Kumamoto, Japonia · 30 listopada 2026",
     proposalAlt: "Oświadczyny w ogrodzie w Kumamoto w Japonii, 30 listopada 2026 roku",
     kyotoCaption: "Kioto, Japonia · listopad 2026",
-    kyotoAlt: "Daniel i Aleksandra idą za rękę wśród bram torii w Kioto w Japonii w listopadzie 2026 roku",
-    liveLabel: "Cztery animowane paski z fotobudki z parą",
-    liveHint: "Przesuń, aby zobaczyć więcej",
+    tokyoCaption: "Tokio, Japonia · listopad 2026",
+    tokyoAlt: "Aleksandra i Daniel przytuleni na skrzyżowaniu Shibuya w Tokio w Japonii w listopadzie 2026 roku",
+    kyotoAlt: "Aleksandra i Daniel idą za rękę wśród bram torii w Kioto w Japonii w listopadzie 2026 roku",
     eventEyebrow: "Nasz wielki dzień",
     dayLink: "Zobacz plan dnia",
     collageDetails: "Szczegóły ślubu",
@@ -293,24 +293,6 @@ languageButtons.forEach((button) => { // Configura cada botón de idioma.
   }); // Termina el manejador de selección de idioma.
 }); // Termina la configuración de los botones de idioma.
 
-const liveVideos = [...document.querySelectorAll(".live-video")]; // Reúne las tiras animadas.
-let livePaused = reducedMotion.matches; // Solo se detienen si el sistema pide menos movimiento.
-function syncLiveVideos() { // Reproduce en bucle solo los vídeos visibles y con la pestaña activa.
-  liveVideos.forEach((video) => {
-    const visible = video.dataset.visible !== "false";
-    if (!livePaused && visible && !document.hidden) video.play().catch(() => {});
-    else video.pause();
-  });
-}
-if ("IntersectionObserver" in window) {
-  const liveObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => { entry.target.dataset.visible = String(entry.isIntersecting); });
-    syncLiveVideos();
-  }, { threshold: 0.3 });
-  liveVideos.forEach((video) => { video.dataset.visible = "false"; liveObserver.observe(video); });
-}
-document.addEventListener("visibilitychange", syncLiveVideos);
-reducedMotion.addEventListener("change", () => { livePaused = reducedMotion.matches; syncLiveVideos(); });
 
 rsvpForm.hidden = false;
 document.querySelector("#rsvp-name").value = guestName.slice(0, 120);
