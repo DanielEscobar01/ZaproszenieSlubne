@@ -80,12 +80,20 @@ La información de la fiesta (hora, lugar y cualquier mención) **no está en el
 
 Los textos y la clave viven **fuera del repositorio**, en una carpeta privada (`fiesta.json` y `clave.txt`). Para cambiar los datos de la fiesta: editar `fiesta.json` y ejecutar `node tools/cifrar-fiesta.mjs <fiesta.json> <clave.txt>`; eso regenera `assets/fiesta.enc.js`, que sí se sube. La clave es la misma para todos los invitados a la fiesta: si alguien reenvía su enlace, el destinatario también la verá. Es discreción frente a miradas casuales, no un sistema de seguridad bancario.
 
-## Música, reloj y clima
+## Música, reloj, sello y clima
 
-La música de fondo es el Nocturno Op. 9 n.º 2 de Chopin (Frank Levy, Musopen, dominio público), en `assets/audio/musica.mp3`. Solo suena después de que la persona toca «Continuar» (los navegadores no permiten sonido automático) y se puede silenciar con el icono de la cabecera. El crédito aparece en el pie.
+La música de fondo es «Married Life» (de *Up*, Michael Giacchino), en versión de piano de Jacob's Piano, proporcionada por la pareja, en `assets/audio/musica.mp3` (recortada al primer sonido y con fundido final para el bucle). Para cambiarla basta sustituir ese archivo y el crédito del pie (`.music-credit` en `index.html`). Intenta sonar desde el primer instante; como Safari/iPhone no permite sonido sin un toque, la entrada muestra un único botón «Dotknij, aby zacząć» que arranca la música y la entrada a la vez. Se puede silenciar con el icono de la cabecera.
 
-El contador de «El gran día» es un reloj de solapas sobre un soporte cromado (`assets/metal/pedestal.webp`). Cada cifra gira al cambiar. La hora de la ceremonia (14:00, provisional) está en `CEREMONY_TIME` de `script.js`.
+El contador de «El gran día» es un único reloj de solapas con cuatro tarjetas (días, horas, minutos, segundos) sobre un soporte cromado (`assets/metal/reloj.webp`). Cada cifra gira al cambiar y se actualiza en cada cambio de segundo. La hora de la ceremonia (14:00, provisional) está en `CEREMONY_TIME` de `script.js`.
+
+El sello de cera de la portada (`assets/metal/sello-fecha.webp`) lleva la fecha grabada en relieve dentro de la propia imagen, así nada puede salirse del sello.
+
+Los botones («Zobacz plan dnia», «Szczegóły ślubu», enlaces del mapa y de la página del día) y la barra inferior tienen esquinas totalmente redondeadas, con el estilo crema/vino de siempre.
 
 El clima usa dos medallones: un sol para la máxima y un copo de nieve para la mínima.
 
-Las texturas metálicas de `assets/metal/` se generan con `python3 tools/generar-texturas.py` (requiere numpy y Pillow); el sitio solo carga los `.webp` resultantes.
+La invitación siempre se abre en «Początek» (inicio), aunque la dirección traiga un `#ceremonia` de una visita anterior.
+
+GitHub Pages guarda los archivos 10 minutos en el navegador. Para que nadie vea una versión vieja, `index.html` compara su `BUILD` con `version.json` y se recarga una sola vez si difieren. En cada despliegue hay que cambiar a la vez `BUILD` y los `?v=` de `index.html` y el valor de `version.json`.
+
+Las texturas metálicas de `assets/metal/` se generan con `python3 tools/generar-texturas.py` (requiere numpy y Pillow; el sello usa una tipografía serif del sistema); el sitio solo carga los `.webp` resultantes.

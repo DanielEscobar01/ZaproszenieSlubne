@@ -2,6 +2,8 @@ const translations = { // Reúne las cadenas por idioma.
   es: { // Abre las traducciones españolas.
     introTitle: "NOS CASAMOS",
     introContinue: "Continuar",
+    introStart: "Toca para empezar",
+    introStartSub: "♪ con música",
     openInvitation: "Abrir invitación", // Traduce la apertura animada de la invitación.
     openHint: "Una invitación, muchos recuerdos",
     heroLabel: "Nos casamos",
@@ -42,7 +44,8 @@ const translations = { // Reúne las cadenas por idioma.
     dayColombiaTitle: "Para quienes viajan desde Colombia",
     dayTimezoneText: "En Mayo, Poznań está 7 horas por delante de Colombia. Por ejemplo: las 12:00 en Polonia son las 05:00 en Colombia.",
     dayTimezoneNote: "Conversión para Mayo, con el horario de verano de Polonia. El programa de la boda siempre se muestra en hora local de Poznań.",
-    stripHead: "Poznań · Polonia",
+    stripCity: "Poznań",
+    stripCountry: "Polonia",
     countdownTitle: "Cuenta regresiva",
     countdownNote: "hasta la ceremonia · hora de Poznań",
     countdownDone: "¡Hoy es el gran día!",
@@ -84,6 +87,8 @@ const translations = { // Reúne las cadenas por idioma.
   pl: { // Abre las traducciones polacas.
     introTitle: "BIERZEMY ŚLUB",
     introContinue: "Dalej",
+    introStart: "Dotknij, aby zacząć",
+    introStartSub: "♪ z muzyką",
     openInvitation: "Otwórz zaproszenie", // Traduce la apertura animada de la invitación.
     openHint: "Jedno zaproszenie, wiele wspomnień",
     heroLabel: "Bierzemy ślub",
@@ -124,7 +129,8 @@ const translations = { // Reúne las cadenas por idioma.
     dayColombiaTitle: "Dla gości przyjeżdżających z Kolumbii",
     dayTimezoneText: "W maju Poznań jest 7 godzin przed Kolumbią. Na przykład: godzina 12:00 w Polsce to 05:00 w Kolumbii.",
     dayTimezoneNote: "Przeliczenie dla maja, gdy w Polsce obowiązuje czas letni. Program ślubu zawsze podajemy w czasie lokalnym Poznania.",
-    stripHead: "Poznań · Polska",
+    stripCity: "Poznań",
+    stripCountry: "Polska",
     countdownTitle: "Odliczanie",
     countdownNote: "do ceremonii · czas poznański",
     countdownDone: "Dziś jest nasz wielki dzień!",
@@ -294,9 +300,10 @@ function updateCountdown() {
   countdown.hidden = false;
 }
 updateCountdown();
-window.setInterval(() => {
+(function tickCountdown() { // Se alinea con cada cambio de segundo para que ninguna cifra se salte ni se repita.
   if (!document.hidden) updateCountdown();
-}, 1000);
+  setTimeout(tickCountdown, 1010 - (Date.now() % 1000));
+})();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateCountdown();
 });
@@ -405,7 +412,12 @@ function openInvitation(animate) {
   } else {
     finishOpening();
   }
-  if (!routeFromHash(true)) showView("home", "inicio");
+  try { // Siempre se empieza en «Początek», aunque la URL conserve un apartado de una visita anterior.
+    history.replaceState(history.state, "", `${location.pathname}${location.search}#inicio`);
+  } catch (error) {
+    console.error("No se pudo restablecer la dirección de inicio.", error);
+  }
+  showView("home", "inicio");
 } // Cierra la función de apertura.
 cover.addEventListener("animationend", (event) => {
   if (event.target === cover && event.animationName === "dismiss-cover") finishOpening();
@@ -474,7 +486,7 @@ function finishIntro(moveFocus = true) {
 }
 cinematicIntro.addEventListener("keydown", (event) => {
   if (event.key !== "Tab") return;
-  const controls = [...cinematicIntro.querySelectorAll("button")].filter((button) => getComputedStyle(button).visibility !== "hidden");
+  const controls = [...cinematicIntro.querySelectorAll("button")].filter((button) => button.getClientRects().length > 0 && getComputedStyle(button).visibility !== "hidden");
   const first = controls[0];
   const last = controls[controls.length - 1];
   if (event.shiftKey && (document.activeElement === first || document.activeElement === cinematicIntro)) {
@@ -485,49 +497,70 @@ cinematicIntro.addEventListener("keydown", (event) => {
     first.focus();
   }
 });
-const music = new Audio("assets/audio/musica.mp3"); // Piano de fondo (Chopin); solo suena tras un toque de la persona.
+const music = new Audio("assets/audio/musica.mp3?v=" + (document.documentElement.dataset.build || "")); // Para cambiar la pieza basta sustituir este archivo (y su crédito en el pie).
 music.loop = true;
-music.preload = "none";
-music.volume = 0;
+music.preload = "auto";
 const soundToggle = document.querySelector(".sound-toggle");
-let musicWanted = true;
+const volumeWorks = (() => { music.volume = 0.5; const ok = music.volume === 0.5; music.volume = 1; return ok; })(); // iOS ignora el volumen del elemento
+let musicWanted = true; // pasa a false solo si la persona la silencia
+let resumeAfterHidden = false;
 let musicFade;
 function fadeMusic(target) {
   clearInterval(musicFade);
+  if (!volumeWorks) { if (target === 0) music.pause(); else music.volume = 1; return; }
   musicFade = setInterval(() => {
-    const step = target > music.volume ? 0.02 : -0.04;
+    const step = target > music.volume ? 0.03 : -0.06;
     music.volume = Math.min(1, Math.max(0, music.volume + step));
     if ((step > 0 && music.volume >= target) || (step < 0 && music.volume <= target)) {
       music.volume = target;
       clearInterval(musicFade);
       if (target === 0) music.pause();
     }
-  }, 80);
+  }, 60);
 }
 function syncSoundButton() {
   const playing = !music.paused && musicWanted;
   soundToggle.classList.toggle("is-muted", !playing);
   soundToggle.setAttribute("aria-label", translations[currentLanguage][playing ? "soundMute" : "soundPlay"]);
 }
-function startMusic() {
-  if (!musicWanted || !music.paused) return;
-  music.play().then(() => { fadeMusic(0.4); syncSoundButton(); }).catch(syncSoundButton);
+function playMusic() { // true si empezó a sonar; false si el navegador exige un toque primero
+  if (!musicWanted) return Promise.resolve(false);
+  if (!music.paused) { fadeMusic(1); syncSoundButton(); return Promise.resolve(true); } // ya suena (o se estaba apagando): vuelve a subir
+  if (volumeWorks) music.volume = 0;
+  return music.play().then(() => { fadeMusic(1); syncSoundButton(); return true; }, () => { syncSoundButton(); return false; });
 }
 soundToggle.addEventListener("click", () => {
-  if (music.paused) { musicWanted = true; music.play().then(() => { fadeMusic(0.4); syncSoundButton(); }).catch(syncSoundButton); }
-  else { musicWanted = false; fadeMusic(0); syncSoundButton(); }
-  setTimeout(syncSoundButton, 60);
+  if (!music.paused && musicWanted) { musicWanted = false; fadeMusic(0); }
+  else { musicWanted = true; playMusic(); }
+  syncSoundButton();
+  setTimeout(syncSoundButton, 120);
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { if (!music.paused) music.pause(); }
-  else startMusic();
+  if (document.hidden) { resumeAfterHidden = !music.paused; music.pause(); }
+  else if (resumeAfterHidden && musicWanted) { resumeAfterHidden = false; playMusic(); }
 });
 languageButtons.forEach((button) => button.addEventListener("click", syncSoundButton));
-document.querySelector(".intro-continue").addEventListener("click", () => { finishIntro(); startMusic(); });
-document.querySelector(".open-invitation").addEventListener("click", startMusic);
+["click", "touchend", "keydown"].forEach((type) => document.addEventListener(type, (event) => { // Primer gesto en cualquier parte: el navegador ya permite el sonido.
+  if (event.target.closest && event.target.closest(".sound-toggle")) return;
+  if (music.paused && musicWanted) playMusic();
+}, { capture: true, once: true }));
+
+const introContinue = document.querySelector(".intro-continue");
+let introStarted = false;
+function beginIntro() { // Arranca el texto de la entrada (letra a letra) y, 5,6 s después, aparece «Continuar».
+  if (introStarted) return;
+  introStarted = true;
+  cinematicIntro.classList.remove("is-gated");
+  cinematicIntro.classList.add("is-playing");
+  if (getComputedStyle(introContinue).animationName === "none") finishIntro();
+}
+introContinue.addEventListener("click", () => { finishIntro(); playMusic(); });
+document.querySelector(".open-invitation").addEventListener("click", () => playMusic());
+const autoplay = playMusic(); // Si el navegador permite sonido automático, suena desde el primer instante.
 if (!reducedMotion.matches) {
   cinematicIntro.hidden = false;
-  cinematicIntro.classList.add("is-playing");
+  cinematicIntro.classList.add("is-gated"); // Mientras se decide, solo se ve el botón de inicio (tras una pausa breve).
   cinematicIntro.focus({ preventScroll: true });
-  if (getComputedStyle(document.querySelector(".intro-continue")).animationName === "none") finishIntro();
+  autoplay.then((ok) => { if (ok) beginIntro(); });
+  document.querySelector(".intro-start").addEventListener("click", () => { playMusic(); beginIntro(); });
 }

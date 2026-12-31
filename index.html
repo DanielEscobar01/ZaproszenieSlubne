@@ -7,9 +7,23 @@
     <meta name="description" content="Una invitación muy especial para celebrar nuestro matrimonio."><!-- Describe la página antes de traducirla. -->
     <title>Nos casamos · 20 de Mayo de 2028</title><!-- Define el título inicial de la pestaña. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&amp;family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Mea+Culpa&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="styles.css"><!-- Carga la presentación de la página. -->
-    <script src="assets/fiesta.enc.js"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
-    <script src="script.js" defer></script><!-- Carga la interacción después de analizar el HTML. -->
+    <script>
+      (function () { // GitHub Pages cachea 10 min: si el navegador conserva una versión vieja, se recarga una sola vez.
+        var BUILD = "20261231-2";
+        document.documentElement.dataset.build = BUILD; // script.js lo usa para que los archivos de audio también se actualicen
+        try {
+          fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+            if (d && d.v && d.v !== BUILD && !sessionStorage.getItem("recargada-" + d.v)) {
+              sessionStorage.setItem("recargada-" + d.v, "1");
+              var u = new URL(location.href); u.searchParams.set("_v", d.v); location.replace(u.href);
+            }
+          }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css?v=20261231-2"><!-- Carga la presentación de la página. -->
+    <script src="assets/fiesta.enc.js?v=20261231-2"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
+    <script src="script.js?v=20261231-2" defer></script><!-- Carga la interacción después de analizar el HTML. -->
   </head><!-- Cierra los metadatos. -->
   <body><!-- Abre el contenido visible. -->
     <section class="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-kicker" tabindex="-1" hidden>
@@ -19,6 +33,11 @@
       </div>
       <div class="intro-copy">
         <p class="intro-kicker" id="intro-kicker" data-i18n="introTitle">NOS CASAMOS</p>
+      </div>
+      <div class="intro-gate">
+        <button class="intro-start" type="button" data-i18n-aria="introStart" aria-label="Dotknij, aby zacząć"></button>
+        <p class="intro-gate-label" data-i18n="introStart">Dotknij, aby zacząć</p>
+        <p class="intro-gate-sub" data-i18n="introStartSub">♪ z muzyką</p>
       </div>
       <div class="intro-actions">
         <button class="intro-continue" type="button" data-i18n="introContinue">Continuar</button>
@@ -52,7 +71,7 @@
             <p class="booth-date"><span>20</span><i></i><span>05</span><i></i><span>28</span></p>
             <div class="reveal-window">
               <figure class="photo-strip">
-                <figcaption class="strip-head" data-i18n="stripHead">Poznań · Polska</figcaption>
+                <figcaption class="strip-head"><span class="strip-city" data-i18n="stripCity">Poznań</span><span class="strip-country" data-i18n="stripCountry">Polska</span></figcaption>
                 <img src="assets/fotos/foto-01-1.jpg" width="640" height="512" alt="" fetchpriority="high">
                 <img src="assets/fotos/foto-01-2.jpg" width="640" height="512" alt="">
                 <img src="assets/fotos/foto-01-3.jpg" width="640" height="512" alt="">
@@ -88,7 +107,7 @@
             </figure>
             <figure class="editorial-print editorial-print-top" aria-hidden="true"><img src="assets/fotos/podroz-pareja.jpg" width="1200" height="1600" alt=""></figure>
             <figure class="editorial-print editorial-print-bottom" aria-hidden="true"><img src="assets/fotos/podroz-kioto.jpg" width="1200" height="1600" alt=""></figure>
-            <div class="editorial-stamp" aria-hidden="true"><strong>20</strong><span>05 · 2028</span></div>
+            <div class="editorial-stamp" aria-hidden="true"></div>
             <a class="editorial-link editorial-link-details" href="#ceremonia" data-i18n="collageDetails">Detalles de la boda</a>
           </div>
           <div class="guest" aria-live="polite"><!-- Anuncia discretamente los cambios de invitado. -->
@@ -118,10 +137,12 @@
           <div class="countdown" role="timer" hidden>
             <p class="countdown-title" data-i18n="countdownTitle">Cuenta regresiva</p>
             <div class="countdown-grid" aria-hidden="true">
-              <div class="flip-unit"><div class="flip-card" data-flip="days"><div class="half top"><span>000</span></div><div class="half bottom"><span>000</span></div><div class="leaf front"><span>000</span></div><div class="leaf back"><span>000</span></div><i class="seam"></i></div><span class="flip-label" data-i18n="unitDays">días</span></div>
-              <div class="flip-unit"><div class="flip-card" data-flip="hours"><div class="half top"><span>00</span></div><div class="half bottom"><span>00</span></div><div class="leaf front"><span>00</span></div><div class="leaf back"><span>00</span></div><i class="seam"></i></div><span class="flip-label" data-i18n="unitHours">horas</span></div>
-              <div class="flip-unit"><div class="flip-card" data-flip="minutes"><div class="half top"><span>00</span></div><div class="half bottom"><span>00</span></div><div class="leaf front"><span>00</span></div><div class="leaf back"><span>00</span></div><i class="seam"></i></div><span class="flip-label" data-i18n="unitMinutes">minutos</span></div>
-              <div class="flip-unit"><div class="flip-card" data-flip="seconds"><div class="half top"><span>00</span></div><div class="half bottom"><span>00</span></div><div class="leaf front"><span>00</span></div><div class="leaf back"><span>00</span></div><i class="seam"></i></div><span class="flip-label" data-i18n="unitSeconds">segundos</span></div>
+              <div class="flip-clock">
+                <div class="flip-unit"><div class="flip-card" data-flip="days"><i class="shadow"></i><i class="stack t"></i><i class="stack b"></i><div class="half top"><span>000</span></div><div class="half bottom"><span>000</span></div><div class="leaf front"><span>000</span></div><div class="leaf back"><span>000</span></div><i class="seam"></i><i class="axle l"></i><i class="axle r"></i><i class="clip l"></i><i class="clip r"></i></div><span class="flip-label" data-i18n="unitDays">días</span></div>
+                <div class="flip-unit"><div class="flip-card" data-flip="hours"><i class="shadow"></i><i class="stack t"></i><i class="stack b"></i><div class="half top"><span>00</span></div><div class="half bottom"><span>00</span></div><div class="leaf front"><span>00</span></div><div class="leaf back"><span>00</span></div><i class="seam"></i><i class="axle l"></i><i class="axle r"></i><i class="clip l"></i><i class="clip r"></i></div><span class="flip-label" data-i18n="unitHours">horas</span></div>
+                <div class="flip-unit"><div class="flip-card" data-flip="minutes"><i class="shadow"></i><i class="stack t"></i><i class="stack b"></i><div class="half top"><span>00</span></div><div class="half bottom"><span>00</span></div><div class="leaf front"><span>00</span></div><div class="leaf back"><span>00</span></div><i class="seam"></i><i class="axle l"></i><i class="axle r"></i><i class="clip l"></i><i class="clip r"></i></div><span class="flip-label" data-i18n="unitMinutes">minutos</span></div>
+                <div class="flip-unit"><div class="flip-card" data-flip="seconds"><i class="shadow"></i><i class="stack t"></i><i class="stack b"></i><div class="half top"><span>00</span></div><div class="half bottom"><span>00</span></div><div class="leaf front"><span>00</span></div><div class="leaf back"><span>00</span></div><i class="seam"></i><i class="axle l"></i><i class="axle r"></i><i class="clip l"></i><i class="clip r"></i></div><span class="flip-label" data-i18n="unitSeconds">segundos</span></div>
+              </div>
             </div>
             <p class="countdown-note" data-i18n="countdownNote">hasta la ceremonia · hora de Poznań</p>
             <p class="countdown-done" data-i18n="countdownDone" hidden>¡Hoy es el gran día!</p>
@@ -149,8 +170,8 @@
             <p class="date-label" data-i18n="dayWeatherLabel">CLIMA HABITUAL · NO ES UN PRONÓSTICO</p>
             <h3 data-i18n="dayWeatherTitle">Mayo en Poznań</h3>
             <div class="weather-temperatures">
-              <div class="temp temp-hot"><svg class="temp-art temp-sun" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sunc" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff3b8"/><stop offset=".55" stop-color="#f7b733"/><stop offset="1" stop-color="#e8831c"/></radialGradient></defs><g class="sun-rays" fill="#f0a02a"><path d="M50 4 L54 20 L46 20 Z" transform="rotate(0 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(30 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(60 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(90 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(120 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(150 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(180 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(210 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(240 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(270 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(300 50 50)"/><path d="M50 4 L54 20 L46 20 Z" transform="rotate(330 50 50)"/></g><circle cx="50" cy="50" r="27" fill="url(#sunc)"/></svg><strong>20 °C</strong><span data-i18n="dayWeatherHigh">Máxima media</span></div>
-              <div class="temp temp-cold"><svg class="temp-art temp-flake" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#8fb9d3" stroke-width="2.6" stroke-linecap="round"><path d="M50 50 L50 8 M50 20 L42 13 M50 20 L58 13 M50 32 L43 27 M50 32 L57 27" transform="rotate(0 50 50)"/><path d="M50 50 L50 8 M50 20 L42 13 M50 20 L58 13 M50 32 L43 27 M50 32 L57 27" transform="rotate(60 50 50)"/><path d="M50 50 L50 8 M50 20 L42 13 M50 20 L58 13 M50 32 L43 27 M50 32 L57 27" transform="rotate(120 50 50)"/><path d="M50 50 L50 8 M50 20 L42 13 M50 20 L58 13 M50 32 L43 27 M50 32 L57 27" transform="rotate(180 50 50)"/><path d="M50 50 L50 8 M50 20 L42 13 M50 20 L58 13 M50 32 L43 27 M50 32 L57 27" transform="rotate(240 50 50)"/><path d="M50 50 L50 8 M50 20 L42 13 M50 20 L58 13 M50 32 L43 27 M50 32 L57 27" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="5" fill="#cfe6f2" stroke="#8fb9d3" stroke-width="1.6"/></svg><strong>9 °C</strong><span data-i18n="dayWeatherLow">Mínima media</span></div>
+              <div class="temp temp-hot"><div class="temp-dial"><svg class="temp-rays" viewBox="0 0 128 128" aria-hidden="true"><g fill="#f2a63a"><path d="M59.8 18 L68.2 18 L64 2 Z" transform="rotate(0.0 64 64)"/><path d="M60.6 18 L67.4 18 L64 9 Z" transform="rotate(22.5 64 64)"/><path d="M59.8 18 L68.2 18 L64 2 Z" transform="rotate(45.0 64 64)"/><path d="M60.6 18 L67.4 18 L64 9 Z" transform="rotate(67.5 64 64)"/><path d="M59.8 18 L68.2 18 L64 2 Z" transform="rotate(90.0 64 64)"/><path d="M60.6 18 L67.4 18 L64 9 Z" transform="rotate(112.5 64 64)"/><path d="M59.8 18 L68.2 18 L64 2 Z" transform="rotate(135.0 64 64)"/><path d="M60.6 18 L67.4 18 L64 9 Z" transform="rotate(157.5 64 64)"/><path d="M59.8 18 L68.2 18 L64 2 Z" transform="rotate(180.0 64 64)"/><path d="M60.6 18 L67.4 18 L64 9 Z" transform="rotate(202.5 64 64)"/><path d="M59.8 18 L68.2 18 L64 2 Z" transform="rotate(225.0 64 64)"/><path d="M60.6 18 L67.4 18 L64 9 Z" transform="rotate(247.5 64 64)"/><path d="M59.8 18 L68.2 18 L64 2 Z" transform="rotate(270.0 64 64)"/><path d="M60.6 18 L67.4 18 L64 9 Z" transform="rotate(292.5 64 64)"/><path d="M59.8 18 L68.2 18 L64 2 Z" transform="rotate(315.0 64 64)"/><path d="M60.6 18 L67.4 18 L64 9 Z" transform="rotate(337.5 64 64)"/></g><circle cx="64" cy="64" r="43" fill="none" stroke="#f2a63a" stroke-width="1.2" opacity=".55"/></svg><div class="temp-disc"><strong>20<sup>°C</sup></strong></div></div><span class="temp-label" data-i18n="dayWeatherHigh">Máxima media</span></div>
+              <div class="temp temp-cold"><div class="temp-dial"><svg class="temp-rays" viewBox="0 0 128 128" aria-hidden="true"><g fill="none" stroke="#7aa8c6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(0 64 64)"><path d="M64 64V4"/><path d="M64 17 L56.5 9.5 M64 17 L71.5 9.5"/><path d="M64 28 L56 20 M64 28 L72 20"/></g><g transform="rotate(60 64 64)"><path d="M64 64V4"/><path d="M64 17 L56.5 9.5 M64 17 L71.5 9.5"/><path d="M64 28 L56 20 M64 28 L72 20"/></g><g transform="rotate(120 64 64)"><path d="M64 64V4"/><path d="M64 17 L56.5 9.5 M64 17 L71.5 9.5"/><path d="M64 28 L56 20 M64 28 L72 20"/></g><g transform="rotate(180 64 64)"><path d="M64 64V4"/><path d="M64 17 L56.5 9.5 M64 17 L71.5 9.5"/><path d="M64 28 L56 20 M64 28 L72 20"/></g><g transform="rotate(240 64 64)"><path d="M64 64V4"/><path d="M64 17 L56.5 9.5 M64 17 L71.5 9.5"/><path d="M64 28 L56 20 M64 28 L72 20"/></g><g transform="rotate(300 64 64)"><path d="M64 64V4"/><path d="M64 17 L56.5 9.5 M64 17 L71.5 9.5"/><path d="M64 28 L56 20 M64 28 L72 20"/></g></g><circle cx="64" cy="64" r="43" fill="none" stroke="#7aa8c6" stroke-width="1.2" opacity=".5"/></svg><div class="temp-disc"><strong>9<sup>°C</sup></strong></div></div><span class="temp-label" data-i18n="dayWeatherLow">Mínima media</span></div>
             </div>
             <p class="day-copy" data-i18n="dayWeatherText">En Mayo suele hacer tiempo suave durante el día, con noches frescas y posibilidad de lluvia.</p>
             <p class="example-label" data-i18n="dayWeatherNote">Son promedios históricos aproximados de Mayo, no el pronóstico del 20 de Mayo de 2028. Consulta la previsión pocos días antes de viajar.</p>
@@ -210,7 +231,7 @@
         <span data-i18n="footerLeft">CON MUCHO CARIÑO</span><!-- Muestra la despedida traducible. -->
         <span aria-hidden="true">✦</span><!-- Separa visualmente los mensajes. -->
         <span data-i18n="footerRight">NOS VEMOS EN 2028</span><!-- Muestra el recordatorio traducible del año. -->
-        <small class="music-credit">♪ Nocturne Op. 9 n.º 2 · F. Chopin · Frank Levy (Musopen, dominio público)</small>
+        <small class="music-credit">♪ Married Life (Up) · Michael Giacchino · piano: Jacob's Piano</small>
       </footer><!-- Cierra el pie. -->
     </div><!-- Cierra la superficie de la página. -->
   </body><!-- Cierra el contenido visible. -->

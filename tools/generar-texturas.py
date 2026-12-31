@@ -361,93 +361,175 @@ def make_dial(s=360):
     finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / "esfera.webp", quality=88, method=6)
 
 
-def make_bezel(s=360):
-    y, x = np.mgrid[0:s, 0:s].astype(np.float32)
-    c = s / 2
-    r = np.hypot(x - c, y - c)
-    outer, inner = s * 0.40, s * 0.30
-    d = np.maximum(r - outer, inner - r)
-    mask = np.clip(0.5 - d, 0, 1)
-    t = np.clip((r - inner) / (outer - inner), 0, 1)
-    height = np.clip(np.sin(t * np.pi), 0, None) ** 0.8 * 13 + smoothstep(0.0, 0.08, t) * smoothstep(0.0, 0.08, 1 - t) * 1.5
-    height -= 1.1 * np.exp(-(((t - 0.22) / 0.03) ** 2)) + 1.1 * np.exp(-(((t - 0.78) / 0.03) ** 2))
-    rng = np.random.default_rng(101)
-    theta = np.arctan2(y - c, x - c)
-    height += blur(rng.standard_normal((s, s)).astype(np.float32), 0.8, 0.8) * 0.12
-    base = np.array((0.80, 0.81, 0.83), np.float32)
-    rgb = shade(height, base[None, None, :], spec=0.95, shin=30, bump=1.0, ao_strength=0.3)
-    rgb *= 0.92 + 0.18 * np.cos(theta - 0.8)[..., None]
-    finish_object(rgb, mask, 2, 11, 9, 0.8).save(OUT / "bisel.webp", quality=90, method=6)
+def _env(e, az):
+    """Entorno de estudio para cromo. e = sin(elevación) en [-1, 1]; az = acimut en radianes (0 = detrás del observador)."""
+    sky = 0.52 + 0.48 * smoothstep(0.0, 0.85, e)
+    ground = 0.20 + 0.24 * smoothstep(-1.0, -0.1, e)
+    base = np.where(e > 0, sky, ground)
+    base = base * (1 - 0.80 * np.exp(-(((e - 0.03) / 0.10) ** 2)))  # banda oscura del horizonte
+    for a0, w, amp in ((-0.70, 0.22, 0.62), (0.62, 0.15, 0.46), (2.55, 0.30, 0.58), (-2.40, 0.22, 0.42)):
+        d = np.angle(np.exp(1j * (az - a0)))
+        base = base + amp * np.exp(-((d / w) ** 2)) * smoothstep(-0.35, 0.15, e)  # cajas de luz verticales
+    return base
 
 
-def make_pedestal(w=1000, h=700):
-    """Soporte cromado de un reloj de solapas: barra superior, columna central con ranura negra y base abombada."""
+def _chrome(lum, warm=0.0):
+    lum = np.clip(lum, 0, 1.15)
+    warm = np.asarray(warm, np.float32)
+    if warm.ndim == 0:
+        warm = np.full(lum.shape, float(warm), np.float32)
+    cool_t = np.array((0.965, 0.975, 1.0), np.float32)
+    warm_t = np.array((1.0, 0.95, 0.86), np.float32)
+    tint = cool_t[None, None, :] * (1 - warm[..., None]) + warm_t[None, None, :] * warm[..., None]
+    return np.clip(lum[..., None] * tint, 0, 1)
+
+
+def make_clock(W=1200, H=700, S=2):
+    """Soporte cromado de un reloj de solapas con cuatro tarjetas, calculado con mapeo de entorno
+    (reflejos de estudio): barra superior, cabezal con tornillos, columna con ranura negra y base abombada."""
+    w, h = W * S, H * S
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    X, Y = x / S, y / S
     rgb = np.zeros((h, w, 3), np.float32)
     alpha = np.zeros((h, w), np.float32)
+    rng = np.random.default_rng(7)
+    grain = blur(rng.standard_normal((h, w)).astype(np.float32), 0.8 * S, 0.8 * S) * 0.010
+    stripes = brushed(h, w, 9, long=60 * S, short=0.7) * 0.012
 
-    def chrome_u(u):  # reflejo horizontal de un cilindro vertical, u en [-1, 1]
-        stops_u = [-1, -.9, -.72, -.55, -.38, -.18, -.04, .0, .07, .2, .42, .62, .8, .92, 1]
-        stops_v = [.18, .4, .97, .62, .9, .55, .24, .05, .3, .86, .98, .58, .85, .32, .16]
-        return np.interp(u, stops_u, stops_v)
-
-    def chrome_v(v):  # reflejo vertical de un cilindro horizontal, v en [-1, 1] (arriba a abajo)
-        stops_u = [-1, -.8, -.5, -.25, -.05, .1, .3, .55, .8, 1]
-        stops_v = [.2, .96, .98, .55, .2, .35, .72, .95, .6, .18]
-        return np.interp(v, stops_u, stops_v)
-
-    def put(mask, lum, tint=(1.0, 1.0, 1.03)):
+    def paint(cov, col):
         nonlocal rgb, alpha
-        rgb = np.where(mask[..., None] > 0.5, np.clip(lum[..., None] * np.array(tint, np.float32), 0, 1), rgb)
-        alpha = np.maximum(alpha, mask)
+        rgb = rgb * (1 - cov[..., None]) + col * cov[..., None]
+        alpha = alpha + (1 - alpha) * cov
 
-    noise = brushed(h, w, 7, long=40, short=0.6) * 0.012
-    # base: cúpula
-    cx, cy, rx, ry = 500, 640, 230, 95
-    dome = (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) & (y <= cy + 40)
-    dome_f = dome.astype(np.float32)
-    nxd = np.clip((x - cx) / rx, -1, 1)
-    nyd = np.clip((y - cy) / ry, -1, 1)
-    dl = 0.55 * chrome_u(nxd * .9) + 0.45 * chrome_v(np.clip(nyd * 1.6 - .2, -1, 1))
-    dl += 0.35 * np.exp(-(((x - cx + 90) / 70) ** 2 + ((y - cy + 38) / 22) ** 2))
-    put(dome_f, dl + noise)
-    # barra superior
-    bar = ((x >= 70) & (x <= 930) & (y >= 28) & (y <= 70)).astype(np.float32)
-    bv = np.clip((y - 49) / 21, -1, 1)
-    put(bar, 0.4 + 0.6 * chrome_v(bv) + noise)
-    # columna central
-    col = ((x >= 458) & (x <= 542) & (y >= 28) & (y <= 650)).astype(np.float32)
-    cu = np.clip((x - 500) / 42, -1, 1)
-    cl = chrome_u(cu) * (1.04 - 0.14 * np.clip((y - 28) / 620, 0, 1))
-    put(col, cl + noise)
-    # collar superior de la columna
-    collar = ((x >= 440) & (x <= 560) & (y >= 62) & (y <= 98)).astype(np.float32)
-    put(collar, 0.35 + 0.65 * chrome_v(np.clip((y - 80) / 18, -1, 1)) + noise)
-    # sombra de contacto
-    sh = np.clip(blur(np.roll(alpha, 14, axis=0), 12), 0, 1) * 0.55
-    out_alpha = alpha + (1 - alpha) * sh
+    def edge(d):  # d < 0 dentro; cobertura suave
+        return np.clip(0.5 - d * S, 0, 1)
+
+    # ---- base abombada (elipsoide recortado) ----
+    cx, cy, rx, ry = 600.0, 636.0, 252.0, 116.0
+    u = (X - cx) / rx
+    v = (Y - cy) / ry
+    rr = np.sqrt(u * u + v * v)
+    dome_d = np.maximum((rr - 1.0) * ry * 0.9, Y - cy)
+    nz = np.sqrt(np.clip(1 - u * u - v * v, 0, 1))
+    nx, ny, nzz = u / rx, np.minimum(v, 0) / ry, nz / rx
+    ln = np.sqrt(nx ** 2 + ny ** 2 + nzz ** 2) + 1e-6
+    nx, ny, nzz = nx / ln, ny / ln, nzz / ln
+    rx_, ry_, rz_ = 2 * nzz * nx, 2 * nzz * ny, 2 * nzz ** 2 - 1
+    e = -ry_
+    az = np.arctan2(rx_, rz_)
+    lum = _env(e, az)
+    lum = lum * (0.88 + 0.12 * smoothstep(1.0, 0.0, rr)) + 0.22 * np.exp(-((((X - cx) + 105) / 70) ** 2 + (((Y - cy) + 62) / 20) ** 2))
+    base_col = _chrome(lum, warm=0.35 * smoothstep(-0.1, -0.7, e)) + (grain + stripes)[..., None]
+    base_col = base_col * (1 - 0.35 * np.exp(-(((X - cx) / 80) ** 2)) * smoothstep(cy - 150, cy - 60, Y))[..., None]  # oclusión bajo la columna
+    paint(edge(dome_d), base_col)
+
+    # ---- columna (su borde inferior es curvo: entra en la cúpula) ----
+    half = 40.0
+    pu = np.clip((X - 600.0) / half, -1, 1)
+    th = np.arcsin(pu)
+    paz = 2 * th
+    t = np.clip((Y - 30.0) / 520.0, 0, 1)
+    pe = 0.34 - 0.40 * t
+    pl = _env(pe, paz) * (1.10 - 0.12 * t)
+    groove = np.exp(-(((pu - 0.20) / 0.034) ** 2))
+    pl = pl * (1 - 0.93 * groove) + 0.35 * np.exp(-(((pu - 0.27) / 0.028) ** 2))
+    pole_col = _chrome(pl) + (grain + stripes)[..., None]
+    neck_y = cy - ry + 27.0 + 9.0 * np.sqrt(np.clip(1 - pu ** 2, 0, 1))
+    pole_d = np.maximum(np.abs(X - 600.0) - half, np.maximum(30.0 - Y, Y - neck_y))
+    paint(edge(pole_d), pole_col)
+    ring = np.exp(-(((Y - neck_y - 2.0) / 2.6) ** 2)) * (np.abs(X - 600.0) < half + 4.0) * (Y > neck_y - 1.0)
+    paint(np.clip(ring * 0.55, 0, 1), np.full((h, w, 3), 0.07, np.float32))  # contacto oscuro donde la columna toca la base
+
+    # ---- barra superior ----
+    bu = np.clip((Y - 44.0) / 16.0, -1, 1)
+    bnz = np.sqrt(np.clip(1 - bu * bu, 0, 1))
+    b_e = -2 * bnz * bu
+    b_az = np.arctan2(0.0 * bu, 2 * bnz ** 2 - 1)
+    bl = _env(b_e, b_az + 0.9 * np.sin((X - 600) / 380.0))
+    bl = bl * (0.96 + 0.06 * np.cos((X - 600) / 520.0))
+    bar_col = _chrome(bl) + (grain + stripes)[..., None]
+    bax = np.abs(X - 600.0)
+    bar_d = np.where(bax > 530, np.hypot(bax - 530, np.abs(Y - 44.0)) - 16.0, np.abs(Y - 44.0) - 16.0)
+    paint(edge(bar_d), bar_col)
+
+    # ---- cabezal con tornillos ----
+    cu_ = np.clip((Y - 76.0) / 21.0, -1, 1)
+    cnz = np.sqrt(np.clip(1 - cu_ * cu_, 0, 1))
+    c_l = _env(-2 * cnz * cu_, np.arctan2(0.0 * cu_, 2 * cnz ** 2 - 1) + 0.6 * np.sin((X - 600) / 70.0))
+    collar_col = _chrome(c_l * 0.98) + (grain + stripes)[..., None]
+    cax = np.abs(X - 600.0)
+    collar_d = np.where(cax > 44, np.hypot(cax - 44, np.abs(Y - 76.0)) - 21.0, np.abs(Y - 76.0) - 21.0)
+    paint(edge(collar_d), collar_col)
+    for sx in (572.0, 600.0, 628.0):
+        sr = np.hypot(X - sx, Y - 76.0)
+        sc = np.clip(0.9 - (sr - 6.2) * S, 0, 1)
+        shade_ = 0.55 + 0.45 * np.clip(1 - np.hypot(X - sx + 2, Y - 76.0 + 2) / 7.5, 0, 1)
+        slot = np.exp(-((((X - sx) * 0.7071 + (Y - 76.0) * 0.7071) / 0.9) ** 2)) * (sr < 5.2)
+        col = _chrome(shade_ * (1 - 0.85 * slot))
+        paint(sc, col)
+
+    # ---- sombra de contacto y ambiente ----
+    sh = np.clip(blur(np.roll(alpha, 16 * S, axis=0), 13 * S), 0, 1) * 0.55
+    sh2 = np.clip(blur(np.roll(alpha, 4 * S, axis=0), 5 * S), 0, 1) * 0.35
+    out_alpha = alpha + (1 - alpha) * np.maximum(sh, sh2)
     safe = np.where(out_alpha[..., None] > 1e-4, out_alpha[..., None], 1)
     final = rgb * alpha[..., None] / safe
-    to_image(final, out_alpha).save(OUT / "pedestal.webp", quality=90, method=6)
+    img = to_image(final, out_alpha)
+    img = img.resize((W, H), Image.LANCZOS)
+    img.save(OUT / "reloj.webp", quality=90, method=6)
+
+
+SERIF_FONTS = [  # la primera disponible; el relieve del sello necesita cifras de alto contraste
+    ("/System/Library/Fonts/Supplemental/Bodoni 72.ttc", 2),
+    ("/System/Library/Fonts/Supplemental/Didot.ttc", 2),
+    ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 0),
+]
+
+
+def _serif(size):
+    from PIL import ImageFont
+    for path, index in SERIF_FONTS:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size, index=index)
+    return ImageFont.load_default()
+
+
+def _text_mask(s, lines, S=3):
+    """Máscara 0..1 con líneas centradas: (texto, tamaño, x centro, y de la línea base, tracking)."""
+    big = Image.new("L", (s * S, s * S), 0)
+    draw = ImageDraw.Draw(big)
+    for text, size, cx, base_y, track in lines:
+        font = _serif(int(size * S))
+        widths = [font.getlength(ch) for ch in text]
+        x = cx * S - (sum(widths) + track * S * (len(text) - 1)) / 2
+        for ch, w in zip(text, widths):
+            draw.text((x, base_y * S), ch, font=font, fill=255, anchor="ls")
+            x += w + track * S
+    return np.asarray(big.resize((s, s), Image.LANCZOS), np.float32) / 255
 
 
 def make_seal(s=360):
+    """Sello de cera con la fecha en relieve dentro del disco hundido (nada queda fuera del sello)."""
     y, x = np.mgrid[0:s, 0:s].astype(np.float32)
-    c = s / 2
-    r = np.hypot(x - c, y - c)
-    theta = np.arctan2(y - c, x - c)
+    cx, cy = s / 2, s / 2 - 6
+    r = np.hypot(x - cx, y - cy)
+    theta = np.arctan2(y - cy, x - cx)
     rng = np.random.default_rng(111)
-    wobble = sum(rng.uniform(0.01, 0.035) * np.cos(k * theta + rng.uniform(0, 6.28)) for k in range(2, 9))
-    R = s * 0.40 * (1 + wobble)
+    wobble = sum(rng.uniform(0.008, 0.026) * np.cos(k * theta + rng.uniform(0, 6.28)) for k in range(2, 9))
+    R = s * 0.43 * (1 + wobble)
     mask = np.clip(R + 0.5 - r, 0, 1)
     inside = R - r
     height = smoothstep(0, 30, inside) * 10 + 1.0 * blur(rng.standard_normal((s, s)).astype(np.float32), 5, 5)
-    ring = np.exp(-(((r - s * 0.285) / 6) ** 2)) * 5
-    inner = smoothstep(s * 0.27, s * 0.24, r) * -3.5
+    ring = np.exp(-(((r - s * 0.338) / 6) ** 2)) * 5
+    inner = smoothstep(s * 0.322, s * 0.292, r) * -3.5
     height += ring + inner
+    digits = _text_mask(s, [("20", 112, cx, cy + 22, 2), ("05 · 2028", 33, cx, cy + 74, 1.5)])
+    relief = blur(digits, 0.9) * (r < s * 0.30)
+    height += relief * 5.6
     base = np.array((0.46, 0.09, 0.14), np.float32)
-    rgb = shade(height, base[None, None, :], spec=0.55, shin=18, bump=1.0, ao_strength=0.5)
-    finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / "sello.webp", quality=90, method=6)
+    albedo = base[None, None, :] * (1 + 0.34 * relief[..., None])
+    rgb = shade(height, albedo, spec=0.55, shin=18, bump=1.0, ao_strength=0.5)
+    finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / "sello-fecha.webp", quality=90, method=6)
 
 
 if __name__ == "__main__":
@@ -462,7 +544,7 @@ if __name__ == "__main__":
     make_plaque("boton", 600, 190, 285, 70, 26, face=0.72, shadow=(0, 9, 7, 0.65))
     make_plaque("barra", 1000, 190, 480, 70, 32, face=0.6, shadow=(0, 11, 9, 0.75))
     make_dial()
-    make_pedestal()
+    make_clock()
     make_seal()
     for f in sorted(OUT.glob("*.webp")):
         print(f.name, f.stat().st_size // 1024, "KB")
