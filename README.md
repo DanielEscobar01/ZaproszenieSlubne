@@ -79,3 +79,13 @@ Los adornos de fondo son `assets/botanical-silver.svg` (rama con hojas plateadas
 La información de la fiesta (hora, lugar y cualquier mención) **no está en el código**: viaja cifrada con AES-256-GCM en `assets/fiesta.enc.js`. Solo se abre con la clave que lleva el enlace personal de quienes van a misa y fiesta (`?k=...`). Quien recibe un enlace sin clave, o con clave incorrecta, ve únicamente la ceremonia; no hay nada que leer en el código fuente.
 
 Los textos y la clave viven **fuera del repositorio**, en una carpeta privada (`fiesta.json` y `clave.txt`). Para cambiar los datos de la fiesta: editar `fiesta.json` y ejecutar `node tools/cifrar-fiesta.mjs <fiesta.json> <clave.txt>`; eso regenera `assets/fiesta.enc.js`, que sí se sube. La clave es la misma para todos los invitados a la fiesta: si alguien reenvía su enlace, el destinatario también la verá. Es discreción frente a miradas casuales, no un sistema de seguridad bancario.
+
+## Música, reloj y clima
+
+La música de fondo es el Nocturno Op. 9 n.º 2 de Chopin (Frank Levy, Musopen, dominio público), en `assets/audio/musica.mp3`. Solo suena después de que la persona toca «Continuar» (los navegadores no permiten sonido automático) y se puede silenciar con el icono de la cabecera. El crédito aparece en el pie.
+
+El contador de «El gran día» es un reloj de solapas sobre un soporte cromado (`assets/metal/pedestal.webp`). Cada cifra gira al cambiar. La hora de la ceremonia (14:00, provisional) está en `CEREMONY_TIME` de `script.js`.
+
+El clima usa dos medallones: un sol para la máxima y un copo de nieve para la mínima.
+
+Las texturas metálicas de `assets/metal/` se generan con `python3 tools/generar-texturas.py` (requiere numpy y Pillow); el sitio solo carga los `.webp` resultantes.

@@ -42,6 +42,7 @@ const translations = { // Reúne las cadenas por idioma.
     dayColombiaTitle: "Para quienes viajan desde Colombia",
     dayTimezoneText: "En Mayo, Poznań está 7 horas por delante de Colombia. Por ejemplo: las 12:00 en Polonia son las 05:00 en Colombia.",
     dayTimezoneNote: "Conversión para Mayo, con el horario de verano de Polonia. El programa de la boda siempre se muestra en hora local de Poznań.",
+    stripHead: "Poznań · Polonia",
     countdownTitle: "Cuenta regresiva",
     countdownNote: "hasta la ceremonia · hora de Poznań",
     countdownDone: "¡Hoy es el gran día!",
@@ -57,6 +58,8 @@ const translations = { // Reúne las cadenas por idioma.
     title: "Nos casamos · 20 de Mayo de 2028", // Define el título español de la pestaña.
     description: "Una invitación muy especial para celebrar nuestro matrimonio.", // Describe la invitación en español.
     home: "Inicio", // Nombra el enlace de inicio.
+    soundPlay: "Activar la música",
+    soundMute: "Silenciar la música",
     coverLabel: "UNA INVITACIÓN MUY ESPECIAL", // Conserva una etiqueta genérica en la portada.
     guestLabel: "UNA INVITACIÓN MUY ESPECIAL", // Etiqueta una invitación genérica.
     guestLabelPersonal: "UNA INVITACIÓN PARA", // Introduce el nombre de una persona invitada.
@@ -121,6 +124,7 @@ const translations = { // Reúne las cadenas por idioma.
     dayColombiaTitle: "Dla gości przyjeżdżających z Kolumbii",
     dayTimezoneText: "W maju Poznań jest 7 godzin przed Kolumbią. Na przykład: godzina 12:00 w Polsce to 05:00 w Kolumbii.",
     dayTimezoneNote: "Przeliczenie dla maja, gdy w Polsce obowiązuje czas letni. Program ślubu zawsze podajemy w czasie lokalnym Poznania.",
+    stripHead: "Poznań · Polska",
     countdownTitle: "Odliczanie",
     countdownNote: "do ceremonii · czas poznański",
     countdownDone: "Dziś jest nasz wielki dzień!",
@@ -136,6 +140,8 @@ const translations = { // Reúne las cadenas por idioma.
     title: "Bierzemy ślub · 20 maja 2028", // Define el título polaco de la pestaña.
     description: "Wyjątkowe zaproszenie na świętowanie naszego ślubu.", // Describe la invitación en polaco.
     home: "Strona główna", // Nombra el enlace de inicio en polaco.
+    soundPlay: "Włącz muzykę",
+    soundMute: "Wycisz muzykę",
     coverLabel: "WYJĄTKOWE ZAPROSZENIE", // Conserva una etiqueta genérica en la portada polaca.
     guestLabel: "WYJĄTKOWE ZAPROSZENIE", // Etiqueta una invitación genérica en polaco.
     guestLabelPersonal: "ZAPRASZAMY", // Introduce el nombre invitado en polaco.
@@ -165,7 +171,7 @@ const guestElement = document.querySelector("#guest-name"); // Localiza el espac
 const languageButtons = document.querySelectorAll("[data-language]"); // Localiza los botones de idioma.
 const cinematicIntro = document.querySelector(".cinematic-intro");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)"); // Consulta la preferencia de movimiento.
-const initialLanguage = params.get("lang") === "pl" ? "pl" : "es"; // Selecciona polaco solo cuando la URL lo solicita.
+const initialLanguage = params.get("lang") === "es" ? "es" : "pl"; // El polaco es el idioma por defecto; el español se elige con ?lang=es o con la bandera.
 let currentLanguage = initialLanguage; // Guarda el idioma activo para el control fotográfico.
 
 guestElement.textContent = guestName; // Inserta el nombre como texto, no como HTML.
@@ -246,21 +252,30 @@ languageButtons.forEach((button) => { // Configura cada botón de idioma.
 
 
 const CEREMONY_TIME = Date.UTC(2028, 4, 20, 12, 0, 0); // 14:00 en Poznań: en mayo rige el horario de verano (UTC+2).
-const PROPOSAL_TIME = Date.UTC(2026, 10, 30); // La pedida: el anillo de los días muestra cuánto falta desde entonces.
 const countdown = document.querySelector(".countdown");
 const countdownGrid = countdown.querySelector(".countdown-grid");
 const countdownNote = countdown.querySelector(".countdown-note");
 const countdownDone = countdown.querySelector(".countdown-done");
-const countdownUnits = Object.fromEntries([...countdown.querySelectorAll("[data-unit]")].map((element) => [element.dataset.unit, element]));
-function setRing(cell, value) { // Mueve el anillo; al reiniciarse un ciclo, vuelve a llenarse sin animación.
-  const bar = cell.querySelector(".ring-bar");
-  const previous = Number(cell.style.getPropertyValue("--p") || 1);
-  if (value > previous) bar.style.transition = "none";
-  cell.style.setProperty("--p", value.toFixed(4));
-  if (value > previous) {
-    void bar.getBoundingClientRect();
-    bar.style.transition = "";
-  }
+const flipCards = Object.fromEntries([...countdown.querySelectorAll("[data-flip]")].map((card) => [card.dataset.flip, card]));
+function renderFlip(card, value) {
+  card.querySelectorAll("span").forEach((span) => { span.textContent = value; });
+  card.dataset.value = value;
+  card.classList.remove("is-flip");
+}
+function flipTo(card, value) { // Cada cifra gira como una solapa: la mitad superior cae y revela la nueva.
+  if (card.dataset.value === value) return;
+  if (!card.dataset.value || reducedMotion.matches || document.hidden) { renderFlip(card, value); return; }
+  const old = card.dataset.value;
+  card.querySelector(".top span").textContent = value;
+  card.querySelector(".leaf.back span").textContent = value;
+  card.querySelector(".bottom span").textContent = old;
+  card.querySelector(".leaf.front span").textContent = old;
+  card.classList.remove("is-flip");
+  void card.offsetWidth;
+  card.classList.add("is-flip");
+  card.dataset.value = value;
+  clearTimeout(card.flipTimer);
+  card.flipTimer = setTimeout(() => renderFlip(card, value), 560);
 }
 function updateCountdown() {
   const total = Math.max(0, Math.floor((CEREMONY_TIME - Date.now()) / 1000));
@@ -268,18 +283,10 @@ function updateCountdown() {
   const hours = Math.floor((total % 86400) / 3600);
   const minutes = Math.floor((total % 3600) / 60);
   const seconds = total % 60;
-  countdownUnits.days.textContent = String(days).padStart(3, "0");
-  countdownUnits.hours.textContent = String(hours).padStart(2, "0");
-  countdownUnits.minutes.textContent = String(minutes).padStart(2, "0");
-  countdownUnits.seconds.textContent = String(seconds).padStart(2, "0");
-  setRing(countdownUnits.days.parentElement, Math.min(1, (CEREMONY_TIME - Date.now()) / (CEREMONY_TIME - PROPOSAL_TIME)));
-  setRing(countdownUnits.hours.parentElement, hours / 24);
-  setRing(countdownUnits.minutes.parentElement, minutes / 60);
-  setRing(countdownUnits.seconds.parentElement, seconds / 60);
-  const secondsCell = countdownUnits.seconds.parentElement;
-  secondsCell.classList.remove("is-tick");
-  void secondsCell.offsetWidth; // Reinicia la animación del segundero en cada cambio.
-  secondsCell.classList.add("is-tick");
+  flipTo(flipCards.days, String(days).padStart(3, "0"));
+  flipTo(flipCards.hours, String(hours).padStart(2, "0"));
+  flipTo(flipCards.minutes, String(minutes).padStart(2, "0"));
+  flipTo(flipCards.seconds, String(seconds).padStart(2, "0"));
   const label = translations[currentLanguage].countdownLabel.replace("{days}", days).replace("{hours}", hours).replace("{minutes}", minutes);
   if (countdown.getAttribute("aria-label") !== label) countdown.setAttribute("aria-label", label);
   countdownGrid.hidden = countdownNote.hidden = total === 0;
@@ -478,7 +485,46 @@ cinematicIntro.addEventListener("keydown", (event) => {
     first.focus();
   }
 });
-document.querySelector(".intro-continue").addEventListener("click", () => finishIntro());
+const music = new Audio("assets/audio/musica.mp3"); // Piano de fondo (Chopin); solo suena tras un toque de la persona.
+music.loop = true;
+music.preload = "none";
+music.volume = 0;
+const soundToggle = document.querySelector(".sound-toggle");
+let musicWanted = true;
+let musicFade;
+function fadeMusic(target) {
+  clearInterval(musicFade);
+  musicFade = setInterval(() => {
+    const step = target > music.volume ? 0.02 : -0.04;
+    music.volume = Math.min(1, Math.max(0, music.volume + step));
+    if ((step > 0 && music.volume >= target) || (step < 0 && music.volume <= target)) {
+      music.volume = target;
+      clearInterval(musicFade);
+      if (target === 0) music.pause();
+    }
+  }, 80);
+}
+function syncSoundButton() {
+  const playing = !music.paused && musicWanted;
+  soundToggle.classList.toggle("is-muted", !playing);
+  soundToggle.setAttribute("aria-label", translations[currentLanguage][playing ? "soundMute" : "soundPlay"]);
+}
+function startMusic() {
+  if (!musicWanted || !music.paused) return;
+  music.play().then(() => { fadeMusic(0.4); syncSoundButton(); }).catch(syncSoundButton);
+}
+soundToggle.addEventListener("click", () => {
+  if (music.paused) { musicWanted = true; music.play().then(() => { fadeMusic(0.4); syncSoundButton(); }).catch(syncSoundButton); }
+  else { musicWanted = false; fadeMusic(0); syncSoundButton(); }
+  setTimeout(syncSoundButton, 60);
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (!music.paused) music.pause(); }
+  else startMusic();
+});
+languageButtons.forEach((button) => button.addEventListener("click", syncSoundButton));
+document.querySelector(".intro-continue").addEventListener("click", () => { finishIntro(); startMusic(); });
+document.querySelector(".open-invitation").addEventListener("click", startMusic);
 if (!reducedMotion.matches) {
   cinematicIntro.hidden = false;
   cinematicIntro.classList.add("is-playing");

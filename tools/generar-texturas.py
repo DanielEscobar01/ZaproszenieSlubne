@@ -365,7 +365,7 @@ def make_bezel(s=360):
     y, x = np.mgrid[0:s, 0:s].astype(np.float32)
     c = s / 2
     r = np.hypot(x - c, y - c)
-    outer, inner = s * 0.47, s * 0.355
+    outer, inner = s * 0.40, s * 0.30
     d = np.maximum(r - outer, inner - r)
     mask = np.clip(0.5 - d, 0, 1)
     t = np.clip((r - inner) / (outer - inner), 0, 1)
@@ -374,10 +374,61 @@ def make_bezel(s=360):
     rng = np.random.default_rng(101)
     theta = np.arctan2(y - c, x - c)
     height += blur(rng.standard_normal((s, s)).astype(np.float32), 0.8, 0.8) * 0.12
-    base = np.array((0.74, 0.62, 0.43), np.float32)
-    rgb = shade(height, base[None, None, :], spec=0.7, shin=26, bump=0.9, ao_strength=0.3)
+    base = np.array((0.80, 0.81, 0.83), np.float32)
+    rgb = shade(height, base[None, None, :], spec=0.95, shin=30, bump=1.0, ao_strength=0.3)
     rgb *= 0.92 + 0.18 * np.cos(theta - 0.8)[..., None]
     finish_object(rgb, mask, 2, 11, 9, 0.8).save(OUT / "bisel.webp", quality=90, method=6)
+
+
+def make_pedestal(w=1000, h=700):
+    """Soporte cromado de un reloj de solapas: barra superior, columna central con ranura negra y base abombada."""
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    rgb = np.zeros((h, w, 3), np.float32)
+    alpha = np.zeros((h, w), np.float32)
+
+    def chrome_u(u):  # reflejo horizontal de un cilindro vertical, u en [-1, 1]
+        stops_u = [-1, -.9, -.72, -.55, -.38, -.18, -.04, .0, .07, .2, .42, .62, .8, .92, 1]
+        stops_v = [.18, .4, .97, .62, .9, .55, .24, .05, .3, .86, .98, .58, .85, .32, .16]
+        return np.interp(u, stops_u, stops_v)
+
+    def chrome_v(v):  # reflejo vertical de un cilindro horizontal, v en [-1, 1] (arriba a abajo)
+        stops_u = [-1, -.8, -.5, -.25, -.05, .1, .3, .55, .8, 1]
+        stops_v = [.2, .96, .98, .55, .2, .35, .72, .95, .6, .18]
+        return np.interp(v, stops_u, stops_v)
+
+    def put(mask, lum, tint=(1.0, 1.0, 1.03)):
+        nonlocal rgb, alpha
+        rgb = np.where(mask[..., None] > 0.5, np.clip(lum[..., None] * np.array(tint, np.float32), 0, 1), rgb)
+        alpha = np.maximum(alpha, mask)
+
+    noise = brushed(h, w, 7, long=40, short=0.6) * 0.012
+    # base: cúpula
+    cx, cy, rx, ry = 500, 640, 230, 95
+    dome = (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) & (y <= cy + 40)
+    dome_f = dome.astype(np.float32)
+    nxd = np.clip((x - cx) / rx, -1, 1)
+    nyd = np.clip((y - cy) / ry, -1, 1)
+    dl = 0.55 * chrome_u(nxd * .9) + 0.45 * chrome_v(np.clip(nyd * 1.6 - .2, -1, 1))
+    dl += 0.35 * np.exp(-(((x - cx + 90) / 70) ** 2 + ((y - cy + 38) / 22) ** 2))
+    put(dome_f, dl + noise)
+    # barra superior
+    bar = ((x >= 70) & (x <= 930) & (y >= 28) & (y <= 70)).astype(np.float32)
+    bv = np.clip((y - 49) / 21, -1, 1)
+    put(bar, 0.4 + 0.6 * chrome_v(bv) + noise)
+    # columna central
+    col = ((x >= 458) & (x <= 542) & (y >= 28) & (y <= 650)).astype(np.float32)
+    cu = np.clip((x - 500) / 42, -1, 1)
+    cl = chrome_u(cu) * (1.04 - 0.14 * np.clip((y - 28) / 620, 0, 1))
+    put(col, cl + noise)
+    # collar superior de la columna
+    collar = ((x >= 440) & (x <= 560) & (y >= 62) & (y <= 98)).astype(np.float32)
+    put(collar, 0.35 + 0.65 * chrome_v(np.clip((y - 80) / 18, -1, 1)) + noise)
+    # sombra de contacto
+    sh = np.clip(blur(np.roll(alpha, 14, axis=0), 12), 0, 1) * 0.55
+    out_alpha = alpha + (1 - alpha) * sh
+    safe = np.where(out_alpha[..., None] > 1e-4, out_alpha[..., None], 1)
+    final = rgb * alpha[..., None] / safe
+    to_image(final, out_alpha).save(OUT / "pedestal.webp", quality=90, method=6)
 
 
 def make_seal(s=360):
@@ -411,7 +462,7 @@ if __name__ == "__main__":
     make_plaque("boton", 600, 190, 285, 70, 26, face=0.72, shadow=(0, 9, 7, 0.65))
     make_plaque("barra", 1000, 190, 480, 70, 32, face=0.6, shadow=(0, 11, 9, 0.75))
     make_dial()
-    make_bezel()
+    make_pedestal()
     make_seal()
     for f in sorted(OUT.glob("*.webp")):
         print(f.name, f.stat().st_size // 1024, "KB")
