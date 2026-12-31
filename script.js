@@ -174,6 +174,7 @@ let currentLanguage = initialLanguage; // Guarda el idioma activo para el contro
 
 guestElement.textContent = guestName; // Inserta el nombre como texto, no como HTML.
 guestElement.hidden = !guestName; // Oculta el nombre si no se proporcionó.
+document.querySelector(".guest").hidden = !guestName; // Sin invitado concreto, la etiqueta genérica repetiría la de la tarjeta.
 const coverGuest = document.querySelector(".cover-guest-name");
 coverGuest.textContent = guestName;
 coverGuest.hidden = !guestName;

@@ -13,9 +13,8 @@
   <body><!-- Abre el contenido visible. -->
     <section class="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-kicker" tabindex="-1" hidden>
       <div class="intro-languages language-switch" role="group" aria-label="Idioma / Język">
-        <button type="button" class="language-button is-active" data-language="es" aria-pressed="true" lang="es">ES</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" class="language-button" data-language="pl" aria-pressed="false" lang="pl">PL</button>
+        <button type="button" class="language-button is-active" data-language="es" aria-pressed="true" lang="es" aria-label="Español"><span class="flag flag-co" aria-hidden="true"></span></button>
+        <button type="button" class="language-button" data-language="pl" aria-pressed="false" lang="pl" aria-label="Polski"><span class="flag flag-pl" aria-hidden="true"></span></button>
       </div>
       <div class="intro-copy">
         <p class="intro-kicker" id="intro-kicker" data-i18n="introTitle">NOS CASAMOS</p>
@@ -33,12 +32,12 @@
       </div>
     </aside>
     <div class="page"><!-- Limita y centra la superficie de la invitación. -->
+      <div class="page-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <header class="site-header"><!-- Agrupa la marca y el selector de idioma. -->
-        <a class="brand" href="#inicio" aria-label="Inicio" data-i18n-aria="home">A <span>&amp;</span> D</a>
+        <a class="brand" href="#inicio" aria-label="Inicio" data-i18n-aria="home">Aleksandra <span>&amp;</span> Daniel</a>
         <div class="language-switch" role="group" aria-label="Idioma / Język"><!-- Agrupa los idiomas con una etiqueta bilingüe. -->
-          <button type="button" class="language-button is-active" data-language="es" aria-pressed="true" lang="es">ES</button><!-- Selecciona español y señala su estado inicial. -->
-          <span aria-hidden="true">/</span><!-- Separa visualmente los idiomas sin anunciarse. -->
-          <button type="button" class="language-button" data-language="pl" aria-pressed="false" lang="pl">PL</button><!-- Selecciona polaco e informa de su estado inicial. -->
+          <button type="button" class="language-button is-active" data-language="es" aria-pressed="true" lang="es" aria-label="Español"><span class="flag flag-co" aria-hidden="true"></span></button><!-- Selecciona español (bandera de Colombia) y señala su estado inicial. -->
+          <button type="button" class="language-button" data-language="pl" aria-pressed="false" lang="pl" aria-label="Polski"><span class="flag flag-pl" aria-hidden="true"></span></button><!-- Selecciona polaco (bandera de Polonia) e informa de su estado inicial. -->
         </div><!-- Cierra el grupo de idiomas. -->
       </header><!-- Cierra la cabecera. -->
       <section class="cover" aria-labelledby="cover-names" hidden><!-- Abre la portada interactiva disponible con JavaScript. -->
@@ -72,9 +71,15 @@
         <div class="invitation"><!-- Agrupa el texto principal con las fotografías. -->
         <button type="button" class="view-back" data-i18n="backLabel" hidden>← Volver</button>
         <section class="invitation-heading" id="inicio" data-view="home" aria-labelledby="headline"><!-- Agrupa el saludo y el título de la invitación. -->
+          <img class="heading-botanical" src="assets/botanical-silver.svg" alt="">
+          <img class="heading-botanical heading-botanical-alt" src="assets/botanical-silver.svg" alt="">
           <p class="hero-label" data-i18n="heroLabel">Nos casamos</p>
           <div class="editorial-collage">
-            <img class="editorial-botanical" src="assets/botanical.svg" alt="">
+            <img class="editorial-botanical" src="assets/botanical-silver.svg" alt="">
+            <span class="editorial-sparkle sparkle-a" aria-hidden="true"></span>
+            <span class="editorial-sparkle sparkle-b" aria-hidden="true"></span>
+            <span class="editorial-sparkle sparkle-c" aria-hidden="true"></span>
+            <span class="editorial-sparkle sparkle-d" aria-hidden="true"></span>
             <div class="editorial-invitation">
               <p class="eyebrow" data-i18n="coverLabel">UNA INVITACIÓN MUY ESPECIAL</p>
               <h1 id="headline" class="couple-names" tabindex="-1">Aleksandra <span>&amp;</span> Daniel</h1>
@@ -84,7 +89,7 @@
               <img class="hero-photo" src="assets/fotos/podroz.jpg" width="1600" height="900" alt="">
               <figcaption><a href="#fotos" data-i18n="collageStory">La pedida</a></figcaption>
             </figure>
-            <figure class="editorial-print editorial-print-top" aria-hidden="true"><img src="assets/fotos/podroz-pareja.jpg" width="1200" height="1600" alt=""><figcaption>A &amp; D</figcaption></figure>
+            <figure class="editorial-print editorial-print-top" aria-hidden="true"><img src="assets/fotos/podroz-pareja.jpg" width="1200" height="1600" alt=""></figure>
             <figure class="editorial-print editorial-print-bottom" aria-hidden="true"><img src="assets/fotos/podroz-kioto.jpg" width="1200" height="1600" alt=""></figure>
             <div class="editorial-stamp" aria-hidden="true"><strong>20</strong><span>05 · 2028</span></div>
             <a class="editorial-link editorial-link-details" href="#ceremonia" data-i18n="collageDetails">Detalles de la boda</a>
@@ -198,7 +203,6 @@
         <figure class="story-photo closing-photo" role="img" data-i18n-aria="closingPhotoAlt" aria-label="Aleksandra y Daniel riendo muy cerca durante una celebración"><img src="assets/fotos/celebracion-2026-08-28.jpg" width="1024" height="683" alt="" loading="lazy"></figure>
         <p class="section-script" data-i18n="closingTitle">Gracias por ser parte</p>
         <p data-i18n="closingMessage">Nos hace felices imaginar este día rodeados de las personas que queremos. ¡Te esperamos con los brazos abiertos!</p>
-        <p class="closing-names">Aleksandra &amp; Daniel</p>
       </section>
       <nav class="section-nav" aria-label="Secciones de la invitación" data-i18n-aria="sectionNavigation">
         <a href="#inicio" aria-current="location" data-i18n-aria="navHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H14v-6h-4v6H3Z"/></svg><span data-i18n="navHome">Inicio</span></a>

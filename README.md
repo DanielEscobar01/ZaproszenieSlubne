@@ -67,3 +67,9 @@ Las fotos de `assets/fotos/` se muestran en blanco y negro mediante un filtro CS
 Solo la tarjeta de la pedida (Kumamoto, 30 de noviembre de 2026) lleva fecha y lugar, y es el único sitio que menciona un lugar; las descripciones (alt) del resto de fotos tampoco los nombran. Las demás fotos de la pantalla de fotos y la del agradecimiento son decorativas y no llevan pie. El foco de teclado de los pulsadores es un aro redondo alrededor del botón, no un rectángulo.
 
 En español, «Mayo» se escribe con mayúscula inicial en todos los textos de la página, por preferencia de la pareja. En polaco los meses van en minúscula («maja», «maju»), como pide la ortografía.
+
+## Idioma, marca y adornos
+
+El selector de idioma usa banderas redondas: Colombia para español y Polonia para polaco. Son círculos de CSS (`.flag-co`, `.flag-pl`), y cada botón tiene `aria-label` («Español», «Polski») y `aria-pressed`. La marca de la cabecera dice «Aleksandra & Daniel» en pequeño: la mujer va siempre primero. En el inicio el nombre aparece solo en la cabecera y en la tarjeta principal; no se repite en el pie de las fotos ni en el cierre.
+
+Los adornos de fondo son `assets/botanical-silver.svg` (rama con hojas plateadas, bayas y una anémona en línea grafito, a juego con la máquina), colocada a ambos lados del título y en el collage, y una capa de destellos de cuatro puntas (`.page-sparkles` y `.editorial-sparkle`). Las ramas se balancean despacio y los destellos titilan; con `prefers-reduced-motion` todo queda quieto. Sin invitado concreto (`?invitado=`), la línea «Una invitación muy especial» bajo el collage se oculta para no repetir la de la tarjeta.
