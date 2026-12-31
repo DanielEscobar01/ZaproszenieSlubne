@@ -47,7 +47,7 @@ La fecha de la ceremonia es el 20 de mayo de 2028. Los textos se pueden actualiz
 
 Los recortes de las cuatro tiras están en `assets/fotos/`. Solo se usan en la máquina de la portada: una placa de plata con ranura remachada, textos grabados a los lados («Reserva la fecha» y 20 · 05 · 28) y una bandeja inferior. La tira sale de la ranura a tirones, foto a foto, durante 3,6 segundos, con un destello plateado en la ranura; las fotos se muestran en blanco y negro. La pantalla de fotos ya no repite la máquina. Al publicar el proyecto, las fotos también serán públicas.
 
-Las fotos actuales se usan como ejemplos provisionales. Para sustituirlas, conserva los nombres `foto-01-1.jpg` a `foto-04-4.jpg`: el primer número identifica uno de los cuatro grupos y el segundo la posición dentro del grupo. La portada usa `foto-04-1.jpg` a `foto-04-4.jpg` (y el resto de grupos se conservan como archivo); el collage usa `podroz.jpg`, `foto-03-2.jpg` y `foto-04-3.jpg`. El panel de escritorio usa `foto-01-1.jpg`; los capítulos usan `foto-02-3.jpg` y `foto-04-3.jpg`.
+Las fotos actuales se usan como ejemplos provisionales. Para sustituirlas, conserva los nombres `foto-01-1.jpg` a `foto-04-4.jpg`: el primer número identifica uno de los cuatro grupos y el segundo la posición dentro del grupo. La portada usa `foto-04-1.jpg` a `foto-04-4.jpg` (y el resto de grupos se conservan como archivo); el collage usa `podroz.jpg`, `podroz-pareja.jpg` (el cuadro «D & A») y `foto-04-3.jpg`. El panel de escritorio usa `foto-01-1.jpg`; los capítulos usan `foto-02-3.jpg` y `foto-04-3.jpg`.
 
 Al seleccionar un idioma, se intenta actualizar `lang` en la URL sin eliminar `invitado` ni otros parámetros. Si el navegador impide actualizar la URL, el idioma se cambia igualmente y el error queda en la consola.
 
@@ -56,7 +56,7 @@ La sección para invitados de Colombia aparece solo al seleccionar español; el 
 La sección de la ceremonia incluye un mapa de Google y un resumen histórico basado en la ficha oficial del Ayuntamiento de Poznań. Al cargar el mapa se contacta con Google; el enlace completo de la invitación no se envía como referencia.
 
 
-Las fotos de `assets/fotos/` se muestran en blanco y negro mediante un filtro CSS (`img[src*="assets/fotos/"]:not([src*="podroz"])` en `styles.css`), salvo la de Kumamoto, que conserva su color original; los archivos originales, de tono sepia cálido, no se modifican.
+Las fotos de `assets/fotos/` se muestran en blanco y negro mediante un filtro CSS (`img[src*="assets/fotos/"]:not([src*="podroz"])` en `styles.css`), salvo las de Kumamoto (`podroz.jpg` y `podroz-pareja.jpg`), que conservan su color original; por eso el nombre de cualquier foto a color debe contener «podroz»; los archivos originales, de tono sepia cálido, no se modifican.
 
 ## La pedida y las tiras en vivo
 

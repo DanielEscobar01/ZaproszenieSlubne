@@ -105,7 +105,7 @@ body:has(.cover:not([hidden])) .desktop-photo-copy { visibility: hidden; }
 .editorial-print figcaption { padding-top: 8px; color: var(--muted); font-family: var(--heading); font-size: 15px; line-height: 1.2; }
 .editorial-print-main { --tilt: 5deg; z-index: 2; top: 32%; left: 4%; width: 57%; }
 .editorial-print-top { --tilt: 9deg; z-index: 2; top: 0; right: 1%; width: 34%; }
-.editorial-print-top img { aspect-ratio: 1; }
+.editorial-print-top img { aspect-ratio: 1; object-position: center 42%; }
 .editorial-print-bottom { --tilt: -8deg; z-index: 4; right: 0; bottom: 66px; width: 34%; }
 .editorial-link { position: absolute; z-index: 6; bottom: 0; display: flex; width: 47%; min-height: 56px; justify-content: center; align-items: center; padding: 10px; border: 1px solid var(--accent); border-radius: 14px; background: var(--surface); box-shadow: 0 7px 14px #302c2422; color: var(--accent); font-family: var(--heading); font-size: 18px; font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; transform: rotate(var(--tilt)); }
 .editorial-link::after { content: "\2192"; content: "\2192" / ""; margin-left: 6px; }
