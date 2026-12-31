@@ -8,6 +8,7 @@
     <title>Nos casamos · 20 de Mayo de 2028</title><!-- Define el título inicial de la pestaña. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&amp;family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Mea+Culpa&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="styles.css"><!-- Carga la presentación de la página. -->
+    <script src="assets/fiesta.enc.js"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
     <script src="script.js" defer></script><!-- Carga la interacción después de analizar el HTML. -->
   </head><!-- Cierra los metadatos. -->
   <body><!-- Abre el contenido visible. -->
@@ -116,11 +117,19 @@
           <figure class="story-photo proposal" data-view="story" role="img" data-i18n-aria="proposalAlt" aria-label="La pedida de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026"><img src="assets/fotos/podroz.jpg" width="1600" height="900" alt="" loading="lazy"><figcaption data-i18n="proposalCaption">Kumamoto, Japón · 30 de noviembre de 2026</figcaption></figure><!-- La pedida en Japón, en blanco y negro como el resto de las fotos. -->
           <figure class="story-photo kyoto" data-view="story" role="img" data-i18n-aria="kyotoAlt" aria-label="Aleksandra y Daniel caminando de la mano entre puertas torii de madera naranja"><img src="assets/fotos/podroz-kioto.jpg" width="1200" height="1600" alt="" loading="lazy"></figure>
           <figure class="story-photo tokyo" data-view="story" role="img" data-i18n-aria="tokyoAlt" aria-label="Aleksandra y Daniel abrazados en un cruce de una gran ciudad"><img src="assets/fotos/podroz-tokio.jpg" width="1600" height="1200" alt="" loading="lazy"></figure>
-          <figure class="story-photo zadar" data-view="story" role="img" data-i18n-aria="zadarAlt" aria-label="Aleksandra y Daniel mirándose y sonriendo en un mirador con un lago y una isla al fondo"><img src="assets/fotos/podroz-zadar.jpg" width="1200" height="1600" alt="" loading="lazy"></figure>
-          <figure class="story-photo random" data-view="story" role="img" data-i18n-aria="randomAlt" aria-label="Aleksandra y Daniel sonriendo a la cámara al sol"><img src="assets/fotos/color-aleatoria-2026.jpg" width="1200" height="1600" alt="" loading="lazy"></figure>
           <section class="event-card" id="ceremonia" data-view="day" aria-labelledby="day-title"><!-- Abre el capítulo traducible de fecha y ceremonia. -->
           <h2 class="section-script" id="day-title" data-i18n="eventEyebrow">El gran día</h2>
-          <div class="countdown" hidden><strong class="countdown-value"></strong><span data-i18n="daysRemaining">días para celebrar</span></div>
+          <div class="countdown" role="timer" hidden>
+            <p class="countdown-title" data-i18n="countdownTitle">Cuenta regresiva</p>
+            <div class="countdown-grid" aria-hidden="true">
+              <div class="countdown-cell" data-ring="days"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="46"/><circle class="ring-bar" cx="50" cy="50" r="46"/></svg><strong data-unit="days">000</strong><span data-i18n="unitDays">días</span></div>
+              <div class="countdown-cell" data-ring="hours"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="46"/><circle class="ring-bar" cx="50" cy="50" r="46"/></svg><strong data-unit="hours">00</strong><span data-i18n="unitHours">horas</span></div>
+              <div class="countdown-cell" data-ring="minutes"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="46"/><circle class="ring-bar" cx="50" cy="50" r="46"/></svg><strong data-unit="minutes">00</strong><span data-i18n="unitMinutes">minutos</span></div>
+              <div class="countdown-cell countdown-seconds" data-ring="seconds"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="46"/><circle class="ring-bar" cx="50" cy="50" r="46"/></svg><strong data-unit="seconds">00</strong><span data-i18n="unitSeconds">segundos</span></div>
+            </div>
+            <p class="countdown-note" data-i18n="countdownNote">hasta la ceremonia · hora de Poznań</p>
+            <p class="countdown-done" data-i18n="countdownDone" hidden>¡Hoy es el gran día!</p>
+          </div>
           <div class="date-block"><!-- Agrupa la etiqueta y la fecha. -->
             <span class="date-label" data-i18n="dateLabel">RESERVA LA FECHA</span><!-- Identifica la fecha en ambos idiomas. -->
             <p class="date" data-i18n="date">20 de Mayo de 2028</p><!-- Muestra la fecha traducible. -->
@@ -130,7 +139,7 @@
             <p class="example-label" data-i18n="dayScheduleNote">Horarios de ejemplo, aún por confirmar. Todas las horas corresponden a Polonia (Europe/Warsaw).</p>
             <ol class="day-timeline">
               <li><time>14:00</time><div><p data-i18n="dayCeremony">La ceremonia</p><span data-i18n="location">Iglesia de San Adalberto · Poznań</span></div></li>
-              <li><time>17:00</time><div><p data-i18n="dayReception">La celebración</p><span data-i18n="receptionPlace">Un jardín en Poznań</span></div></li>
+              <li class="slot" data-slot="1" hidden></li>
             </ol>
           </div>
           <div class="location-block"><!-- Agrupa los datos de la ceremonia. -->
@@ -138,11 +147,7 @@
             <p class="location" data-i18n="location">Iglesia de San Adalberto · Poznań</p><!-- Muestra el lugar traducible. -->
             <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ko%C5%9Bci%C3%B3%C5%82%20%C5%9Bw.%20Wojciecha%2C%20Pozna%C5%84" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Ver en Google Maps ↗</a><!-- Abre el mapa externo sin enviar la referencia. -->
           </div><!-- Cierra los datos de la ceremonia. -->
-          <div class="location-block">
-            <span class="date-label" data-i18n="receptionLabel">LA CELEBRACIÓN</span>
-            <p class="location" data-i18n="receptionPlace">Un jardín en Poznań</p>
-            <p class="details" data-i18n="receptionDetails">Cena, brindis y baile hasta que el cuerpo aguante. Lugar de ejemplo, aún por confirmar.</p>
-          </div>
+          <div class="slot" data-slot="2" hidden></div>
           <a class="calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aleksandra%20%26%20Daniel&amp;dates=20280520%2F20280521&amp;location=Pozna%C5%84" target="_blank" rel="noopener noreferrer" data-i18n="calendarLink">Guardar la fecha en Google Calendar</a>
           <div class="day-block day-weather">
             <p class="date-label" data-i18n="dayWeatherLabel">CLIMA HABITUAL · NO ES UN PRONÓSTICO</p>
@@ -155,12 +160,6 @@
             <p class="example-label" data-i18n="dayWeatherNote">Son promedios históricos aproximados de Mayo, no el pronóstico del 20 de Mayo de 2028. Consulta la previsión pocos días antes de viajar.</p>
             <a class="calendar-link" href="https://weather-and-climate.com/poznan-May-averages" target="_blank" rel="noopener noreferrer" data-i18n="dayClimateSource">Ver los promedios de Mayo</a>
           </div>
-          <div class="dress-code">
-            <p class="date-label" data-i18n="dressCodeLabel">VESTIMENTA · EJEMPLO</p>
-            <p data-i18n="dressCodeText">Elegante y cómodo, con tonos bronce, plata y claros.</p>
-            <div class="dress-colors" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p class="day-copy" data-i18n="dayPacking">Lleva una chaqueta o una capa extra para la noche, un paraguas compacto y zapatos cómodos para caminar por la ciudad.</p>
-          </div>
           <div class="day-block">
             <h3 data-i18n="dayArrivalTitle">Llegar a Poznań</h3>
             <p class="day-airport">POZ · Poznań–Ławica</p>
@@ -169,7 +168,7 @@
               <a href="https://poznanairport.pl/en/" target="_blank" rel="noopener noreferrer" data-i18n="dayAirportLink">Web oficial del aeropuerto</a>
               <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pozna%C5%84%E2%80%93%C5%81awica%20Airport&amp;destination=Ko%C5%9Bci%C3%B3%C5%82%20%C5%9Bw.%20Wojciecha%2C%20Pozna%C5%84&amp;travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="dayTransferLink">Cómo llegar a la iglesia desde POZ</a>
             </div>
-            <p class="example-label" data-i18n="dayTravelPending">Alojamiento y traslado a la celebración: detalles por confirmar.</p>
+            <p class="example-label" data-i18n="dayTravelPending">Alojamiento y traslado: detalles por confirmar.</p>
           </div>
           <div class="day-block">
             <h3 data-i18n="dayColombiaTitle">Para quienes viajan desde Colombia</h3>

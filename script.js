@@ -17,8 +17,6 @@ const translations = { // Reúne las cadenas por idioma.
     proposalText: "En los jardines de Kumamoto, en Japón, una rodilla en el suelo y un sí para siempre.",
     proposalCaption: "Kumamoto, Japón · 30 de noviembre de 2026",
     proposalAlt: "La pedida de matrimonio en un jardín de Kumamoto, Japón, el 30 de noviembre de 2026",
-    randomAlt: "Aleksandra y Daniel sonriendo a la cámara al sol",
-    zadarAlt: "Aleksandra y Daniel mirándose y sonriendo en un mirador con un lago y una isla al fondo",
     tokyoAlt: "Aleksandra y Daniel abrazados en un cruce de una gran ciudad",
     kyotoAlt: "Aleksandra y Daniel caminando de la mano entre puertas torii de madera naranja",
     eventEyebrow: "El gran día",
@@ -29,7 +27,6 @@ const translations = { // Reúne las cadenas por idioma.
     daySchedule: "El programa",
     dayScheduleNote: "Horarios de ejemplo, aún por confirmar. Todas las horas corresponden a Polonia (Europe/Warsaw).",
     dayCeremony: "La ceremonia",
-    dayReception: "La celebración",
     dayWeatherLabel: "CLIMA HABITUAL · NO ES UN PRONÓSTICO",
     dayWeatherTitle: "Mayo en Poznań",
     dayWeatherHigh: "Máxima media",
@@ -37,22 +34,23 @@ const translations = { // Reúne las cadenas por idioma.
     dayWeatherText: "En Mayo suele hacer tiempo suave durante el día, con noches frescas y posibilidad de lluvia.",
     dayWeatherNote: "Son promedios históricos aproximados de Mayo, no el pronóstico del 20 de Mayo de 2028. Consulta la previsión pocos días antes de viajar.",
     dayClimateSource: "Ver los promedios de Mayo",
-    dayPacking: "Lleva una chaqueta o una capa extra para la noche, un paraguas compacto y zapatos cómodos para caminar por la ciudad.",
     dayArrivalTitle: "Llegar a Poznań",
     dayArrivalText: "Al buscar vuelos, usa POZ como aeropuerto de destino y revisa las conexiones. Reserva tiempo para llegar a tu alojamiento y descansar antes de la boda.",
     dayAirportLink: "Web oficial del aeropuerto",
     dayTransferLink: "Cómo llegar a la iglesia desde POZ",
-    dayTravelPending: "Alojamiento y traslado a la celebración: detalles por confirmar.",
+    dayTravelPending: "Alojamiento y traslado: detalles por confirmar.",
     dayColombiaTitle: "Para quienes viajan desde Colombia",
     dayTimezoneText: "En Mayo, Poznań está 7 horas por delante de Colombia. Por ejemplo: las 12:00 en Polonia son las 05:00 en Colombia.",
     dayTimezoneNote: "Conversión para Mayo, con el horario de verano de Polonia. El programa de la boda siempre se muestra en hora local de Poznań.",
-    daysRemaining: "días para celebrar",
-    receptionLabel: "LA CELEBRACIÓN",
-    receptionPlace: "Un jardín en Poznań",
-    receptionDetails: "Cena, brindis y baile hasta que el cuerpo aguante. Lugar de ejemplo, aún por confirmar.",
+    countdownTitle: "Cuenta regresiva",
+    countdownNote: "hasta la ceremonia · hora de Poznań",
+    countdownDone: "¡Hoy es el gran día!",
+    countdownLabel: "Cuenta regresiva para la ceremonia: {days} días, {hours} h y {minutes} min",
+    unitDays: "días",
+    unitHours: "horas",
+    unitMinutes: "minutos",
+    unitSeconds: "segundos",
     calendarLink: "Guardar la fecha en Google Calendar",
-    dressCodeLabel: "VESTIMENTA · EJEMPLO",
-    dressCodeText: "Elegante y cómodo, con tonos bronce, plata y claros.",
     closingPhotoAlt: "Aleksandra y Daniel riendo muy cerca durante una celebración",
     closingTitle: "Gracias por ser parte",
     closingMessage: "Nos hace felices imaginar este día rodeados de las personas que queremos. ¡Te esperamos con los brazos abiertos!",
@@ -68,7 +66,7 @@ const translations = { // Reúne las cadenas por idioma.
     locationLabel: "LA CEREMONIA", // Etiqueta el lugar de la ceremonia.
     location: "Iglesia de San Adalberto · Poznań", // Identifica el lugar en español.
     mapLink: "Ver en Google Maps ↗", // Nombra el enlace externo al mapa.
-    details: "Los horarios, el lugar de celebración y la vestimenta son ejemplos. Compartiremos los detalles definitivos más adelante.",
+    details: "Los horarios y los demás detalles son ejemplos. Compartiremos los detalles definitivos más adelante.",
     photoSection: "Nuestra historia en fotos", // Nombra la sección fotográfica.
     venueEyebrow: "IGLESIA DE SAN ADALBERTO", // Identifica la iglesia en el antetítulo.
     venueTitle: "Un lugar histórico y especial", // Titula la sección histórica.
@@ -98,8 +96,6 @@ const translations = { // Reúne las cadenas por idioma.
     proposalText: "W ogrodach Kumamoto w Japonii, jedno kolano na ziemi i tak na zawsze.",
     proposalCaption: "Kumamoto, Japonia · 30 listopada 2026",
     proposalAlt: "Oświadczyny w ogrodzie w Kumamoto w Japonii, 30 listopada 2026 roku",
-    randomAlt: "Aleksandra i Daniel uśmiechają się do aparatu w słońcu",
-    zadarAlt: "Aleksandra i Daniel uśmiechają się do siebie na punkcie widokowym z jeziorem i wyspą w tle",
     tokyoAlt: "Aleksandra i Daniel przytuleni na skrzyżowaniu wielkiego miasta",
     kyotoAlt: "Aleksandra i Daniel idą za rękę wśród pomarańczowych drewnianych bram torii",
     eventEyebrow: "Nasz wielki dzień",
@@ -110,7 +106,6 @@ const translations = { // Reúne las cadenas por idioma.
     daySchedule: "Program",
     dayScheduleNote: "Przykładowe godziny, jeszcze do potwierdzenia. Wszystkie godziny podano w czasie lokalnym Polski (Europe/Warsaw).",
     dayCeremony: "Ceremonia",
-    dayReception: "Przyjęcie",
     dayWeatherLabel: "TYPOWA POGODA · TO NIE JEST PROGNOZA",
     dayWeatherTitle: "Maj w Poznaniu",
     dayWeatherHigh: "Średnia maksymalna",
@@ -118,22 +113,23 @@ const translations = { // Reúne las cadenas por idioma.
     dayWeatherText: "Majowe dni są zwykle łagodne, noce chłodne, a deszcz jest możliwy.",
     dayWeatherNote: "To przybliżone średnie historyczne dla maja, nie prognoza na 20 maja 2028 roku. Sprawdź prognozę kilka dni przed podróżą.",
     dayClimateSource: "Zobacz średnie dla maja",
-    dayPacking: "Zabierz kurtkę lub dodatkową warstwę na wieczór, mały parasol i wygodne buty do spacerów po mieście.",
     dayArrivalTitle: "Jak dotrzeć do Poznania",
     dayArrivalText: "Szukając lotów, wybierz POZ jako lotnisko docelowe i sprawdź połączenia. Zaplanuj czas na dojazd do noclegu i odpoczynek przed ślubem.",
     dayAirportLink: "Oficjalna strona lotniska",
     dayTransferLink: "Dojazd z POZ do kościoła",
-    dayTravelPending: "Noclegi i dojazd na przyjęcie: szczegóły do potwierdzenia.",
+    dayTravelPending: "Noclegi i dojazd: szczegóły do potwierdzenia.",
     dayColombiaTitle: "Dla gości przyjeżdżających z Kolumbii",
     dayTimezoneText: "W maju Poznań jest 7 godzin przed Kolumbią. Na przykład: godzina 12:00 w Polsce to 05:00 w Kolumbii.",
     dayTimezoneNote: "Przeliczenie dla maja, gdy w Polsce obowiązuje czas letni. Program ślubu zawsze podajemy w czasie lokalnym Poznania.",
-    daysRemaining: "dni do świętowania",
-    receptionLabel: "PRZYJĘCIE",
-    receptionPlace: "Ogród w Poznaniu",
-    receptionDetails: "Kolacja, toasty i tańce do późna. Przykładowe miejsce, jeszcze do potwierdzenia.",
+    countdownTitle: "Odliczanie",
+    countdownNote: "do ceremonii · czas poznański",
+    countdownDone: "Dziś jest nasz wielki dzień!",
+    countdownLabel: "Odliczanie do ceremonii: dni {days}, godziny {hours}, minuty {minutes}",
+    unitDays: "dni",
+    unitHours: "godz.",
+    unitMinutes: "min.",
+    unitSeconds: "sek.",
     calendarLink: "Zapisz datę w Kalendarzu Google",
-    dressCodeLabel: "STRÓJ · PRZYKŁAD",
-    dressCodeText: "Elegancko i wygodnie, w odcieniach brązu, srebra i jasnych kolorach.",
     closingPhotoAlt: "Aleksandra i Daniel śmieją się tuż obok siebie podczas uroczystości",
     closingTitle: "Dziękujemy, że jesteś",
     closingMessage: "Cieszymy się na myśl o tym dniu w gronie bliskich. Czekamy na Ciebie z otwartymi ramionami!",
@@ -149,7 +145,7 @@ const translations = { // Reúne las cadenas por idioma.
     locationLabel: "CEREMONIA", // Etiqueta la ceremonia en polaco.
     location: "Kościół św. Wojciecha · Poznań", // Identifica el lugar en polaco.
     mapLink: "Zobacz w Google Maps ↗", // Nombra el enlace al mapa en polaco.
-    details: "Godziny, miejsce przyjęcia i strój są przykładowe. Ostateczne szczegóły podamy później.",
+    details: "Godziny i pozostałe szczegóły są przykładowe. Ostateczne szczegóły podamy później.",
     photoSection: "Nasza historia na zdjęciach", // Nombra la sección fotográfica en polaco.
     venueEyebrow: "KOŚCIÓŁ ŚW. WOJCIECHA", // Identifica la iglesia en polaco.
     venueTitle: "Dlaczego to miejsce?", // Titula la explicación familiar en polaco.
@@ -249,19 +245,51 @@ languageButtons.forEach((button) => { // Configura cada botón de idioma.
 }); // Termina la configuración de los botones de idioma.
 
 
+const CEREMONY_TIME = Date.UTC(2028, 4, 20, 12, 0, 0); // 14:00 en Poznań: en mayo rige el horario de verano (UTC+2).
+const PROPOSAL_TIME = Date.UTC(2026, 10, 30); // La pedida: el anillo de los días muestra cuánto falta desde entonces.
+const countdown = document.querySelector(".countdown");
+const countdownGrid = countdown.querySelector(".countdown-grid");
+const countdownNote = countdown.querySelector(".countdown-note");
+const countdownDone = countdown.querySelector(".countdown-done");
+const countdownUnits = Object.fromEntries([...countdown.querySelectorAll("[data-unit]")].map((element) => [element.dataset.unit, element]));
+function setRing(cell, value) { // Mueve el anillo; al reiniciarse un ciclo, vuelve a llenarse sin animación.
+  const bar = cell.querySelector(".ring-bar");
+  const previous = Number(cell.style.getPropertyValue("--p") || 1);
+  if (value > previous) bar.style.transition = "none";
+  cell.style.setProperty("--p", value.toFixed(4));
+  if (value > previous) {
+    void bar.getBoundingClientRect();
+    bar.style.transition = "";
+  }
+}
 function updateCountdown() {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat("en", {
-    timeZone: "Europe/Warsaw", year: "numeric", month: "numeric", day: "numeric",
-  }).formatToParts(new Date()).map((part) => [part.type, part.value]));
-  const today = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
-  const days = Math.max(0, Math.round((Date.UTC(2028, 4, 20) - today) / 86400000));
-  document.querySelector(".countdown-value").textContent = String(days);
-  document.querySelector(".countdown").hidden = false;
+  const total = Math.max(0, Math.floor((CEREMONY_TIME - Date.now()) / 1000));
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  countdownUnits.days.textContent = String(days).padStart(3, "0");
+  countdownUnits.hours.textContent = String(hours).padStart(2, "0");
+  countdownUnits.minutes.textContent = String(minutes).padStart(2, "0");
+  countdownUnits.seconds.textContent = String(seconds).padStart(2, "0");
+  setRing(countdownUnits.days.parentElement, Math.min(1, (CEREMONY_TIME - Date.now()) / (CEREMONY_TIME - PROPOSAL_TIME)));
+  setRing(countdownUnits.hours.parentElement, hours / 24);
+  setRing(countdownUnits.minutes.parentElement, minutes / 60);
+  setRing(countdownUnits.seconds.parentElement, seconds / 60);
+  const secondsCell = countdownUnits.seconds.parentElement;
+  secondsCell.classList.remove("is-tick");
+  void secondsCell.offsetWidth; // Reinicia la animación del segundero en cada cambio.
+  secondsCell.classList.add("is-tick");
+  const label = translations[currentLanguage].countdownLabel.replace("{days}", days).replace("{hours}", hours).replace("{minutes}", minutes);
+  if (countdown.getAttribute("aria-label") !== label) countdown.setAttribute("aria-label", label);
+  countdownGrid.hidden = countdownNote.hidden = total === 0;
+  countdownDone.hidden = total !== 0;
+  countdown.hidden = false;
 }
 updateCountdown();
 window.setInterval(() => {
   if (!document.hidden) updateCountdown();
-}, 60000);
+}, 1000);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateCountdown();
 });
@@ -299,6 +327,29 @@ if ("IntersectionObserver" in window) {
 }
 
 setLanguage(initialLanguage); // Aplica el idioma solicitado al cargar.
+
+// Contenido solo para quienes están invitados a la fiesta. Viene cifrado en assets/fiesta.enc.js
+// y solo se abre con la clave que lleva su enlace personal (?k=...). Sin clave, nunca llega a la página.
+async function revealParty() {
+  const keyText = params.get("k");
+  if (!keyText || !window.PARTY_ENC || !window.crypto?.subtle) return;
+  try {
+    const decode = (text) => Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), (character) => character.charCodeAt(0));
+    const key = await crypto.subtle.importKey("raw", decode(keyText), "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: decode(window.PARTY_ENC.iv) }, key, decode(window.PARTY_ENC.data));
+    const payload = JSON.parse(new TextDecoder().decode(plain));
+    Object.assign(translations.es, payload.es);
+    Object.assign(translations.pl, payload.pl);
+    document.querySelectorAll("[data-slot]").forEach((slot) => {
+      if (payload.slots[slot.dataset.slot]) slot.insertAdjacentHTML("beforebegin", payload.slots[slot.dataset.slot]);
+      slot.remove();
+    });
+    setLanguage(currentLanguage);
+  } catch (error) {
+    // Una clave incorrecta equivale a no tener clave: la página se muestra sin el contenido de la fiesta.
+  }
+}
+revealParty();
 const cover = document.querySelector(".cover"); // Localiza la portada interactiva.
 const main = document.querySelector("main"); // Localiza el contenido principal de la invitación.
 const footer = document.querySelector(".site-footer"); // Localiza el pie de la invitación.
