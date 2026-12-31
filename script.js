@@ -9,8 +9,6 @@ const translations = { // Reúne las cadenas por idioma.
     navHome: "Inicio",
     navPhotos: "Fotos",
     navCeremony: "El día",
-    navRsvp: "RSVP",
-    navGift: "Regalos",
     demoNotice: "Vista de ejemplo: conservamos los nombres, la fecha y la iglesia reales. Los horarios y los demás detalles son provisionales.",
     galleryEyebrow: "Pequeños grandes momentos",
     proposalEyebrow: "Un día inolvidable",
@@ -26,7 +24,6 @@ const translations = { // Reúne las cadenas por idioma.
     eventEyebrow: "El gran día",
     dayLink: "Ver el plan del día",
     collageDetails: "Detalles de la boda",
-    collageRsvp: "Confirma aquí",
     collageStory: "La pedida",
     backLabel: "← Volver",
     daySchedule: "El programa",
@@ -37,9 +34,9 @@ const translations = { // Reúne las cadenas por idioma.
     dayWeatherTitle: "Mayo en Poznań",
     dayWeatherHigh: "Máxima media",
     dayWeatherLow: "Mínima media",
-    dayWeatherText: "En mayo suele hacer tiempo suave durante el día, con noches frescas y posibilidad de lluvia.",
-    dayWeatherNote: "Son promedios históricos aproximados de mayo, no el pronóstico del 20 de mayo de 2028. Consulta la previsión pocos días antes de viajar.",
-    dayClimateSource: "Ver los promedios de mayo",
+    dayWeatherText: "En Mayo suele hacer tiempo suave durante el día, con noches frescas y posibilidad de lluvia.",
+    dayWeatherNote: "Son promedios históricos aproximados de Mayo, no el pronóstico del 20 de Mayo de 2028. Consulta la previsión pocos días antes de viajar.",
+    dayClimateSource: "Ver los promedios de Mayo",
     dayPacking: "Lleva una chaqueta o una capa extra para la noche, un paraguas compacto y zapatos cómodos para caminar por la ciudad.",
     dayArrivalTitle: "Llegar a Poznań",
     dayArrivalText: "Al buscar vuelos, usa POZ como aeropuerto de destino y revisa las conexiones. Reserva tiempo para llegar a tu alojamiento y descansar antes de la boda.",
@@ -47,8 +44,8 @@ const translations = { // Reúne las cadenas por idioma.
     dayTransferLink: "Cómo llegar a la iglesia desde POZ",
     dayTravelPending: "Alojamiento y traslado a la celebración: detalles por confirmar.",
     dayColombiaTitle: "Para quienes viajan desde Colombia",
-    dayTimezoneText: "En mayo, Poznań está 7 horas por delante de Colombia. Por ejemplo: las 12:00 en Polonia son las 05:00 en Colombia.",
-    dayTimezoneNote: "Conversión para mayo, con el horario de verano de Polonia. El programa de la boda siempre se muestra en hora local de Poznań.",
+    dayTimezoneText: "En Mayo, Poznań está 7 horas por delante de Colombia. Por ejemplo: las 12:00 en Polonia son las 05:00 en Colombia.",
+    dayTimezoneNote: "Conversión para Mayo, con el horario de verano de Polonia. El programa de la boda siempre se muestra en hora local de Poznań.",
     daysRemaining: "días para celebrar",
     receptionLabel: "LA CELEBRACIÓN",
     receptionPlace: "Un jardín en Poznań",
@@ -56,29 +53,10 @@ const translations = { // Reúne las cadenas por idioma.
     calendarLink: "Guardar la fecha en Google Calendar",
     dressCodeLabel: "VESTIMENTA · EJEMPLO",
     dressCodeText: "Elegante y cómodo, con tonos bronce, plata y claros.",
-    rsvpEyebrow: "Nos encantaría verte",
-    rsvpTitle: "Confirma tu asistencia",
-    rsvpDemo: "Formulario de demostración: no envía ni guarda datos.",
-    rsvpName: "Tu nombre",
-    rsvpAttendance: "¿Nos acompañas?",
-    rsvpChoose: "Elige una opción",
-    rsvpYes: "Sí, allí estaré",
-    rsvpNo: "No podré asistir",
-    rsvpMaybe: "Todavía no lo sé",
-    rsvpCount: "Número de personas",
-    rsvpMessage: "Un mensaje para nosotros",
-    rsvpSubmit: "Probar confirmación",
-    rsvpPreview: "Vista previa completada. Tu respuesta no se ha enviado ni guardado; este formulario es solo un ejemplo.",
-    rsvpNeedsJs: "Activa JavaScript para probar este formulario de ejemplo. No es un canal de confirmación real.",
-    giftEyebrow: "El mejor regalo eres tú",
-    giftTitle: "Un detalle con cariño",
-    giftMessage: "Compartir este día contigo es lo más importante. Tu compañía y tus buenos deseos ya son un regalo.",
-    giftReveal: "Ver propuesta de ejemplo",
-    giftExample: "Ejemplo: lluvia de sobres durante la celebración. No hay cuentas bancarias ni pagos habilitados.",
     closingPhotoAlt: "Aleksandra y Daniel riendo muy cerca durante una celebración",
     closingTitle: "Gracias por ser parte",
     closingMessage: "Nos hace felices imaginar este día rodeados de las personas que queremos. ¡Te esperamos con los brazos abiertos!",
-    title: "Nos casamos · 20 de mayo de 2028", // Define el título español de la pestaña.
+    title: "Nos casamos · 20 de Mayo de 2028", // Define el título español de la pestaña.
     description: "Una invitación muy especial para celebrar nuestro matrimonio.", // Describe la invitación en español.
     home: "Inicio", // Nombra el enlace de inicio.
     coverLabel: "UNA INVITACIÓN MUY ESPECIAL", // Conserva una etiqueta genérica en la portada.
@@ -86,7 +64,7 @@ const translations = { // Reúne las cadenas por idioma.
     guestLabelPersonal: "UNA INVITACIÓN PARA", // Introduce el nombre de una persona invitada.
     headline: "¡Nos<br>casamos!", // Conserva el salto de línea del título.
     dateLabel: "RESERVA LA FECHA", // Etiqueta la fecha.
-    date: "20 de mayo de 2028", // Muestra la fecha en español.
+    date: "20 de Mayo de 2028", // Muestra la fecha en español.
     locationLabel: "LA CEREMONIA", // Etiqueta el lugar de la ceremonia.
     location: "Iglesia de San Adalberto · Poznań", // Identifica el lugar en español.
     mapLink: "Ver en Google Maps ↗", // Nombra el enlace externo al mapa.
@@ -112,8 +90,6 @@ const translations = { // Reúne las cadenas por idioma.
     navHome: "Początek",
     navPhotos: "Zdjęcia",
     navCeremony: "Plan dnia",
-    navRsvp: "RSVP",
-    navGift: "Prezenty",
     demoNotice: "Wersja przykładowa: imiona, data i kościół są prawdziwe. Godziny i pozostałe szczegóły są tymczasowe.",
     galleryEyebrow: "Małe wielkie chwile",
     proposalEyebrow: "Niezapomniany dzień",
@@ -129,7 +105,6 @@ const translations = { // Reúne las cadenas por idioma.
     eventEyebrow: "Nasz wielki dzień",
     dayLink: "Zobacz plan dnia",
     collageDetails: "Szczegóły ślubu",
-    collageRsvp: "Potwierdź tutaj",
     collageStory: "Oświadczyny",
     backLabel: "← Wróć",
     daySchedule: "Program",
@@ -159,25 +134,6 @@ const translations = { // Reúne las cadenas por idioma.
     calendarLink: "Zapisz datę w Kalendarzu Google",
     dressCodeLabel: "STRÓJ · PRZYKŁAD",
     dressCodeText: "Elegancko i wygodnie, w odcieniach brązu, srebra i jasnych kolorach.",
-    rsvpEyebrow: "Chcemy Cię zobaczyć",
-    rsvpTitle: "Potwierdź obecność",
-    rsvpDemo: "Formularz demonstracyjny: nie wysyła ani nie zapisuje danych.",
-    rsvpName: "Twoje imię",
-    rsvpAttendance: "Będziesz z nami?",
-    rsvpChoose: "Wybierz odpowiedź",
-    rsvpYes: "Tak, będę",
-    rsvpNo: "Nie mogę przyjść",
-    rsvpMaybe: "Jeszcze nie wiem",
-    rsvpCount: "Liczba osób",
-    rsvpMessage: "Wiadomość dla nas",
-    rsvpSubmit: "Wypróbuj potwierdzenie",
-    rsvpPreview: "Podgląd gotowy. Odpowiedź nie została wysłana ani zapisana; formularz jest tylko przykładem.",
-    rsvpNeedsJs: "Włącz JavaScript, aby wypróbować przykładowy formularz. To nie jest rzeczywiste potwierdzenie obecności.",
-    giftEyebrow: "Najlepszym prezentem jesteś Ty",
-    giftTitle: "Gest od serca",
-    giftMessage: "Najważniejsze jest wspólne świętowanie. Twoja obecność i dobre życzenia już są prezentem.",
-    giftReveal: "Zobacz przykładową propozycję",
-    giftExample: "Przykład: koperty podczas przyjęcia. Nie ma numerów kont ani możliwości płatności.",
     closingPhotoAlt: "Aleksandra i Daniel śmieją się tuż obok siebie podczas uroczystości",
     closingTitle: "Dziękujemy, że jesteś",
     closingMessage: "Cieszymy się na myśl o tym dniu w gronie bliskich. Czekamy na Ciebie z otwartymi ramionami!",
@@ -212,12 +168,9 @@ const guestName = params.get("invitado")?.trim() || ""; // Obtiene el nombre sin
 const guestElement = document.querySelector("#guest-name"); // Localiza el espacio reservado al invitado.
 const languageButtons = document.querySelectorAll("[data-language]"); // Localiza los botones de idioma.
 const cinematicIntro = document.querySelector(".cinematic-intro");
-const rsvpForm = document.querySelector(".rsvp-form");
-const rsvpFeedback = document.querySelector(".rsvp-feedback");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)"); // Consulta la preferencia de movimiento.
 const initialLanguage = params.get("lang") === "pl" ? "pl" : "es"; // Selecciona polaco solo cuando la URL lo solicita.
 let currentLanguage = initialLanguage; // Guarda el idioma activo para el control fotográfico.
-let rsvpPreviewed = false;
 
 guestElement.textContent = guestName; // Inserta el nombre como texto, no como HTML.
 guestElement.hidden = !guestName; // Oculta el nombre si no se proporcionó.
@@ -251,7 +204,6 @@ function setLanguage(language) { // Aplica las traducciones del idioma seleccion
     button.classList.toggle("is-active", active); // Refleja visualmente la selección.
     button.setAttribute("aria-pressed", String(active)); // Comunica la selección a tecnologías de asistencia.
   }); // Termina de actualizar los botones.
-  if (rsvpPreviewed) rsvpFeedback.textContent = copy.rsvpPreview;
   decorateIntroText(document.querySelector(".intro-kicker"), copy.introTitle);
 } // Cierra la función de cambio de idioma.
 
@@ -295,14 +247,6 @@ languageButtons.forEach((button) => { // Configura cada botón de idioma.
   }); // Termina el manejador de selección de idioma.
 }); // Termina la configuración de los botones de idioma.
 
-
-rsvpForm.hidden = false;
-document.querySelector("#rsvp-name").value = guestName.slice(0, 120);
-rsvpForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  rsvpPreviewed = true;
-  rsvpFeedback.textContent = translations[currentLanguage].rsvpPreview;
-});
 
 function updateCountdown() {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en", {
@@ -350,7 +294,7 @@ if ("IntersectionObserver" in window) {
       if (entry.isIntersecting) markSection(entry.target.id);
     });
   }, { rootMargin: "-10% 0px -60% 0px" });
-  document.querySelectorAll("#inicio, #fotos, #ceremonia, #confirmacion, #regalos").forEach((section) => navigationObserver.observe(section));
+  document.querySelectorAll("#inicio, #fotos, #ceremonia").forEach((section) => navigationObserver.observe(section));
 }
 
 setLanguage(initialLanguage); // Aplica el idioma solicitado al cargar.
@@ -401,7 +345,7 @@ document.querySelector(".brand").addEventListener("click", (event) => {
   if (!cover.hidden) event.preventDefault(); // Mientras se ve la portada, el logo no salta la secuencia.
 });
 
-const viewByHash = { inicio: "home", fotos: "story", historia: "story", ceremonia: "day", "colombia-message": "day", confirmacion: "rsvp", regalos: "gifts" };
+const viewByHash = { inicio: "home", fotos: "story", historia: "story", ceremonia: "day", "colombia-message": "day" };
 const viewItems = main.querySelectorAll("[data-view]");
 const viewBack = document.querySelector(".view-back");
 const invitationCopy = document.querySelector(".invitation-copy");
@@ -443,7 +387,7 @@ viewBack.addEventListener("click", () => {
   else location.hash = "#inicio";
 });
 ["animationend", "animationcancel"].forEach((type) => document.querySelector(".editorial-collage").addEventListener(type, (event) => {
-  if (event.target.classList.contains("editorial-link-rsvp")) main.classList.remove("is-open"); // El escalonado solo ocurre en la primera apertura.
+  if (event.target.classList.contains("editorial-link-details")) main.classList.remove("is-open"); // El escalonado solo ocurre en la primera apertura.
 }));
 
 function finishIntro(moveFocus = true) {
