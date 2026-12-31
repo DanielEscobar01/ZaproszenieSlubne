@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#4d4b48">
     <meta name="description" content="Una invitación muy especial para celebrar nuestro matrimonio."><!-- Describe la página antes de traducirla. -->
     <title>Nos casamos · 20 de Mayo de 2028</title><!-- Define el título inicial de la pestaña. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&amp;family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Mea+Culpa&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&amp;family=Mea+Culpa&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" referrerpolicy="no-referrer">
     <script>
       (function () { // GitHub Pages cachea 10 min: si el navegador conserva una versión vieja, se recarga una sola vez.
-        var BUILD = "20261231-2";
+        var BUILD = "20261231-4";
         document.documentElement.dataset.build = BUILD; // script.js lo usa para que los archivos de audio también se actualicen
         try {
           fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
@@ -21,9 +21,9 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261231-2"><!-- Carga la presentación de la página. -->
-    <script src="assets/fiesta.enc.js?v=20261231-2"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
-    <script src="script.js?v=20261231-2" defer></script><!-- Carga la interacción después de analizar el HTML. -->
+    <link rel="stylesheet" href="styles.css?v=20261231-4"><!-- Carga la presentación de la página. -->
+    <script src="assets/fiesta.enc.js?v=20261231-4"></script><!-- Contenido de la fiesta, cifrado: solo lo abre un enlace con la clave. -->
+    <script src="script.js?v=20261231-4" defer></script><!-- Carga la interacción después de analizar el HTML. -->
   </head><!-- Cierra los metadatos. -->
   <body><!-- Abre el contenido visible. -->
     <section class="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-kicker" tabindex="-1" hidden>
@@ -33,11 +33,6 @@
       </div>
       <div class="intro-copy">
         <p class="intro-kicker" id="intro-kicker" data-i18n="introTitle">NOS CASAMOS</p>
-      </div>
-      <div class="intro-gate">
-        <button class="intro-start" type="button" data-i18n-aria="introStart" aria-label="Dotknij, aby zacząć"></button>
-        <p class="intro-gate-label" data-i18n="introStart">Dotknij, aby zacząć</p>
-        <p class="intro-gate-sub" data-i18n="introStartSub">♪ z muzyką</p>
       </div>
       <div class="intro-actions">
         <button class="intro-continue" type="button" data-i18n="introContinue">Continuar</button>

@@ -2,8 +2,6 @@ const translations = { // Reúne las cadenas por idioma.
   es: { // Abre las traducciones españolas.
     introTitle: "NOS CASAMOS",
     introContinue: "Continuar",
-    introStart: "Toca para empezar",
-    introStartSub: "♪ con música",
     openInvitation: "Abrir invitación", // Traduce la apertura animada de la invitación.
     openHint: "Una invitación, muchos recuerdos",
     heroLabel: "Nos casamos",
@@ -87,8 +85,6 @@ const translations = { // Reúne las cadenas por idioma.
   pl: { // Abre las traducciones polacas.
     introTitle: "BIERZEMY ŚLUB",
     introContinue: "Dalej",
-    introStart: "Dotknij, aby zacząć",
-    introStartSub: "♪ z muzyką",
     openInvitation: "Otwórz zaproszenie", // Traduce la apertura animada de la invitación.
     openHint: "Jedno zaproszenie, wiele wspomnień",
     heroLabel: "Bierzemy ślub",
@@ -277,11 +273,12 @@ function flipTo(card, value) { // Cada cifra gira como una solapa: la mitad supe
   card.querySelector(".bottom span").textContent = old;
   card.querySelector(".leaf.front span").textContent = old;
   card.classList.remove("is-flip");
+  card.style.setProperty("--jit", `${(Math.random() * 0.045).toFixed(3)}s`); // el mecanismo real nunca gira dos tarjetas en el mismo instante exacto
   void card.offsetWidth;
   card.classList.add("is-flip");
   card.dataset.value = value;
   clearTimeout(card.flipTimer);
-  card.flipTimer = setTimeout(() => renderFlip(card, value), 560);
+  card.flipTimer = setTimeout(() => renderFlip(card, value), 760);
 }
 function updateCountdown() {
   const total = Math.max(0, Math.floor((CEREMONY_TIME - Date.now()) / 1000));
@@ -364,6 +361,14 @@ async function revealParty() {
   }
 }
 revealParty();
+const siteHeader = document.querySelector(".site-header");
+let headerPaperFrame = 0;
+function alignHeaderPaper() { // La cabecera es fija: desplaza su textura de papel para que continúe sin corte con la de la página.
+  headerPaperFrame = 0;
+  siteHeader.style.setProperty("--paper-y", `${-window.scrollY}px`);
+}
+window.addEventListener("scroll", () => { if (!headerPaperFrame) headerPaperFrame = requestAnimationFrame(alignHeaderPaper); }, { passive: true });
+alignHeaderPaper();
 const cover = document.querySelector(".cover"); // Localiza la portada interactiva.
 const coverStrip = cover.querySelector(".photo-strip");
 const coverStripImages = coverStrip.querySelectorAll("img");
@@ -546,21 +551,12 @@ languageButtons.forEach((button) => button.addEventListener("click", syncSoundBu
 }, { capture: true, once: true }));
 
 const introContinue = document.querySelector(".intro-continue");
-let introStarted = false;
-function beginIntro() { // Arranca el texto de la entrada (letra a letra) y, 5,6 s después, aparece «Continuar».
-  if (introStarted) return;
-  introStarted = true;
-  cinematicIntro.classList.remove("is-gated");
-  cinematicIntro.classList.add("is-playing");
-  if (getComputedStyle(introContinue).animationName === "none") finishIntro();
-}
 introContinue.addEventListener("click", () => { finishIntro(); playMusic(); });
 document.querySelector(".open-invitation").addEventListener("click", () => playMusic());
-const autoplay = playMusic(); // Si el navegador permite sonido automático, suena desde el primer instante.
+playMusic(); // Si el navegador permite sonido automático, suena desde el primer instante; si no (iPhone), arranca con el primer toque en cualquier parte.
 if (!reducedMotion.matches) {
   cinematicIntro.hidden = false;
-  cinematicIntro.classList.add("is-gated"); // Mientras se decide, solo se ve el botón de inicio (tras una pausa breve).
+  cinematicIntro.classList.add("is-playing");
   cinematicIntro.focus({ preventScroll: true });
-  autoplay.then((ok) => { if (ok) beginIntro(); });
-  document.querySelector(".intro-start").addEventListener("click", () => { playMusic(); beginIntro(); });
+  if (getComputedStyle(introContinue).animationName === "none") finishIntro();
 }

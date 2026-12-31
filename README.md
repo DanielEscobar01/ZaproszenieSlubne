@@ -6,7 +6,7 @@ Página estática de invitación en español y polaco. No necesita instalar depe
 
 Abre `index.html` en un navegador. Para publicarla más adelante se puede usar GitHub Pages; los archivos funcionan también desde la carpeta de un repositorio.
 
-La página solicita tres familias tipográficas a Google Fonts: Mea Culpa (nombres caligráficos), Bodoni Moda (títulos, fechas y textos grabados) y Plus Jakarta Sans (lectura), además de Cormorant Garamond como apoyo. El navegador se conecta a Google al cargarlas. Si no están disponibles, se usan fuentes alternativas del dispositivo y la invitación sigue funcionando.
+La página solicita tres familias tipográficas a Google Fonts, y solo esas, en todas las pantallas: Mea Culpa (nombres y títulos caligráficos), Bodoni Moda (títulos, fechas y horas; pesos 500 y 700) y Plus Jakarta Sans (etiquetas, botones, lectura y las cifras del reloj). Tamaños fijos: etiquetas en mayúsculas 11 px, notas 12 px, botones 14 px, texto 15 px. El navegador se conecta a Google al cargarlas. Si no están disponibles, se usan fuentes alternativas del dispositivo y la invitación sigue funcionando.
 
 La paleta es metálica, de plata y gris acero cálido: marfil grisáceo, tinta oscura, gris metal (`--accent`), plata y degradados metálicos (`--silver-metal`, `--plate`). Se definen como variables al comienzo de `styles.css`. No hay tonos dorados ni azules.
 
@@ -82,11 +82,11 @@ Los textos y la clave viven **fuera del repositorio**, en una carpeta privada (`
 
 ## Música, reloj, sello y clima
 
-La música de fondo es «Married Life» (de *Up*, Michael Giacchino), en versión de piano de Jacob's Piano, proporcionada por la pareja, en `assets/audio/musica.mp3` (recortada al primer sonido y con fundido final para el bucle). Para cambiarla basta sustituir ese archivo y el crédito del pie (`.music-credit` en `index.html`). Intenta sonar desde el primer instante; como Safari/iPhone no permite sonido sin un toque, la entrada muestra un único botón «Dotknij, aby zacząć» que arranca la música y la entrada a la vez. Se puede silenciar con el icono de la cabecera.
+La música de fondo es «Married Life» (de *Up*, Michael Giacchino), en versión de piano de Jacob's Piano, proporcionada por la pareja, en `assets/audio/musica.mp3` (recortada al primer sonido y con fundido final para el bucle). Para cambiarla basta sustituir ese archivo y el crédito del pie (`.music-credit` en `index.html`). Intenta sonar desde el primer instante. Si el navegador no lo permite (Safari/iPhone exige un gesto), arranca con el primer toque en cualquier parte, sin pantallas ni mensajes extra; en la entrada negra basta tocar «Continuar». Se puede silenciar con el icono de la cabecera.
 
-El contador de «El gran día» es un único reloj de solapas con cuatro tarjetas (días, horas, minutos, segundos) sobre un soporte cromado (`assets/metal/reloj.webp`). Cada cifra gira al cambiar y se actualiza en cada cambio de segundo. La hora de la ceremonia (14:00, provisional) está en `CEREMONY_TIME` de `script.js`.
+El contador de «El gran día» es un único reloj de solapas con cuatro tarjetas (días, horas, minutos, segundos) sobre un soporte cromado (`assets/metal/reloj.webp`). Cada cifra gira al cambiar (la solapa cae con aceleración, rebota dos veces contra el tope y las sombras cambian durante el giro; cada tarjeta lleva un pequeño desfase aleatorio) y se actualiza en cada cambio de segundo. La hora de la ceremonia (14:00, provisional) está en `CEREMONY_TIME` de `script.js`.
 
-El sello de cera de la portada (`assets/metal/sello-fecha.webp`) lleva la fecha grabada en relieve dentro de la propia imagen, así nada puede salirse del sello.
+El sello de cera del inicio (`assets/metal/sello-fecha.webp`) lleva la fecha estampada en lámina plateada dentro de la propia imagen, al estilo de un sello de botella de whisky: el «20» algo por encima del centro del disco (parámetro `lift`, para compensar el peso de la fecha) y «05 · 2028» curvado por abajo, siguiendo el aro. Está derecho (sin inclinación); nada puede salirse del sello.
 
 Los botones («Zobacz plan dnia», «Szczegóły ślubu», enlaces del mapa y de la página del día) y la barra inferior tienen esquinas totalmente redondeadas, con el estilo crema/vino de siempre.
 
@@ -96,4 +96,8 @@ La invitación siempre se abre en «Początek» (inicio), aunque la dirección t
 
 GitHub Pages guarda los archivos 10 minutos en el navegador. Para que nadie vea una versión vieja, `index.html` compara su `BUILD` con `version.json` y se recarga una sola vez si difieren. En cada despliegue hay que cambiar a la vez `BUILD` y los `?v=` de `index.html` y el valor de `version.json`.
 
-Las texturas metálicas de `assets/metal/` se generan con `python3 tools/generar-texturas.py` (requiere numpy y Pillow; el sello usa una tipografía serif del sistema); el sitio solo carga los `.webp` resultantes.
+Las texturas metálicas de `assets/metal/` se generan con `python3 tools/generar-texturas.py` (requiere numpy y Pillow; el sello usa Bodoni 72 del sistema, o DejaVu Serif Bold como alternativa); el sitio solo carga los `.webp` resultantes.
+
+## Un solo fondo
+
+Toda la invitación comparte el mismo papel (`--card` sobre `--paper`, también en la cabecera): no hay paneles con otro color ni degradados de fondo, ni en el inicio, ni en las fotos, ni en el plan del día. Las secciones se separan con una línea fina (el mismo degradado de `.day-block`), y la iglesia y Colombia llevan su título en color vino. La barra inferior, las tarjetas de foto y los marcos usan el crema `--surface`. Si se añade una sección nueva, que use ese mismo papel.

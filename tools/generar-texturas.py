@@ -479,37 +479,61 @@ def make_clock(W=1200, H=700, S=2):
     img.save(OUT / "reloj.webp", quality=90, method=6)
 
 
-SERIF_FONTS = [  # la primera disponible; el relieve del sello necesita cifras de alto contraste
-    ("/System/Library/Fonts/Supplemental/Bodoni 72.ttc", 2),
-    ("/System/Library/Fonts/Supplemental/Didot.ttc", 2),
-    ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 0),
-]
+SUPPLEMENTAL = "/System/Library/Fonts/Supplemental/"
+SEAL_FONTS = {  # (archivo, índice dentro de la colección); la fecha del sello necesita trazos robustos
+    "bodoni": (SUPPLEMENTAL + "Bodoni 72.ttc", 2),
+    "dejavu": ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 0),
+}
 
 
-def _serif(size):
+def _font(name, size):
     from PIL import ImageFont
-    for path, index in SERIF_FONTS:
+    for key in (name, "bodoni", "dejavu"):
+        path, index = SEAL_FONTS[key]
         if Path(path).exists():
             return ImageFont.truetype(path, size, index=index)
     return ImageFont.load_default()
 
 
-def _text_mask(s, lines, S=3):
-    """Máscara 0..1 con líneas centradas: (texto, tamaño, x centro, y de la línea base, tracking)."""
-    big = Image.new("L", (s * S, s * S), 0)
-    draw = ImageDraw.Draw(big)
-    for text, size, cx, base_y, track in lines:
-        font = _serif(int(size * S))
-        widths = [font.getlength(ch) for ch in text]
-        x = cx * S - (sum(widths) + track * S * (len(text) - 1)) / 2
+def _stamp_text(s, face, text, size, stroke, track, cx, cy, arc_radius=None, S=4):
+    """Máscara 0..1 de un texto. Recto: centrado por su tinta en (cx, cy). En arco: se curva por la parte
+    inferior de una circunferencia de radio arc_radius centrada en (cx, cy), con las cabezas hacia el centro."""
+    font = _font(face, int(size * S))
+    sw = int(round(stroke * S))
+    widths = [font.getlength(ch) for ch in text]
+    total = sum(widths) + track * S * (len(text) - 1)
+    canvas = Image.new("L", (s * S, s * S), 0)
+    if arc_radius is None:
+        draw = ImageDraw.Draw(canvas)
+        x = cx * S - total / 2
         for ch, w in zip(text, widths):
-            draw.text((x, base_y * S), ch, font=font, fill=255, anchor="ls")
+            draw.text((x, cy * S), ch, font=font, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
             x += w + track * S
-    return np.asarray(big.resize((s, s), Image.LANCZOS), np.float32) / 255
+        ink = np.asarray(canvas, np.float32)
+        ys, xs = np.nonzero(ink > 127)
+        # centra por la tinta real (no por la caja tipográfica): desplazamiento entero en el lienzo ampliado
+        dx = int(round(cx * S - (xs.min() + xs.max()) / 2))
+        dy = int(round(cy * S - (ys.min() + ys.max()) / 2))
+        canvas = Image.fromarray(np.roll(np.roll(ink, dy, axis=0), dx, axis=1).astype(np.uint8))
+    else:
+        R = arc_radius * S
+        pos = -total / 2
+        for ch, w in zip(text, widths):
+            pad = int(size * S * 0.4)
+            tw, th = int(2 * pad + w), int(size * S * 2.4)
+            tile = Image.new("L", (tw, th), 0)
+            ImageDraw.Draw(tile).text((pad, th / 2), ch, font=font, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
+            phi = (pos + w / 2) / R
+            tile = tile.rotate(float(np.degrees(phi)), resample=Image.BICUBIC, center=(tw / 2, th / 2))
+            px, py = cx * S + R * np.sin(phi), cy * S + R * np.cos(phi)
+            canvas.paste(tile, (int(round(px - tw / 2)), int(round(py - th / 2))), tile)
+            pos += w + track * S
+    return np.asarray(canvas.resize((s, s), Image.LANCZOS), np.float32) / 255
 
 
-def make_seal(s=360):
-    """Sello de cera con la fecha en relieve dentro del disco hundido (nada queda fuera del sello)."""
+def make_seal(s=360, day=("bodoni", 104, 1.0), date=("bodoni", 35, 0.6), lift=14, base_r=91.0, out="sello-fecha.webp"):
+    """Sello de cera con la fecha estampada en lámina plateada (como los sellos de botella de whisky).
+    El «20» va algo por encima del centro del disco (lift, en px de 360) para compensar el peso de la fecha, que sigue el aro por abajo."""
     y, x = np.mgrid[0:s, 0:s].astype(np.float32)
     cx, cy = s / 2, s / 2 - 6
     r = np.hypot(x - cx, y - cy)
@@ -523,13 +547,42 @@ def make_seal(s=360):
     ring = np.exp(-(((r - s * 0.338) / 6) ** 2)) * 5
     inner = smoothstep(s * 0.322, s * 0.292, r) * -3.5
     height += ring + inner
-    digits = _text_mask(s, [("20", 112, cx, cy + 22, 2), ("05 · 2028", 33, cx, cy + 74, 1.5)])
-    relief = blur(digits, 0.9) * (r < s * 0.30)
-    height += relief * 5.6
-    base = np.array((0.46, 0.09, 0.14), np.float32)
-    albedo = base[None, None, :] * (1 + 0.34 * relief[..., None])
-    rgb = shade(height, albedo, spec=0.55, shin=18, bump=1.0, ao_strength=0.5)
-    finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / "sello-fecha.webp", quality=90, method=6)
+
+    day_face, day_size, day_stroke = day
+    date_face, date_size, date_stroke = date
+    day_mask = _stamp_text(s, day_face, "20", day_size, day_stroke, 2, cx, cy - lift)
+    cap = date_size * 0.69
+    date_mask = _stamp_text(s, date_face, "05 \u00b7 2028", date_size, date_stroke, 3.2, cx, cy, arc_radius=base_r)
+    depth = np.clip(1 - (base_r - r) / cap, 0, 1)  # 0 en la cabeza de la letra, 1 en la base (el brillo sigue la curva)
+    digits = np.maximum(day_mask, date_mask)
+    glyph = np.clip(digits * 1.2, 0, 1)
+    reach = float(r[digits > 0.3].max())
+    height += blur(digits, 1.0) * 4.6
+
+    disc = smoothstep(s * 0.31, s * 0.27, r)
+    wax = shade(height, np.array((0.46, 0.09, 0.14), np.float32)[None, None, :] * (1 - 0.2 * disc[..., None]), spec=0.55, shin=18, bump=1.0, ao_strength=0.5)
+    halo = np.clip(blur(digits, 2.2) * 1.5 - digits, 0, 1)  # sombra de contacto: separa la lámina de la cera
+    wax = wax * (1 - 0.6 * halo[..., None])
+
+    def profile(t):  # t = 0 en la parte alta de la cifra y 1 en su base: cielo claro, banda suave de horizonte, reflejo inferior
+        return 1.0 - 0.16 * smoothstep(0.08, 0.5, t) - 0.18 * np.exp(-(((t - 0.58) / 0.08) ** 2)) + 0.14 * smoothstep(0.62, 0.82, t) - 0.12 * smoothstep(0.88, 1.0, t)
+
+    day_top = cy - lift - day_size * 0.35
+    t_day = np.clip((y - day_top) / (day_size * 0.70), 0, 1)
+    prof = np.where(date_mask > day_mask, profile(1 - depth), profile(t_day))
+    brush = brushed(s, s, 13, long=22, short=0.6) * 0.02
+    gy, gx = np.gradient(blur(height, 0.7))
+    n = np.dstack([-gx * 1.1, -gy * 1.1, np.ones_like(height)])
+    n /= np.linalg.norm(n, axis=2, keepdims=True)
+    diffuse = np.clip(n @ LIGHT, 0, 1)
+    spec = np.clip(n @ HALF, 0, 1) ** 40
+    foil_lum = np.clip(prof * (0.86 + 0.26 * diffuse) + 0.4 * spec + brush, 0, 1.05)
+    foil = np.clip(foil_lum[..., None] * np.array((0.97, 0.975, 1.0), np.float32)[None, None, :], 0, 1)
+
+    rgb = wax * (1 - glyph[..., None]) + foil * glyph[..., None]
+    finish_object(rgb, mask, 2, 12, 10, 0.8).save(OUT / out, quality=92, method=6)
+    ys, xs = np.nonzero(day_mask > 0.3)
+    return reach, ((xs.min() + xs.max()) / 2 - cx, (ys.min() + ys.max()) / 2 - cy)
 
 
 if __name__ == "__main__":
